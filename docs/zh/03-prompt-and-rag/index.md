@@ -49,4 +49,7 @@ flowchart LR
 
 ---
 
+> [!TIP]
+> **🧪 本章开箱即跑实验箱**：[`src/labs/ch03_prompt_and_rag/`](https://github.com/datawhalechina/hello-rocm/tree/dev_1.0/src/labs/ch03_prompt_and_rag) 已内置 `recipe_chunking_lab.py`（菜谱硬切 vs 标题语义切分对比）与 `init_obsidian_vault.py`（一键生成双链种子笔记库 + 10 道防幻觉开卷自测题 `rag_10_quiz.jsonl`）！
+
 👉 让我们先从回报率最高、学完每一章都能立刻受用的基本功开始：**[3.1 提示词闯关实训：6 关彻底驯服本地中小模型](./01-prompt-6-levels.md)**！

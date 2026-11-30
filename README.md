@@ -112,12 +112,15 @@ hello-rocm/
 │   │   └── 09-amd-ecosystem/       # 第9章：AMD官方开源明星项目、前沿科研行业案例与全系gfx字典
 │   └── en/                         # English overview portal
 ├── src/
+│   ├── labs/                       # 🧪 第1～8章开箱即跑实战实验箱(脚本/模拟单据/20题测试集/YAML配方)
 │   ├── configs/                    # 已验证 WorkBuddy / Qoder / Codex 配置文件模板库
 │   ├── main-assistant/             # 知识管理 MCP Server、中文评测与 AMD Quark 测速源码
 │   ├── cases/                      # 第8章趣味案例配套可运行源码与 Notebook
 │   └── hello-rocm-skill/           # 内置 AI 伴学助教 Skill
-└── tests/                          # 路由死链、配置契约与实战源码自动化单元测试套件
+└── tests/                          # 路由死链、配置契约与实验箱全套自动化单元测试套件
 ```
+
+> 🧪 **克隆仓库即动手**：查看 **[`src/labs/README.md`](./src/labs/README.md)**，一行命令即可运行每章配套的显存计算器、模拟办公沙箱、黑暗料理菜谱切分实验、中文隐私脱敏与微调配方！
 
 ---
 

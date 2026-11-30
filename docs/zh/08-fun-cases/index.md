@@ -45,4 +45,7 @@
 
 ---
 
+> [!TIP]
+> **🧪 本章开箱即跑实验箱**：除内置 [`src/cases/`](https://github.com/datawhalechina/hello-rocm/tree/dev_1.0/src/cases)（扫雷智能体与高德旅行规划）外，[`src/labs/ch08_fun_cases_kit/`](https://github.com/datawhalechina/hello-rocm/tree/dev_1.0/src/labs/ch08_fun_cases_kit) 还提供了双人播客台词解析器与离线会议纪要构建器！
+
 👉 马上点开置顶第一号人气案例：**[Case 01｜一句话文档变可编辑汇报 PPT（WorkBuddy + `dashi-ppt-skill`）](./case-01-dashi-ppt.md)**！

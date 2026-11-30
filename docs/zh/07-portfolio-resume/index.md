@@ -63,4 +63,7 @@
 
 ---
 
+> [!TIP]
+> **🧪 本章开箱即跑实验箱**：运行 [`src/labs/ch07_portfolio_scaffold/scaffold_portfolio.py`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/labs/ch07_portfolio_scaffold/scaffold_portfolio.py) 可在 3 秒内一键生成包含安全 `.gitignore`、四张实测报告模板与独立贡献声明的完整五件套 GitHub 仓库目录！
+
 👉 马上动手把散落在各个文件夹里的宝石串成皇冠：**[7.2 个人 AI 作品集「五件套」标准仓库打包指南](./02-portfolio-5-pieces.md)**！

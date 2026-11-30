@@ -80,4 +80,7 @@ mkdir -p ~/ai_workspace/sandbox/inbox_docs ~/ai_workspace/sandbox/output
 
 ---
 
+> [!TIP]
+> **🧪 本章开箱即跑实验箱**：[`src/labs/ch02_office_and_agents/`](https://github.com/datawhalechina/hello-rocm/tree/dev_1.0/src/labs/ch02_office_and_agents) 已内置 `init_office_sandbox.py`（一键生成汇报提纲与缺项报销单）、`auto_excel_extractor.py`（`Dry-Run` 预览与 `待确认` 填表核验）及 `mini_toy_cli.py`！
+
 👉 确认第 1 章的模型服务窗口正在后台运行后，马上开启第一波生产力暴击：**[2.2.1 接入 WorkBuddy 桌面智能体：三大引擎配置与五大避坑指南](./02-workbuddy-setup.md)**！

@@ -57,4 +57,7 @@ flowchart TD
 
 ---
 
+> [!TIP]
+> **🧪 本章开箱即跑实验箱**：[`src/labs/ch05_chinese_finetune/`](https://github.com/datawhalechina/hello-rocm/tree/dev_1.0/src/labs/ch05_chinese_finetune) 已内置中文隐私脱敏与 `WeClone` 连发消息聚合脚本 `prepare_office_sft.py`、**20 题独立中文群通知评测集 `data/office_json_test.jsonl`** 以及 `Gemma 4 E4B` / `Qwen3.5-9B` 标准 LoRA YAML 配方！
+
 👉 先用 5 分钟揭开微调的神秘面纱，亲眼跑出你人生第一条漂亮的 Loss 下降曲线：**[5.2 直觉算清 LoRA 显存账 + 5 分钟「弱智吧（`COIG-CQIA`）」中文破冰实验](./02-lora-and-ruozhiba.md)**！

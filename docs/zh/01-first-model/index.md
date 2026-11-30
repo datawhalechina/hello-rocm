@@ -51,4 +51,7 @@ flowchart TD
 
 ---
 
+> [!TIP]
+> **🧪 本章开箱即跑实验箱**：[`src/labs/ch01_env_and_engines/`](https://github.com/datawhalechina/hello-rocm/tree/dev_1.0/src/labs/ch01_env_and_engines) 已内置 `vram_calculator.py`（显存三本账计算器）、`verify_rocm_env.py`（ROCm 4 步安全体检）与 `benchmark_openai_stream.py`（流式测速卡生成器），克隆仓库后一行命令即可运行！
+
 👉 准备好了吗？让我们先花 10 分钟算清每个本地 AI 玩家都必须掌握的第一课：**[1.1 零数学公式秒懂：参数量、量化精度与“显存三本账”](./01-model-intuition.md)**！

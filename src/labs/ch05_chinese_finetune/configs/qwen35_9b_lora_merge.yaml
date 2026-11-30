@@ -1,0 +1,11 @@
+# 第 5.3 节标准 LoRA 权重合并导出配方：将微调适配器合并为独立模型供 vLLM / AMD Quark / GGUF 转换使用
+# 运行方式：USE_MODELSCOPE_HUB=1 llamafactory-cli export src/labs/ch05_chinese_finetune/configs/qwen35_9b_lora_merge.yaml
+
+model_name_or_path: Qwen/Qwen3.5-9B
+adapter_name_or_path: ./saves/qwen35-9b-office-lora
+template: qwen
+finetuning_type: lora
+export_dir: ./merged_models/Qwen3.5-9B-Office-Merged
+export_size: 4
+export_device: cpu
+export_legacy_format: false

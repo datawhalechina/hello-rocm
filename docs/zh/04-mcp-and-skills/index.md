@@ -76,4 +76,7 @@ flowchart TB
 
 ---
 
+> [!TIP]
+> **🧪 本章开箱即跑实验箱**：运行 [`src/labs/ch04_mcp_and_skills/generate_mcp_config.py`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/labs/ch04_mcp_and_skills/generate_mcp_config.py) 可自动解析你电脑的真实绝对路径，一键打印零转义错误的 `stdio` 本地或 `sse` 局域网共享挂载 JSON！
+
 👉 挽起袖子，马上开始全书最有工程成就感的自研实战之一：**[4.2 核心实战：把个人知识库制作成可共享的「知识管理 MCP Server」](./02-knowledge-mcp-server.md)**！

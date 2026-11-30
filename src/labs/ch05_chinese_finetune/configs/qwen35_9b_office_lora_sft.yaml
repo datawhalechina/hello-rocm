@@ -1,0 +1,39 @@
+# 第 5.3 节标准微调配方（🔵 16G～24G 甜点独显 / 云算力推荐主力）：Qwen3.5-9B 中文通知 JSON 抽取 LoRA
+# 运行方式：USE_MODELSCOPE_HUB=1 llamafactory-cli train src/labs/ch05_chinese_finetune/configs/qwen35_9b_office_lora_sft.yaml
+
+### model
+model_name_or_path: Qwen/Qwen3.5-9B
+
+### method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_target: all
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+
+### dataset
+dataset_dir: ./fine_tune_data
+dataset: office_json_train
+template: qwen
+cutoff_len: 1024
+overwrite_cache: true
+
+### output
+output_dir: ./saves/qwen35-9b-office-lora
+logging_steps: 5
+save_steps: 50
+plot_loss: true
+overwrite_output_dir: true
+
+### train
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+gradient_checkpointing: true
+report_to: swanlab

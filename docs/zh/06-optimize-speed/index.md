@@ -77,4 +77,7 @@ print('✅ Trace 文件已导出至 rocm_demo_trace.json，可直接交由 Trace
 
 ---
 
+> [!TIP]
+> **🧪 本章开箱即跑实验箱**：[`src/labs/ch06_quant_and_speed/`](https://github.com/datawhalechina/hello-rocm/tree/dev_1.0/src/labs/ch06_quant_and_speed) 已内置 `@torch.compile` 算子融合基准测试 `zero_cpp_compile_bench.py` 与前缀缓存次轮秒回对比脚本 `prefix_cache_ttft_bench.py`！
+
 👉 先拿下提速幅度最猛、也是简历最亮眼的第一战：**[6.2 AMD 官方量化实战：用 `AMD Quark` 压缩单个模型并实测对比量化前后大小与速度](./02-quark-before-after.md)**！
