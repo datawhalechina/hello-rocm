@@ -233,10 +233,14 @@ const enThemeConfig: DefaultTheme.Config = {
   }
 }
 
+const siteBase =
+  (globalThis as { process?: { env?: Record<string, string | undefined> } }).process?.env
+    ?.VITEPRESS_BASE || '/hello-rocm/'
+
 export default defineConfig({
   title: 'hello-rocm',
   description: '每个 AI 小白，从零开始，动手实践的第一站 —— 基于 AMD 平台的 AI 与 Agentic AI 入门实践手册',
-  base: '/hello-rocm/',
+  base: siteBase,
   cleanUrls: true,
   lastUpdated: true,
   rewrites: {

@@ -1,0 +1,73 @@
+name: Deploy preview docs (dev_1.0)
+
+on:
+  push:
+    branches: [dev_1.0]
+    paths:
+      - 'docs/**'
+      - 'src/**'
+      - 'tests/**'
+      - 'scripts/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/deploy-preview.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pages-preview-dev-1.0
+  cancel-in-progress: true
+
+jobs:
+  build-and-deploy-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Run 2.0 curriculum & lab test suite
+        run: PYTHONPATH=. python -m unittest discover -s tests -p "test_*.py" -v
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install WebP encoder
+        run: sudo apt-get update && sudo apt-get install -y webp
+
+      - name: Convert images to WebP
+        run: node scripts/convert-images-to-webp.mjs
+
+      - name: Build VitePress preview site (isolated subpath)
+        env:
+          VITEPRESS_BASE: /hello-rocm/preview/dev_1.0/
+        run: npm run docs:build
+
+      - name: Upload static e-book preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: hello-rocm-2.0-ebook-preview
+          path: docs/.vitepress/dist
+          retention-days: 14
+
+      - name: Deploy to isolated preview/dev_1.0 directory on gh-pages
+        uses: peaceiris/actions-gh-pages@v3
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: docs/.vitepress/dist
+          publish_branch: gh-pages
+          destination_dir: preview/dev_1.0
