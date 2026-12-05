@@ -72,6 +72,7 @@ features:
 | [算子优化](/zh/03-infra/) | AMD AI 硬件、ROCm 软件栈、HIP 算子与 PyTorch 自定义算子 |
 | [参考资料](/zh/04-references/) | ROCm 与 AMD AI 生态相关资料 |
 | [AMD 实践案例](/zh/05-amd-yes/) | 面向 AMD 平台的应用案例与社区项目 |
+| [AMD 开发者云](/zh/cloud/amd-radeon-cloud) | AMD Radeon Cloud（算力积分兑换、容器与 SSH、Datawhale 合作模板、Token Factory 在线模型）与 AUP Learning Cloud |
 
 ## 适合读者
 

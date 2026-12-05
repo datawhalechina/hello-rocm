@@ -319,9 +319,18 @@ const zhSidebar: DefaultTheme.Sidebar = {
 
   '/zh/cloud/': [
     {
-      text: '云平台',
+      text: 'AMD Radeon Cloud（开发者云）',
       items: [
-        { text: 'AMD Radeon Cloud 使用指南', link: '/zh/cloud/amd-radeon-cloud' },
+        { text: '使用指南与模块导航', link: '/zh/cloud/amd-radeon-cloud' },
+        { text: '1. 算力获取：注册、登录与积分兑换', link: '/zh/cloud/radeon-compute-credits' },
+        { text: '2. 容器启动：实例配置、Notebook 与 SSH', link: '/zh/cloud/radeon-containers' },
+        { text: '3. 模板库：Datawhale × AMD 合作项目', link: '/zh/cloud/radeon-templates' },
+        { text: '4. Token Factory：在线模型与 API 用量', link: '/zh/cloud/radeon-token-factory' }
+      ]
+    },
+    {
+      text: '端侧算力云平台',
+      items: [
         { text: 'AUP Learning Cloud 使用指南', link: '/zh/cloud/aup-learning-cloud' }
       ]
     }
