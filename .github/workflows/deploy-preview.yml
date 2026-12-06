@@ -8,6 +8,8 @@ on:
       - 'src/**'
       - 'tests/**'
       - 'scripts/**'
+      - 'blume.config.ts'
+      - 'theme.css'
       - 'package.json'
       - 'package-lock.json'
       - '.github/workflows/deploy-preview.yml'
@@ -40,7 +42,7 @@ jobs:
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
 
       - name: Install dependencies
@@ -52,22 +54,22 @@ jobs:
       - name: Convert images to WebP
         run: node scripts/convert-images-to-webp.mjs
 
-      - name: Build VitePress preview site (isolated subpath)
+      - name: Build Blume preview site (isolated subpath)
         env:
-          VITEPRESS_BASE: /hello-rocm/preview/dev_1.0/
+          BLUME_BASE: /hello-rocm/preview/dev_1.0
         run: npm run docs:build
 
       - name: Upload static e-book preview artifact
         uses: actions/upload-artifact@v4
         with:
           name: hello-rocm-2.0-ebook-preview
-          path: docs/.vitepress/dist
+          path: dist
           retention-days: 14
 
       - name: Deploy to isolated preview/dev_1.0 directory on gh-pages
         uses: peaceiris/actions-gh-pages@v3
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: docs/.vitepress/dist
+          publish_dir: dist
           publish_branch: gh-pages
           destination_dir: preview/dev_1.0

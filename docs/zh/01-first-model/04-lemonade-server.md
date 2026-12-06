@@ -2,9 +2,13 @@
 
 > **本节定位（Ryzen AI 笔记本 & Strix Halo 旗舰主机绝配！）**：由 AMD 生态团队开源打造的 **[`lemonade-sdk/lemonade`](https://github.com/lemonade-sdk/lemonade)**，是目前唯一能用一套优雅的命令行与托盘界面**同时统一调度 Radeon GPU（`llama.cpp` 后端）与 Ryzen AI XDNA 2 NPU（`FastFlowLM` 超低功耗后端）** 的原生服务管家！
 
-如果你使用的是 **AMD Ryzen AI 300 / 400 系列轻薄本**（如 HX 370）、**Ryzen AI Max+ 395（Strix Halo 64G/128G 统一内存工作站）**，或者装有 Radeon RX 7000 / 9000 显卡的 Windows / Ubuntu 电脑，`lemonade-server` 会给你带来两大独家惊喜：
-1. **原生内置魔搭（ModelScope）拉取通道**：一条 `lemonade-server pull --source modelscope` 命令自动下载并注册模型，免手动找文件路径；
-2. **GPU + NPU 异构自由切换**：插电攻坚时调用强劲的 Radeon GPU 跑 `Qwen3.6-35B-A3B` 或 `Qwen3.5-9B`；出门不带充电器时，切到功耗仅几瓦的 **XDNA 2 NPU** 跑 `Gemma 4 E4B` 后台值守，风扇安静如水！
+对于 **AMD Ryzen AI 300 / 400 系列移动处理器**（如 HX 370）、**Ryzen AI Max+ 395（Strix Halo 64G/128G 统一内存工作站）** 以及搭载 Radeon RX 7000 / 9000 系列显卡的桌面平台，`lemonade-server` 提供了面向异构算力架构的一体化调度能力：
+1. **统一模型管理与魔搭拉取通道**：内置 `lemonade-server pull --source modelscope` 指令，自动完成模型权重下载、校验与本地注册表管理；
+2. **GPU + NPU 异构计算路由**：通过统一的服务端网关按需调度不同推理后端——高吞吐计算负载可分配给 **Radeon GPU（`llama.cpp` 后端）** 运行 `Qwen3.6-35B-A3B` 或 `Qwen3.5-9B`，而低功耗后台常驻任务则可路由至 **XDNA 2 NPU（`FastFlowLM` 后端）** 运行 `Gemma 4 E4B`。
+
+> [!TIP]
+> **通俗类比：同一辆混动车里的“纯电巡航 + 涡轮增压”双引擎**  
+> 在笔记本或 AI PC 上，`lemonade-server` 就像一位聪明的能源管家：插上电源要赶复杂 PPT 或重构代码时，立刻切换大马力的 Radeon GPU 引擎全速冲刺；出门不带充电器只做后台定时巡检时，切到仅耗几瓦电量的 XDNA 2 NPU 引擎静音待机，兼顾算力与续航。
 
 ---
 

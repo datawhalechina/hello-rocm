@@ -1,0 +1,380 @@
+:root {
+  --blume-content-width: 52rem;
+  --hr-prose-ink: oklch(0.24 0.006 260);
+  --hr-tip-border: oklch(0.56 0.13 168);
+  --hr-tip-bg: oklch(0.97 0.018 168);
+  --hr-tip-title: oklch(0.36 0.10 168);
+  --blume-font-display:
+    var(--blume-font-display-src, "Inter"), "PingFang SC", "Noto Sans SC",
+    "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif,
+    system-ui, -apple-system, sans-serif;
+  --blume-font-body:
+    var(--blume-font-body-src, "Inter"), "PingFang SC", "Noto Sans SC",
+    "Source Han Sans SC", "Hiragino Sans GB", "Microsoft YaHei", ui-sans-serif,
+    system-ui, -apple-system, sans-serif;
+  --blume-font-mono:
+    var(--blume-font-mono-src, "JetBrains Mono"), "PingFang SC",
+    "Microsoft YaHei", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+}
+
+:root[data-theme="dark"] {
+  --hr-prose-ink: oklch(0.89 0.004 260);
+  --hr-tip-border: oklch(0.66 0.13 168);
+  --hr-tip-bg: oklch(0.18 0.025 168 / 0.55);
+  --hr-tip-title: oklch(0.80 0.11 168);
+}
+
+/* Override Blume's tight -0.05em tracking that crowds CJK headings. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  letter-spacing: -0.015em;
+}
+
+h2,
+h3,
+h4,
+h5,
+h6 {
+  text-wrap: balance;
+}
+
+/* Reserve balanced room for sidebar, prose column, and TOC on desktop. */
+@media (min-width: 80rem) {
+  [data-blume-doc-grid]:has(> [data-blume-toc]) {
+    max-width: 98rem;
+    grid-template-columns: 18.5rem minmax(0, 1fr) 15rem;
+  }
+}
+
+/* Sidebar navigation readability for multi-word Chinese labels. */
+.blume-nav-link,
+.blume-nav-summary,
+.blume-nav-heading {
+  line-height: 1.45;
+}
+
+.blume-nav-summary-link {
+  min-width: 0;
+}
+
+.blume-nav-link[aria-current="page"] {
+  background: color-mix(in oklab, var(--blume-accent) 10%, var(--blume-muted));
+  color: var(--blume-accent);
+  font-weight: 600;
+}
+
+/* Keep product switching in the header when the page tree becomes a drawer. */
+[data-blume-header] > div:first-child > div:has(> [data-blume-dropdown]) {
+  display: flex;
+}
+
+/* =========================
+   Prose typography (CJK-first)
+   ========================= */
+.prose {
+  color: var(--hr-prose-ink);
+  font-size: 1rem;
+  line-height: 1.85;
+  letter-spacing: 0.005em;
+}
+
+.prose :where(p, blockquote, li) {
+  text-wrap: pretty;
+}
+
+.prose :where(h1) {
+  font-size: clamp(1.5rem, 1.32rem + 0.7vw, 1.9rem);
+  line-height: 1.34;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-wrap: wrap;
+  margin: 0 0 1.25rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--blume-border);
+  color: var(--blume-foreground);
+}
+
+.prose > h1:has(+ p.text-lg.text-muted-foreground) {
+  margin-bottom: 0.45rem;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.prose > h1 + p.text-lg.text-muted-foreground {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--blume-border);
+  font-size: 1rem;
+  line-height: 1.65;
+}
+
+.prose :where(h2) {
+  font-size: clamp(1.28rem, 1.18rem + 0.4vw, 1.48rem);
+  line-height: 1.4;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  margin-top: 2.6rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid color-mix(in oklab, var(--blume-border) 65%, transparent);
+  color: var(--blume-foreground);
+}
+
+.prose :where(h3) {
+  font-size: 1.125rem;
+  line-height: 1.45;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin-top: 1.85rem;
+  margin-bottom: 0.7rem;
+  color: var(--blume-foreground);
+}
+
+.prose :where(h4) {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin-top: 1.4rem;
+  margin-bottom: 0.5rem;
+  color: var(--blume-foreground);
+}
+
+.prose :where(p) {
+  margin-top: 1rem;
+  margin-bottom: 1rem;
+}
+
+.prose :where(ul, ol) {
+  margin-top: 0.85rem;
+  margin-bottom: 1.1rem;
+}
+
+.prose :where(li) {
+  margin-top: 0.35rem;
+  margin-bottom: 0.35rem;
+  line-height: 1.82;
+}
+
+.prose :where(strong) {
+  color: var(--blume-foreground);
+  font-weight: 600;
+}
+
+.prose :where(a) {
+  color: var(--blume-accent);
+  text-decoration-line: underline;
+  text-decoration-style: solid;
+  text-decoration-color: color-mix(in oklab, var(--blume-accent) 45%, transparent);
+  text-underline-offset: 0.22em;
+}
+
+.prose :where(a:hover) {
+  text-decoration-color: var(--blume-accent);
+}
+
+.prose :where(hr) {
+  margin: 2.25rem 0;
+}
+
+/* Lead/goal blockquotes rendered as clean accented cards without decorative quotes. */
+.prose :where(blockquote) {
+  margin: 1.25rem 0;
+  padding: 0.85rem 1.15rem;
+  border-inline-start: 3px solid var(--blume-accent);
+  background: color-mix(in oklab, var(--blume-muted) 65%, transparent);
+  border-radius: 0 var(--blume-radius) var(--blume-radius) 0;
+  font-style: normal;
+  color: var(--hr-prose-ink);
+  line-height: 1.78;
+}
+
+.prose :where(blockquote p:first-child)::before,
+.prose :where(blockquote p:last-child)::after {
+  content: none;
+}
+
+.prose :where(blockquote > :first-child) {
+  margin-top: 0;
+}
+
+.prose :where(blockquote > :last-child) {
+  margin-bottom: 0;
+}
+
+/* Callout / Tip cards: clear visual hierarchy for analogy tips & warnings. */
+[data-blume-callout] {
+  border-inline-start-width: 3.5px;
+  font-size: 0.9375rem;
+  line-height: 1.78;
+  color: var(--hr-prose-ink);
+  padding: 0.95rem 1.15rem;
+}
+
+[data-blume-callout] p {
+  text-wrap: pretty;
+}
+
+[data-blume-callout="tip"] {
+  border-color: color-mix(in oklab, var(--hr-tip-border) 38%, transparent);
+  border-inline-start-color: var(--hr-tip-border);
+  background: var(--hr-tip-bg);
+}
+
+[data-blume-callout="tip"] > span:first-child {
+  color: var(--hr-tip-border);
+}
+
+[data-blume-callout="tip"] > div > p:first-child.font-semibold {
+  color: var(--hr-tip-title);
+}
+
+/* Inline code pill styling & clean code blocks. */
+.prose :where(:not(pre) > code) {
+  background: color-mix(in oklab, var(--blume-muted) 88%, transparent);
+  border: 1px solid color-mix(in oklab, var(--blume-border) 75%, transparent);
+  border-radius: 0.3rem;
+  padding: 0.12em 0.38em;
+  font-size: 0.875em;
+  font-weight: 500;
+}
+
+.prose :where(:not(pre) > code)::before,
+.prose :where(:not(pre) > code)::after {
+  content: none;
+}
+
+.prose :where(pre) {
+  font-size: 0.85rem;
+  line-height: 1.65;
+}
+
+/* Tables: readable Chinese headers that wrap cleanly rather than forcing wide scroll. */
+.prose :where(table),
+.blume-table-scroll > table {
+  font-size: 0.875rem;
+  line-height: 1.68;
+  font-variant-numeric: tabular-nums;
+}
+
+.blume-table-scroll thead {
+  background: color-mix(in oklab, var(--blume-muted) 75%, transparent);
+}
+
+.blume-table-scroll th {
+  white-space: normal;
+  text-wrap: balance;
+  min-width: 5.5rem;
+  font-weight: 600;
+  color: var(--blume-foreground);
+}
+
+.blume-table-scroll tbody tr:hover {
+  background: color-mix(in oklab, var(--blume-muted) 42%, transparent);
+}
+
+/* KaTeX display formulas scroll cleanly on narrow viewports. */
+.prose .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.5rem 0;
+}
+
+/* =========================
+   Home page styling
+   ========================= */
+body:has(.hr-home) :is([data-blume-nav-drawer], [data-blume-nav-toggle]) {
+  display: none;
+}
+
+.hr-home {
+  max-width: 82rem;
+  margin-inline: auto;
+  padding: clamp(1rem, 3vw, 2.25rem) clamp(1rem, 3vw, 2.5rem) 3rem;
+}
+
+.hr-home .hr-intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(8rem, 17vw, 12rem);
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 2.25rem;
+  padding: clamp(1.35rem, 4vw, 2.75rem);
+  border: 1px solid var(--blume-border);
+  border-radius: 1rem;
+  background: linear-gradient(
+    115deg,
+    var(--blume-background) 30%,
+    color-mix(in srgb, var(--blume-accent) 12%, var(--blume-background))
+  );
+}
+
+.hr-intro h1 {
+  margin: 0 0 0.85rem;
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-size: clamp(1.85rem, 3.2vw, 2.65rem);
+  line-height: 1.24;
+  letter-spacing: -0.025em;
+}
+
+.hr-intro p {
+  margin: 0;
+  max-width: 44rem;
+  line-height: 1.8;
+  color: var(--hr-prose-ink);
+}
+
+.hr-intro img {
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 0.75rem;
+}
+
+.hr-start p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1.15rem;
+  margin-top: 1.35rem;
+}
+
+.hr-start a {
+  text-decoration: none;
+  font-size: 0.92rem;
+}
+
+.hr-start a:first-child {
+  border-radius: 0.5rem;
+  padding: 0.55rem 1rem;
+  background: var(--blume-accent);
+  color: var(--blume-accent-foreground);
+  font-weight: 600;
+}
+
+.hr-start a:first-child:hover {
+  opacity: 0.92;
+  text-decoration: none;
+}
+
+.hr-home h2 {
+  margin-top: 2.5rem;
+  font-size: 1.35rem;
+}
+
+@media (max-width: 42rem) {
+  .hr-home .hr-intro {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .hr-intro > p:has(img) {
+    display: none;
+  }
+}

@@ -10,11 +10,15 @@
 
 ---
 
-## 4.1 一图看懂：ReAct 智能体循环与 AI 界的“USB-C 万能扩展坞”
+## 4.1 智能体架构基石：ReAct 范式与 MCP 标准化协议
 
-### 一、从“动嘴聊天”到“动手干活”：ReAct 三步循环
+### 一、ReAct（Reasoning + Acting）推理与行动交替范式
 
-引用 **[Datawhale `hello-agents`](https://github.com/datawhalechina/hello-agents)** 中的经典智能体范式，一个真正的 Agent 并不是算命先生那样一口气瞎猜到底，而是像人类工程师一样遵循 **`Thought（思考） → Action（行动） → Observation（观察）`** 的闭环：
+参考 **[Datawhale `hello-agents`](https://github.com/datawhalechina/hello-agents)** 中阐述的核心智能体设计范式，现代 Agent 并非一次性生成静态文本，而是通过 **`Thought（推理规划） → Action（工具调用） → Observation（环境观察）`** 的迭代闭环完成复杂任务：模型首先分析任务缺失的信息或所需操作（Thought），随后发起结构化工具调用（Action），在获取外部运行时返回的真实执行结果（Observation）后动态修正下一步策略，直至具备充分依据生成最终答复。
+
+> [!TIP]
+> **通俗类比：人类工程师排查故障的“思考→动手→看结果”闭环**  
+> 真正的智能体不像算命先生那样闭着眼一口气猜完答案，而更像资深工程师修 Bug：先心里盘算“得先查一下笔记里是怎么写的”（Thought），再伸手去敲命令翻知识库（Action），看到屏幕上返回的真实段落和文件路径后（Observation），再决定是直接写周报还是继续查下一个标签。
 
 ```mermaid
 flowchart LR
@@ -27,13 +31,15 @@ flowchart LR
 
 ---
 
-### 二、为什么全世界都在拥抱 MCP（模型上下文协议）？
+### 二、MCP（Model Context Protocol，模型上下文协议）的架构价值
 
-在没有 MCP 之前，生态是碎片化的：如果你想让自己的知识库同时支持 WorkBuddy、`Qoder`、Codex 和 Claude，你得按四个软件各自的私有插件格式写四遍代码（$N \times M$ 适配地狱）。
+在 MCP 协议提出之前，AI 应用生态面临典型的 **`M × N` 集成复杂度困境**：若存在 M 个宿主客户端（如 WorkBuddy、`Qoder`、Codex CLI、IDE 插件）与 N 个外部数据源或工具（如笔记库、地图 API、Git、数据库），开发者必须按各个客户端的私有插件规范重复编写 M × N 套适配代码。
 
-而 **MCP（Model Context Protocol）** 就像电子产品界的 **“USB-C 万能扩展坞标准”**：
-- **左端插任何宿主软件（MCP Client）**：WorkBuddy、`Qoder`、Codex CLI、OpenClaw 全都原生自带 USB-C 母口；
-- **右端插任何工具服务（MCP Server）**：只要你用几十行 Python 按 MCP 标准写一次服务，全世界所有支持 MCP 的 AI 软件**一行代码不用改，插上就能直接调用**！
+**MCP（Model Context Protocol）** 采用标准化的 **Client–Server 架构**（支持本地 `stdio` 标准输入输出管道与局域网 `SSE / Streamable HTTP` 传输层），统一了工具发现（Tools Listing）、参数 Schema 声明与执行结果的协议格式，从而将生态适配复杂度从 **M × N 降维至 M + N**：任何遵循 MCP 规范实现的工具服务端，均可无需修改代码直接接入任意支持 MCP 的智能体客户端。
+
+> [!TIP]
+> **通俗类比：AI 世界的“USB-C 万能扩展坞标准”**  
+> 以前每家厂商各用各的充电口，换台设备就得重新买线；MCP 就像统一后的 USB-C 标准接口——WorkBuddy、`Qoder`、Codex CLI 这些客户端全部自带 USB-C 母口（MCP Client），而你用几十行 Python 写好的“知识管理服务”就是一个标准 USB-C 扩展坞（MCP Server），写完一次，插进哪个软件都能即插即用。
 
 ```mermaid
 flowchart TB

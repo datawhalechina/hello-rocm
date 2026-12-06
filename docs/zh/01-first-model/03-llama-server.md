@@ -2,9 +2,13 @@
 
 > **本节定位（全平台首选推荐！）**：无需安装庞大的 Docker 虚拟机，无需复杂的 Python 依赖——只需一个几十 MB 的独立可执行程序 + 一个 `.gguf` 量化模型文件，就能在 **Windows 11 和 Ubuntu 24.04 的任何 AMD 独显/核显** 上跑起带可视化聊天网页和标准 OpenAI `/v1` 接口的满血服务！
 
-开源社区传奇项目 **[`ggml-org/llama.cpp`](https://github.com/ggml-org/llama.cpp)** 内置的官方服务端程序 **`llama-server`** 是个人电脑日常运行本地 AI 助手最稳、最省显存的工业级神器：
-- **双后端保险**：既有针对 AMD RDNA 3 / 3.5 / 4 深度加速的 **ROCm HIP 后端**，也有免装任何开发包、插卡即跑的 **Vulkan 跨平台显卡加速后端**；
-- **Agent 满血就绪**：只要加上 `--jinja` 参数，就能原生解析 `Gemma 4` 和 `Qwen3.5 / 3.6` 的工具调用模板，完美驱动第 2 章的 WorkBuddy 大师 PPT 与 `Qoder`！
+开源项目 **[`ggml-org/llama.cpp`](https://github.com/ggml-org/llama.cpp)** 内置的 **`llama-server`** 是单机与桌面端部署开源大模型的高效推理引擎。它直接加载高度紧凑的 **GGUF（GGML Universal File）单文件量化权重格式**，将模型参数、分词器词表与元数据封装于一体，并通过 C/C++ 底层计算图实现低内存占用的快速推理：
+- **双图形计算后端**：同时支持针对 AMD RDNA 3 / 3.5 / 4 架构深度优化的 **ROCm HIP 后端**，以及依赖标准显卡驱动即可运行的 **Vulkan 跨平台加速后端**；
+- **完整 Agent 协议兼容**：通过启用 `--jinja` 参数，引擎可按模型原生的 Chat Template 模板解析 `Gemma 4` 与 `Qwen3.5 / 3.6` 的结构化函数调用（Tool Calling），稳定支撑后续 WorkBuddy 与 `Qoder` 客户端。
+
+> [!TIP]
+> **通俗类比：免装复杂环境的“便携单反一体机”**  
+> 很多专业推理框架需要安装整套 Python 依赖和容器环境；而 `llama-server` 就像一台轻便的一体化便携相机——把引擎程序（几十 MB 的单一可执行文件）和打包好的 `.gguf` 模型胶卷放在同一个文件夹里，插上电就能直接拍出高质量照片。
 
 ---
 
@@ -16,7 +20,7 @@
 
 1. 打开浏览器访问 [`llama.cpp` 官方 Releases 页面](https://github.com/ggml-org/llama.cpp/releases)；
 2. 在最新版本的 `Assets` 列表中按显卡选择一种下载（两个包里都自带 `llama-server.exe`）：
-   - **懒人通吃最稳版（强烈推荐新手）**：下载 **`llama-bXXXX-bin-win-vulkan-x64.zip`**（约 30 MB，只要装了 AMD Adrenalin 显卡驱动，所有 RX 6000 / 7000 / 9000 独显与锐龙核显零配置秒跑！）；
+   - **跨架构通用版（推荐初学者优先选择）**：下载 **`llama-bXXXX-bin-win-vulkan-x64.zip`**（约 30 MB，安装 AMD Adrenalin 显卡驱动即可运行，覆盖 RX 6000 / 7000 / 9000 独显与锐龙核显）；
    - **ROCm HIP 原生版**：下载对应的 **`llama-bXXXX-bin-win-hip-radeon-x64.zip`**；
 3. 将压缩包解压到纯英文目录，例如 **`D:\ai_workspace\llama-cpp\`**。
 

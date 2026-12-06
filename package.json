@@ -4,16 +4,14 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
-  },
-  "devDependencies": {
-    "vitepress": "^1.6.4"
+    "docs:prepare": "node scripts/prepare-blume-content.mjs",
+    "docs:dev": "npm run docs:prepare && blume dev",
+    "docs:build": "npm run docs:prepare && blume build",
+    "docs:preview": "blume preview",
+    "docs:check": "npm run docs:prepare && blume check",
+    "docs:validate": "npm run docs:prepare && blume validate"
   },
   "dependencies": {
-    "markdown-it-mathjax3": "^4.3.2",
-    "mermaid": "^11.14.0",
-    "vitepress-plugin-image-viewer": "^1.1.6"
+    "blume": "^2.1.3"
   }
 }

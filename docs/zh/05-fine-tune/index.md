@@ -8,13 +8,17 @@
 
 ---
 
-## 5.1 动手前先避开头号深坑：到底什么时候才该做微调（Fine-Tuning）？
+## 5.1 工程边界判断：何时才需要做有监督微调（SFT）？
 
-在业界流传着一句血泪名言：**“不要用微调去教模型背诵天天变化的事实，要用微调去教模型掌握稳定的规矩、格式与说话风格！”**
+在机器学习工程实践中，有一条核心准则：**“不要通过参数微调向模型注入高频变化的事实知识，而应通过微调使模型内化稳定的结构化契约、领域任务模式与特定表达风格。”**
 
-为什么？假设你们公司下周换了无线网密码或更新了报销额度，如果你靠微调往模型脑子里硬塞，每次改一个数字你都得重新训练一遍，而且微调极易产生事实幻觉；这种“查动态知识”的活，交给第 3 章的 **Obsidian 知识库 RAG** 1 秒钟改完 `.md` 文件就生效了！
+从模型机理上看，有监督微调（Supervised Fine-Tuning, SFT）修改的是模型权重所决定的条件概率分布：若将动态业务规则（如每周更新的报销限额或 Wi-Fi 密码）硬编码进权重，不仅每次变更都需重新训练，还容易因权重记忆模糊引发事实幻觉；此类动态事实查询应交由第 3 章的 **Obsidian RAG 知识库** 处理（更新 Markdown 文件即刻生效）。
 
-请牢记这张面试必考的 **「Prompt vs RAG vs LoRA 微调」黄金决策树**：
+> [!TIP]
+> **通俗类比：查动态信息靠“翻笔记本”，练固定规矩和说话口吻才靠“岗前特训”**  
+> 如果公司下周要换门禁密码或报销标准，你只需要改一下笔记（RAG），1 秒钟就生效了，没必要送员工去脱产培训（微调）；只有当员工怎么教都记不住你们特有的 JSON 填表规矩，或者你希望他彻底学会你本人的微信聊天口吻时，才值得花十几分钟做一次 LoRA 专项微调！
+
+决策逻辑如下：
 
 ```mermaid
 flowchart TD
@@ -46,12 +50,12 @@ flowchart TD
 
 ## 🗺️ 本章 4 节循序渐进实操导航
 
-1. 🧪 **[5.2 直觉算清 LoRA 显存账 + 5 分钟「弱智吧（`COIG-CQIA`）」中文破冰实验](./02-lora-and-ruozhiba.md)**  
-   *看懂为什么贴两张“透明便利贴矩阵”就能省下 90% 训练显存，零代码点开 WebUI 亲眼看着 Loss 曲线一路下降，治好小模型被中文谐音双关忽悠的毛病！*
+1. 🧪 **[5.2 LoRA 低秩微调原理与「弱智吧（`COIG-CQIA`）」中文破冰实验](./02-lora-and-ruozhiba.md)**  
+   *理解参数高效微调的显存节省原理，并通过 WebUI 观察 Loss 收敛曲线，验证微调对中文双关语义理解的提升。*
 2. 📋 **[5.3 主线实战：中文办公群通知 JSON 精准提取微调（含隐私脱敏铁律）](./03-office-json-sft.md)**  
    *反哺我们的个人办公助手！清洗构造 200 条口语化中文群通知训练集，训出 100% 严守 JSON 契约的办公专精适配器并合并导出。*
-3. 📊 **[5.4 拒绝凭感觉吹牛！自建中文测试集微调前后客观评测实战](./04-eval-before-after.md)**  
-   *运行本仓库单元测试护航的 [`eval_before_after_zh.py`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/main-assistant/eval/eval_before_after_zh.py)，在严格隔离的测试集上跑出微调前 vs 微调后的硬核涨分表！*
+3. 📊 **[5.4 微调前后客观评测实战：基于自建中文测试集的量化对比](./04-eval-before-after.md)**  
+   *运行本仓库单元测试护航的 [`eval_before_after_zh.py`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/main-assistant/eval/eval_before_after_zh.py)，在严格隔离的测试集上跑出微调前 vs 微调后的客观对比数据。*
 4. 🎭 **[5.5 趣味进阶专场（网感与分身）：`WeClone` 微信聊天数字分身 / 小红书爆款种草体](./05-weclone-and-xhs.md)**  
    *全书人气最高选修实战！彻底消灭“作为一个人工智能”机械客服腔，打造说话神态和你一模一样的本地赛博分身，并无缝导流 Datawhale 王牌课 [`happy-llm`](https://github.com/datawhalechina/happy-llm)！*
 
@@ -60,4 +64,4 @@ flowchart TD
 > [!TIP]
 > **🧪 本章开箱即跑实验箱**：[`src/labs/ch05_chinese_finetune/`](https://github.com/datawhalechina/hello-rocm/tree/dev_1.0/src/labs/ch05_chinese_finetune) 已内置中文隐私脱敏与 `WeClone` 连发消息聚合脚本 `prepare_office_sft.py`、**20 题独立中文群通知评测集 `data/office_json_test.jsonl`** 以及 `Gemma 4 E4B` / `Qwen3.5-9B` 标准 LoRA YAML 配方！
 
-👉 先用 5 分钟揭开微调的神秘面纱，亲眼跑出你人生第一条漂亮的 Loss 下降曲线：**[5.2 直觉算清 LoRA 显存账 + 5 分钟「弱智吧（`COIG-CQIA`）」中文破冰实验](./02-lora-and-ruozhiba.md)**！
+👉 先从 5 分钟的入门实验开始，掌握 LoRA 原理并跑出第一条收敛曲线：**[5.2 LoRA 低秩微调原理与「弱智吧（`COIG-CQIA`）」中文破冰实验](./02-lora-and-ruozhiba.md)**！
