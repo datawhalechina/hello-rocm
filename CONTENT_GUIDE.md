@@ -24,7 +24,7 @@
 1. **四大分档主体模型**：
    - 🟢 **入门档（8G–12G）**：`Gemma 4 E4B`（`google/gemma-4-E4B-it`）
    - 🔵 **甜点档（16G–24G）**：`Qwen3.5-9B`（`Qwen/Qwen3.5-9B`）& `Gemma 4 12B`（`google/gemma-4-12B-it`）
-   - 🟣 **旗舰档（64G–128G 统一内存 / 云）**：`Qwen3.6-35B-A3B`（`Qwen/Qwen3.6-35B-A3B`）
+   - 🟣 **旗舰档（64G–128G 统一内存 / 云）**：`Qwen4-35B-A3B`（`Qwen/Qwen4-35B-A3B`）
 2. **三大标准推理服务引擎**：全书仅使用 **`llama-server`（`8080`）**、**`lemonade-server`（`13305`）**、**`vLLM`（`8000`）** 拉起 `/v1` 服务。
 3. **办公与编程工具**：PPT 生成唯一使用 **`dashi-ppt-skill`**；桌面办公使用 **WorkBuddy**；编程 IDE 使用 **`Qoder`** 与 **`Codex CLI`**。
 
