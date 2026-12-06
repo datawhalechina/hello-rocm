@@ -67,7 +67,7 @@ npx dashi-ppt-skill@latest
 
 ## Step 3：在 WorkBuddy（Craft 模式）发出一句金牌指令！
 
-打开 **WorkBuddy**，切换到 **Craft 模式**，确认工作目录已绑定 `sandbox`，模型选择你本地运行中的 **`Qwen3.5-9B`**、**`Gemma 4 12B`**、**`Qwen3.6-35B-A3B`**（或 8G 卡上的 **`Gemma 4 E4B`**），直接复制发送下面这段提示词：
+打开 **WorkBuddy**，切换到 **Craft 模式**，确认工作目录已绑定 `sandbox`，模型选择你本地运行中的 **`Qwen3.5-9B`**、**`Gemma 4 12B`**、**`Qwen4-35B-A3B`**（或 8G 卡上的 **`Gemma 4 E4B`**），直接复制发送下面这段提示词：
 
 ```text
 请读取当前目录下的 ppt_brief.md，调用 dashi-ppt-skill（大师 PPT Skill）为我制作一份 8 页左右的高管级项目总结汇报 PPT：

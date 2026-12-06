@@ -48,7 +48,7 @@ tags: [rocm, 显存计算, 必修考点]
 ## 二、四大主体模型 Q4_K_M 实测推荐档位
 - Gemma 4 E4B (Q4_K_M)：权重约 2.9GB，开启 32K 上下文总显存约 4.6GB，8G 独显与锐龙核显本首选。
 - Qwen3.5-9B (Q4_K_M)：权重约 5.6GB，开启 32K 上下文总显存约 8.2GB，16G 甜点独显中文办公首选。
-- Qwen3.6-35B-A3B (Q4_K_M)：总参 35B 但每词仅激活 3B 专家，权重约 21.5GB，适合 64G～128G 统一内存 Ryzen AI Max+ 395。
+- Qwen4-35B-A3B (UD-Q4_K_M)：总参 35B 但每词仅激活约 3B 专家（含 20B Engram 懒加载表），活跃权重约 23.7GB，适合 64G～128G 统一内存 Ryzen AI Max+ 395。
 EOF
 
 cat << 'EOF' > "$VAULT/03-排障错题本/WorkBuddy连接踩坑实录.md"

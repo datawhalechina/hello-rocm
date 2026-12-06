@@ -462,7 +462,7 @@
               "route": "/08-fun-cases/case-13-travel-planner-browser"
             },
             {
-              "description": "OpenClaw + 旗舰 Qwen3.6-35B-A3B 实战",
+              "description": "OpenClaw + 旗舰 Qwen4-35B-A3B 实战",
               "kind": "page",
               "label": "Case 14 OpenClaw 24h 全隐私飞书管家中枢",
               "pageId": "filesystem:08-fun-cases/case-14-openclaw-hub.mdx",

@@ -575,7 +575,7 @@
       "route": "/08-fun-cases/case-14-openclaw-hub",
       "title": "Case 14：24 小时全隐私飞书/多端个人管家中枢",
       "url": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases/case-14-openclaw-hub",
-      "description": "OpenClaw + 旗舰 Qwen3.6-35B-A3B 实战"
+      "description": "OpenClaw + 旗舰 Qwen4-35B-A3B 实战"
     },
     {
       "contentType": "doc",
@@ -652,7 +652,7 @@
       "route": "/en",
       "title": "hello-rocm Documentation",
       "url": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/en",
-      "description": "Turn your AMD PC into an everyday AI assistant for study and work — from local deployment (Gemma 4 E4B/12B, Qwen3.5-9B, Qwen3.6-35B-A3B) to WorkBuddy office automation, shareable Knowledge MCP, Chinese LoRA fine-tuning, and AMD Quark / Hyperloom acceleration."
+      "description": "Turn your AMD PC into an everyday AI assistant for study and work — from local deployment (Gemma 4 E4B/12B, Qwen3.5-9B, Qwen4-35B-A3B) to WorkBuddy office automation, shareable Knowledge MCP, Chinese LoRA fine-tuning, and AMD Quark / Hyperloom acceleration."
     },
     {
       "contentType": "doc",

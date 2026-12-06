@@ -303,7 +303,7 @@ ss -ltnp        # 无任何 TCP 监听端口
 
 | 学习阶段 | 对应教程 | 推荐工作区模板 |
 |---------|---------|---------|
-| 大模型部署 | [第 1 章：Gemma 4 / Qwen3.5 / Qwen3.6 部署](/hello-rocm/preview/dev_1.0/01-first-model) | ROCm + PyTorch |
+| 大模型部署 | [第 1 章：Gemma 4 / Qwen3.5 / Qwen4 部署](/hello-rocm/preview/dev_1.0/01-first-model) | ROCm + PyTorch |
 | LoRA 微调 | [第 5 章：中文 LoRA 微调与人设分身实战](/hello-rocm/preview/dev_1.0/05-fine-tune) | ROCm + PyTorch + Transformers |
 | 量化与加速 | [第 6 章：AMD Quark 量化对比与 Hyperloom 加速](/hello-rocm/preview/dev_1.0/06-optimize-speed) | ROCm + PyTorch |
 | 组队学习 | [hello-rocm 组队学习](/hello-rocm/preview/dev_1.0/learning) | 由 Datawhale 组队营提供 |

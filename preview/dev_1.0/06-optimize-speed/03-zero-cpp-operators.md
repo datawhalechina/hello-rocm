@@ -91,7 +91,7 @@ export TORCH_BLAS_PREFER_HIPBLASLT=1
 
 ## 四、第三招：推理大杀器 —— 一键点亮 AMD 官方 [`ROCm/aiter`](https://github.com/ROCm/aiter) 算子库！
 
-如果你在 Ubuntu 或 [AMD Radeon Cloud](/hello-rocm/preview/dev_1.0/cloud/amd-radeon-cloud) 上运行第 1.5 节的工业级引擎 **`vLLM`**，AMD 官方工程师团队已经提前把大模型推理最吃性能的所有核心部件——包括 **PagedAttention、FlashAttention、Fused MoE（专为 `Qwen3.6-35B-A3B` 混合专家加速！）、RMSNorm 与量化反量化**——用极致汇编与 HIP/Triton 打磨成了开源王牌库：**[`ROCm/aiter`（AI Tensor Engine for ROCm）](https://github.com/ROCm/aiter)**！
+如果你在 Ubuntu 或 [AMD Radeon Cloud](/hello-rocm/preview/dev_1.0/cloud/amd-radeon-cloud) 上运行第 1.5 节的工业级引擎 **`vLLM`**，AMD 官方工程师团队已经提前把大模型推理最吃性能的所有核心部件——包括 **PagedAttention、FlashAttention、Fused MoE（专为 `Qwen4-35B-A3B` 混合专家加速！）、RMSNorm 与量化反量化**——用极致汇编与 HIP/Triton 打磨成了开源王牌库：**[`ROCm/aiter`（AI Tensor Engine for ROCm）](https://github.com/ROCm/aiter)**！
 
 你一行算子代码都不用碰，只需在启动 `vLLM` 时开启环境变量：
 

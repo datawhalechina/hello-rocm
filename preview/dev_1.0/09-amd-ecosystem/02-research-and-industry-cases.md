@@ -51,7 +51,7 @@ sidebar:
 ## 方向四：⚡ 旗舰统一内存 AI PC 极限压榨 —— Strix Halo 128GB 与 `Strix Arena`
 
 以 **AMD Ryzen AI Max+ 395（代号 Strix Halo，`gfx1151`）** 为代表的新一代桌面迷你工作站，凭借 **最高 128GB 256-bit LPDDR5X 统一内存（可划拨高达 96GB～110GB 作为连续 GPU 显存！）**，彻底改写了个人桌面跑大模型的天花板：
-- 以往必须买两三张昂贵专业卡拼服务器才能塞下的 **`Qwen3.6-35B-A3B`（FP8 / Q8_0）** 乃至 **70B～120B 级稀疏 MoE 大模型**，现在一台巴掌大的静音桌面迷你主机就能单机全层放入 GPU 流畅对话！
+- 以往必须买两三张昂贵专业卡拼服务器才能塞下的 **`Qwen4-35B-A3B`（FP8 / Q8_0）** 乃至 **70B～120B 级稀疏 MoE 大模型**，现在一台巴掌大的静音桌面迷你主机就能单机全层放入 GPU 流畅对话！
 - 想查看不同模型、不同量化档位、不同推理引擎在 Ryzen AI Max+ 395 真机上的实测 `Prefill` 与 `Decode tok/s` 权威横评榜单及一键复现参数？欢迎随时查阅社区联合维护的实时基准站：
   👉 **[Strix Arena 真机性能排行榜（strix-arena.web.app）](https://strix-arena.web.app/)**！
 

@@ -1,6 +1,6 @@
 ---
 title: "hello-rocm Documentation"
-description: "Turn your AMD PC into an everyday AI assistant for study and work — from local deployment (Gemma 4 E4B/12B, Qwen3.5-9B, Qwen3.6-35B-A3B) to WorkBuddy office automation, shareable Knowledge MCP, Chinese LoRA fine-tuning, and AMD Quark / Hyperloom acceleration."
+description: "Turn your AMD PC into an everyday AI assistant for study and work — from local deployment (Gemma 4 E4B/12B, Qwen3.5-9B, Qwen4-35B-A3B) to WorkBuddy office automation, shareable Knowledge MCP, Chinese LoRA fine-tuning, and AMD Quark / Hyperloom acceleration."
 mode: custom
 ---
 
@@ -10,7 +10,7 @@ mode: custom
 
 # hello-rocm
 
-Your First Hands-On Station for AI & Agentic AI on AMD. Turn your AMD PC into an everyday AI assistant for study and work — from local deployment (Gemma 4 E4B/12B, Qwen3.5-9B, Qwen3.6-35B-A3B) to WorkBuddy office automation, shareable Knowledge MCP, Chinese LoRA fine-tuning, and AMD Quark / Hyperloom acceleration.
+Your First Hands-On Station for AI & Agentic AI on AMD. Turn your AMD PC into an everyday AI assistant for study and work — from local deployment (Gemma 4 E4B/12B, Qwen3.5-9B, Qwen4-35B-A3B) to WorkBuddy office automation, shareable Knowledge MCP, Chinese LoRA fine-tuning, and AMD Quark / Hyperloom acceleration.
 
 <div class="hr-start">
 
@@ -43,7 +43,7 @@ Explore official AMD open-source projects, gfx hardware dictionary, free Radeon 
 
 **[4 Tiered Flagship Models × 3 Standard Engines](/hello-rocm/preview/dev_1.0/en/01-first-model)**
 
-Standardized on Gemma 4 E4B (8G entry), Qwen3.5-9B & Gemma 4 12B (16G+ sweet-spot), and Qwen3.6-35B-A3B (64G+ unified memory flagship) served via llama-server, lemonade-server, and vLLM.
+Standardized on Gemma 4 E4B (8G entry), Qwen3.5-9B & Gemma 4 12B (16G+ sweet-spot), and Qwen4-35B-A3B (64G+ unified memory flagship) served via llama-server, lemonade-server, and vLLM.
 
 **[Zero-Code Office & Coding First](/hello-rocm/preview/dev_1.0/en/02-connect-tools)**
 

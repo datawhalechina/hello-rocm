@@ -27,7 +27,7 @@ sidebar:
 |:---|:---|
 | **验证硬件与系统** | Windows 11 / Ubuntu 24.04 / macOS |
 | **底层推理服务引擎** | `llama-server`（`:8080`，加 `--cache-reuse 256`）或 `vLLM`（`:8000`，加 `--enable-prefix-caching`） |
-| **推荐主体模型** | 🔵 **`Gemma 4 12B`** 或 **`Qwen3.5-9B`**；🟣 **`Qwen3.6-35B-A3B`**；🟢 **`Gemma 4 E4B`** |
+| **推荐主体模型** | 🔵 **`Gemma 4 12B`** 或 **`Qwen3.5-9B`**；🟣 **`Qwen4-35B-A3B`**；🟢 **`Gemma 4 E4B`** |
 | **标准配置模板** | 仓库 [`src/configs/qoder-openai-compatible.json`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/configs/qoder-openai-compatible.json) |
 
 ---

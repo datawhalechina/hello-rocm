@@ -86,7 +86,7 @@
 - [Case 11：Qoder 全离线 AI 编程搭档](https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases/case-11-qoder-offline-ide): 断网环境与内网代码重构单测生成实战
 - [Case 12：终端自主修 Bug 智能体与百行源码手搓](https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases/case-12-codex-and-toy-cli): Codex CLI & toy-cli 双重修炼
 - [Case 13：网页自动化操控与高德 MCP 智能旅行规划师](https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases/case-13-travel-planner-browser): 多智能体查天气算路线全自动出路书
-- [Case 14：24 小时全隐私飞书/多端个人管家中枢](https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases/case-14-openclaw-hub): OpenClaw + 旗舰 Qwen3.6-35B-A3B 实战
+- [Case 14：24 小时全隐私飞书/多端个人管家中枢](https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases/case-14-openclaw-hub): OpenClaw + 旗舰 Qwen4-35B-A3B 实战
 - [Case 15：从扫雷推理挑战赛](https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases/case-15-minesweeper-and-game-ai): 《我的世界》AI 搭档到文字跑团剧场 · 边玩游戏边悟透 Agent 工程哲学
 - [Case XX：\[案例标题\]](https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases/_CASE_TEMPLATE): [一句话点明实用获得感的副标题]
 
@@ -107,7 +107,7 @@
 
 ### Docs
 
-- [hello-rocm Documentation](https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/en): Turn your AMD PC into an everyday AI assistant for study and work — from local deployment (Gemma 4 E4B/12B, Qwen3.5-9B, Qwen3.6-35B-A3B) to WorkBuddy office automation, shareable Knowledge MCP, Chinese LoRA fine-tuning, and AMD Quark / Hyperloom acceleration.
+- [hello-rocm Documentation](https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/en): Turn your AMD PC into an everyday AI assistant for study and work — from local deployment (Gemma 4 E4B/12B, Qwen3.5-9B, Qwen4-35B-A3B) to WorkBuddy office automation, shareable Knowledge MCP, Chinese LoRA fine-tuning, and AMD Quark / Hyperloom acceleration.
 
 ## Agent skills
 

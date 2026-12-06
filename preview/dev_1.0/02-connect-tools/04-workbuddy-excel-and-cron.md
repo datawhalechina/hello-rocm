@@ -57,7 +57,7 @@ EOF
 
 ### Step 2：在 WorkBuddy（Craft 模式）发送「零幻觉自动填表金牌提示词」
 
-确认 WorkBuddy 处于 **Craft 模式** 且绑定了 `sandbox` 目录（推荐选用中文抽取超稳的 **`Qwen3.5-9B`**，或 8G 档 **`Gemma 4 E4B`** / 旗舰 **`Qwen3.6-35B-A3B`**），直接发送以下指令：
+确认 WorkBuddy 处于 **Craft 模式** 且绑定了 `sandbox` 目录（推荐选用中文抽取超稳的 **`Qwen3.5-9B`**，或 8G 档 **`Gemma 4 E4B`** / 旗舰 **`Qwen4-35B-A3B`**），直接发送以下指令：
 
 ```text
 请扫描当前沙箱下 inbox_docs/ 文件夹中的所有单据文件，逐一提取信息并在 output/ 目录下生成一份标准的 Excel 表格文件 `output/10月部门报销自动汇总表.xlsx`：

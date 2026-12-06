@@ -46,7 +46,7 @@ sidebar:
 
 ### 方式 B（高手偷懒推荐！）：直接套用本仓库已验证的 `models.json` 全家桶配置
 
-如果你想像切换电视频道一样，在 WorkBuddy 里随时一键切换 **三大引擎 × 四大主体模型（`Gemma 4 E4B` / `Qwen3.5-9B` / `Gemma 4 12B` / `Qwen3.6-35B-A3B`）**，可以直接使用本仓库经过自动化单测校验的标准模板 **[`src/configs/workbuddy-models.json`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/configs/workbuddy-models.json)**！
+如果你想像切换电视频道一样，在 WorkBuddy 里随时一键切换 **三大引擎 × 四大主体模型（`Gemma 4 E4B` / `Qwen3.5-9B` / `Gemma 4 12B` / `Qwen4-35B-A3B`）**，可以直接使用本仓库经过自动化单测校验的标准模板 **[`src/configs/workbuddy-models.json`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/configs/workbuddy-models.json)**！
 
 :::danger{title="全书第一号避坑重点（必看！）"}
 当你直接编辑底层的 **`~/.workbuddy/models.json`**（Windows 位于 `%USERPROFILE%\.workbuddy\models.json`）配置文件时，里面的 **`url` 字段代表完整请求端点，必须写全 `/v1/chat/completions` 后缀**（而在上面的图形界面 Base URL 输入框里只写到 `/v1`）！写错后缀是新手遇到 `404 Not Found` 的头号元凶！
@@ -94,16 +94,16 @@ sidebar:
       "supportsVision": true
     },
     {
-      "id": "rocm-lemonade-qwen36-35b",
-      "name": "Local Strix Halo 旗舰 - Qwen3.6-35B-A3B (lemonade-server :13305)",
+      "id": "rocm-lemonade-qwen4-35b",
+      "name": "Local Strix Halo 旗舰 - Qwen4-35B-A3B (lemonade-server :13305)",
       "provider": "openai-compatible",
-      "model": "Qwen3.6-35B-A3B-GGUF",
+      "model": "Qwen4-35B-A3B-GGUF",
       "url": "http://127.0.0.1:13305/v1/chat/completions",
       "apiKey": "local-rocm",
       "maxContextTokens": 32768,
       "maxOutputTokens": 8192,
       "supportsToolCall": true,
-      "supportsVision": false
+      "supportsVision": true
     },
     {
       "id": "rocm-vllm-qwen35-9b",

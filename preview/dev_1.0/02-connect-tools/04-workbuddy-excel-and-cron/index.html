@@ -40,7 +40,7 @@
 <p>如果是不懂工程约束的新手直接让 AI “填表”，有些粗心的模型可能会顺手瞎编一个 <code>12345678</code> 的假发票号——在财务场景里这可是大忌！接下来看我们如何用 <strong>「字段契约 + 缺失项兜底规则」</strong> 让本地模型稳如老会计。</p>
 <hr/>
 <h3 id="step-2在-workbuddycraft-模式发送零幻觉自动填表金牌提示词"><a class="blume-heading-anchor" href="#step-2在-workbuddycraft-模式发送零幻觉自动填表金牌提示词">Step 2：在 WorkBuddy（Craft 模式）发送「零幻觉自动填表金牌提示词」</a></h3>
-<p>确认 WorkBuddy 处于 <strong>Craft 模式</strong> 且绑定了 <code>sandbox</code> 目录（推荐选用中文抽取超稳的 <strong><code>Qwen3.5-9B</code></strong>，或 8G 档 <strong><code>Gemma 4 E4B</code></strong> / 旗舰 <strong><code>Qwen3.6-35B-A3B</code></strong>），直接发送以下指令：</p>
+<p>确认 WorkBuddy 处于 <strong>Craft 模式</strong> 且绑定了 <code>sandbox</code> 目录（推荐选用中文抽取超稳的 <strong><code>Qwen3.5-9B</code></strong>，或 8G 档 <strong><code>Gemma 4 E4B</code></strong> / 旗舰 <strong><code>Qwen4-35B-A3B</code></strong>），直接发送以下指令：</p>
 <pre class="astro-code astro-code-themes github-light github-dark" style="--shiki-light:#24292e;--shiki-dark:#e1e4e8;--shiki-light-bg:#fff;--shiki-dark-bg:#24292e;overflow-x:auto" tabindex="0" data-language="text"><code><span class="line"><span>请扫描当前沙箱下 inbox_docs/ 文件夹中的所有单据文件，逐一提取信息并在 output/ 目录下生成一份标准的 Excel 表格文件 `output/10月部门报销自动汇总表.xlsx`：</span></span>
 <span class="line"><span></span></span>
 <span class="line"><span>1. 表头列严格按以下 7 列排列：</span></span>

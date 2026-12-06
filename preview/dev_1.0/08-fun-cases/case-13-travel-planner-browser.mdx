@@ -29,7 +29,7 @@ sidebar:
 |:---|:---|
 | **验证硬件与系统** | Ubuntu 24.04 / Windows 11（🔵 16G+ 独显或 🟣 Ryzen AI Max+ 395） |
 | **底层推理服务引擎** | `llama-server`（`:8080`）/ `lemonade-server`（`:13305`）/ `vLLM`（`:8000`） |
-| **推荐主体模型** | 🔵 **`Qwen3.5-9B`** 或 **`Gemma 4 12B`**；🟣 旗舰 **`Qwen3.6-35B-A3B`**（多工具连续规划极稳！） |
+| **推荐主体模型** | 🔵 **`Qwen3.5-9B`** 或 **`Gemma 4 12B`**；🟣 旗舰 **`Qwen4-35B-A3B`**（多工具连续规划极稳！） |
 | **配套仓库源码与安全要求** | 仓库 [`src/cases/hello-agents/smart-travel-planner`](https://github.com/datawhalechina/hello-rocm/tree/dev_1.0/src/cases/hello-agents/smart-travel-planner)；**高德免费 API Key 必须存入本地 `.env` 且严禁提交 Git！** |
 
 ---

@@ -60,7 +60,7 @@ export LOCAL_ROCM_API_KEY="local-rocm"
 **两个关键避坑配置点**（均已在 [`src/configs/codex-config.toml`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/configs/codex-config.toml) 中为你配妥）：
 - **`wire_api = "chat"`**：必须显式指定走标准的 `/v1/chat/completions` 接口（否则新版 CLI 可能默认尝试云端专属的 `responses` 接口导致本地报 `404`）；
 - **`approval_policy = "on-request"` + `sandbox_mode = "workspace-write"`**：完美契合我们的「三条安全铁律」——只允许修改当前沙箱目录文件，执行高风险命令前必须经过你敲回车点头同意！
-- *(若你后台跑的是 `gemma-4-e4b` 或 `lemonade_rocm` 上的 `Qwen3.6-35B-A3B-GGUF`，只需对应修改第一行的 `model` 和第二行的 `model_provider` 即可！)*
+- *(若你后台跑的是 `gemma-4-e4b` 或 `lemonade_rocm` 上的 `Qwen4-35B-A3B-GGUF`，只需对应修改第一行的 `model` 和第二行的 `model_provider` 即可！)*
 :::
 
 ### Step 2：在沙箱里放一个报错脚本，看 `Codex` 全自动修好它！

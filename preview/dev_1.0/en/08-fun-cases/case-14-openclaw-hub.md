@@ -1,6 +1,6 @@
 ---
 title: "Case 14：24 小时全隐私飞书/多端个人管家中枢"
-description: "OpenClaw + 旗舰 Qwen3.6-35B-A3B 实战"
+description: "OpenClaw + 旗舰 Qwen4-35B-A3B 实战"
 slug: "08-fun-cases/case-14-openclaw-hub"
 sidebar:
   label: "Case 14 OpenClaw 24h 全隐私飞书管家中枢"
@@ -16,7 +16,7 @@ sidebar:
 
 - **你将亲手做出什么**：
   - **输入**：你人走在校园路上或地铁里，掏出手机在 **飞书（Feishu）/ Telegram / Web 面板** 给自己家里开着的 AMD 电脑随手发一句语音或文字：*“帮我查一下家里电脑 Obsidian 里上周记的实验参数，整理成三点发回给我！”*
-  - **AI 自动执行**：火爆全球的全隐私本地智能体网关 **[`OpenClaw`](https://github.com/openclaw/openclaw)** 在你本机安全沙盒中唤醒旗舰 MoE 模型 **`Qwen3.6-35B-A3B`**（配合第 6.4 节 **Prefix Caching** 化解其庞大的系统提示词开销，次轮秒回！），自主拆解任务、调用本地技能与知识库 MCP，并把结果推回你的手机飞书聊天框；
+  - **AI 自动执行**：火爆全球的全隐私本地智能体网关 **[`OpenClaw`](https://github.com/openclaw/openclaw)** 在你本机安全沙盒中唤醒旗舰 MoE 模型 **`Qwen4-35B-A3B`**（配合第 6.4 节 **Prefix Caching** 化解其庞大的系统提示词开销，次轮秒回！），自主拆解任务、调用本地技能与知识库 MCP，并把结果推回你的手机飞书聊天框；
   - **最终交付物**：一座 24 小时待命在自己书桌上、**零云端月租费、零隐私外泄**的私人贾维斯（J.A.R.V.I.S.）多端智能体中枢！
 
 ![OpenClaw 全隐私本地智能体架构全景](/hello-rocm/preview/dev_1.0/images/05-amd-yes/openclaw/openclaw_architecture.webp)
@@ -29,7 +29,7 @@ sidebar:
 |:---|:---|
 | **验证硬件与系统** | 🟣 **AMD Ryzen AI Max+ 395（Strix Halo 64G～128G 统一内存）** / ☁️ Radeon Cloud / 🔵 24G RX 7900 XTX |
 | **底层推理服务引擎** | **`lemonade-server`（`:13305`）**、**`llama-server`（`:8080`）** 或 **`vLLM`（`:8000`）** |
-| **推荐主体模型** | 🟣 **`Qwen3.6-35B-A3B`**（35B 大脑容量稳控复杂多步规划，3B 激活参数飞速解码！）或 🔵 **`Qwen3.5-9B`** |
+| **推荐主体模型** | 🟣 **`Qwen4-35B-A3B`**（35B 大脑容量稳控复杂多步规划，~3B 激活参数飞速解码，原生支持 1M 上下文！）或 🔵 **`Qwen3.5-9B`** |
 | **⚠️ 生死线必配参数** | **必须开启 `--ctx-size 65536`（至少 `49152`）+ Prefix Caching（`--cache-reuse 256` / `--enable-prefix-caching`）！** |
 
 :::info{title="为什么跑 OpenClaw 必须开大上下文 + Prefix Caching？（真机实测揭秘！）"}
@@ -47,12 +47,12 @@ sidebar:
 ### Step 1：用 `64K` 窗口 + Prefix Caching 启动本地旗舰模型服务
 
 ```bash
-# 方案 1：使用 llama-server 启动 Qwen3.6-35B-A3B (Q4_K_M) 并开启 64K 窗口 + 对称 Q8 KV 省显存 + 前缀缓存
-llama-server \
-  -m ~/ai_workspace/models/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-Q4_K_M.gguf \
-  --alias qwen3.6-35b-a3b \
+# 方案 1：使用 llama-server 启动 Qwen4-35B-A3B (UD-Q4_K_M) 并开启 64K 窗口 + 对称 Q8 KV 省显存 + 前缀缓存
+./llama-b*/llama-server \
+  -m ~/ai_workspace/models/qwen4-35b-a3b/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf \
+  --alias qwen4-35b-a3b \
   --host 127.0.0.1 --port 8080 \
-  -ngl 99 -fa on \
+  -ngl 99 -fa on --lazy-mode auto \
   --ctx-size 65536 -ctk q8_0 -ctv q8_0 \
   --jinja --cache-reuse 256
 ```
@@ -70,7 +70,7 @@ openclaw onboard
 在初始化配置向导（或 `~/.openclaw/openclaw.json`）中：
 1. **Model Provider**：选择 `Custom OpenAI Compatible`；
 2. **Base URL**：填入 `http://127.0.0.1:8080/v1` ｜ **API Key**：`local-rocm`（第三方通道如飞书 App Secret 请统一通过环境变量 / `.env` 注入，切勿明文提交仓库）；
-3. **Model ID**：`qwen3.6-35b-a3b`（并将模型 `contextWindow` 显式声明为 `65536`）。
+3. **Model ID**：`qwen4-35b-a3b`（并将模型 `contextWindow` 显式声明为 `65536`）。
 
 ### Step 3：打开本地控制面板验收（可选绑定飞书机器人长连接免公网 IP！）
 

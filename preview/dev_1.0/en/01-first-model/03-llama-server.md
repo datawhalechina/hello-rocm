@@ -11,7 +11,7 @@ sidebar:
 
 开源项目 **[`ggml-org/llama.cpp`](https://github.com/ggml-org/llama.cpp)** 内置的 **`llama-server`** 是单机与桌面端部署开源大模型的高效推理引擎。它直接加载高度紧凑的 **GGUF（GGML Universal File）单文件量化权重格式**，将模型参数、分词器词表与元数据封装于一体，并通过 C/C++ 底层计算图实现低内存占用的快速推理：
 - **双图形计算后端**：同时支持针对 AMD RDNA 3 / 3.5 / 4 架构深度优化的 **ROCm HIP 后端**，以及依赖标准显卡驱动即可运行的 **Vulkan 跨平台加速后端**；
-- **完整 Agent 协议兼容**：通过启用 `--jinja` 参数，引擎可按模型原生的 Chat Template 模板解析 `Gemma 4` 与 `Qwen3.5 / 3.6` 的结构化函数调用（Tool Calling），稳定支撑后续 WorkBuddy 与 `Qoder` 客户端。
+- **完整 Agent 协议兼容**：通过启用 `--jinja` 参数，引擎可按模型原生的 Chat Template 模板解析 `Gemma 4` 与 `Qwen3.5 / Qwen4` 的结构化函数调用（Tool Calling），稳定支撑后续 WorkBuddy 与 `Qoder` 客户端。
 
 :::tip{title="通俗类比：免装复杂环境的“便携单反一体机”"}
 很多专业推理框架需要安装整套 Python 依赖和容器环境；而 `llama-server` 就像一台轻便的一体化便携相机——把引擎程序（几十 MB 的单一可执行文件）和打包好的 `.gguf` 模型胶卷放在同一个文件夹里，插上电就能直接拍出高质量照片。
@@ -37,13 +37,14 @@ sidebar:
 
 ```bash
 mkdir -p ~/ai_workspace/llama-cpp && cd ~/ai_workspace/llama-cpp
-# 下载官方最新 Ubuntu Vulkan x64 预编译包（自动获取最新 Release 链接）
-LATEST_URL=$(curl -s https://api.github.com/repos/ggml-org/llama.cpp/releases/latest \
-  | grep "browser_download_url.*bin-ubuntu-vulkan-x64.tar.gz" | cut -d '"' -f 4 | head -n 1)
-curl -L "$LATEST_URL" -o llama-vulkan.tar.gz
-tar -xzf llama-vulkan.tar.gz
-# 验证版本并确认识别到 AMD Radeon GPU
-./build/bin/llama-server --version
+# 下载官方最新带预编译二进制的 Ubuntu Vulkan x64 包（跳过无二进制资产的版本 tag）
+LATEST_URL=$(curl -s "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=10" \
+  | grep -o "https://[^\"]*bin-ubuntu-vulkan-x64\.tar\.gz" | head -n 1)
+curl -fL "$LATEST_URL" -o llama-vulkan.tar.gz
+tar -xzf llama-vulkan.tar.gz && rm -f llama-vulkan.tar.gz
+# 验证版本并确认识别到 AMD Radeon GPU（解压目录名形如 llama-b13024）
+./llama-b*/llama-server --version
+./llama-b*/llama-server --list-devices
 ```
 
 *(补充方式 B：如果你在 Linux 上追求极致 ROCm HIP 原生编译或使用官方容器，也可以直接拉取 AMD 官方维护的 `docker pull rocm/llama.cpp:llama.cpp-b4855_rocm6.3_ubuntu22.04_server` 或执行 `cmake -B build -DGGML_HIP=ON && cmake --build build --config Release -j $(nproc)`。)*
@@ -67,12 +68,12 @@ modelscope download --model unsloth/Qwen3.5-9B-GGUF \
 modelscope download --model unsloth/gemma-4-12B-it-GGUF \
   gemma-4-12B-it-Q4_K_M.gguf --local_dir ./models/gemma-4-12b
 
-# 🟣 档位三（64G～128G 旗舰统一内存 AI PC 如 Max+ 395）：Qwen3.6-35B-A3B (~21.5 GB)
-modelscope download --model unsloth/Qwen3.6-35B-A3B-GGUF \
-  Qwen3.6-35B-A3B-Q4_K_M.gguf --local_dir ./models/qwen3.6-35b-a3b
+# 🟣 档位三（64G～128G 旗舰统一内存 AI PC 如 Max+ 395）：Qwen4-35B-A3B (UD-Q4_K_M 双分片共 ~35.2 GB)
+modelscope download --model unsloth/Qwen4-35B-A3B-GGUF \
+  --include "UD-Q4_K_M/*" --local_dir ./models/qwen4-35b-a3b
 ```
 
-*(小贴士：Windows PowerShell 同学把行尾的反斜杠 `\` 换成反引号 `` ` `` 或合并成一行运行即可，例如下载到 `D:\ai_workspace\models\gemma-4-e4b`！)*
+*(小贴士：① Windows PowerShell 同学把行尾的反斜杠 `\` 换成反引号 `` ` `` 或合并成一行运行即可，例如下载到 `D:\ai_workspace\models\gemma-4-e4b`；② `Qwen4-35B-A3B` 的 `UD-Q4_K_M` 为 `00001-of-00002.gguf` + `00002-of-00002.gguf` 双分片文件，启动时只需将 `-m` 指向第一个分片 `00001-of-00002.gguf`，`llama-server` 会自动加载其余分片；可按需追加 `--lazy-mode auto` 懒加载 Engram 查表；运行短响应测速或 JSON 抽取任务时，建议追加 `--reasoning off` 关闭默认深度思考以避免额外思考 Token 消耗！)*
 
 ---
 
@@ -83,7 +84,7 @@ modelscope download --model unsloth/Qwen3.6-35B-A3B-GGUF \
 ### 🐧 Ubuntu / Linux 启动命令
 
 ```bash
-./build/bin/llama-server \
+./llama-b*/llama-server \
   -m ./models/gemma-4-e4b/gemma-4-E4B-it-Q4_K_M.gguf \
   --alias gemma-4-e4b \
   --host 127.0.0.1 \

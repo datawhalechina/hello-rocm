@@ -48,7 +48,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0
 
 **[四大分档模型 × 三大引擎部署](/hello-rocm/preview/dev_1.0/01-first-model)**
 
-主体采用 Gemma 4 E4B（入门）、Qwen3.5-9B & Gemma 4 12B（甜点）与 Qwen3.6-35B-A3B（旗舰），锁定三大标准引擎极速起跑。
+主体采用 Gemma 4 E4B（入门）、Qwen3.5-9B & Gemma 4 12B（甜点）与 Qwen4-35B-A3B（旗舰），锁定三大标准引擎极速起跑。
 
 **[零代码办公与编程先行](/hello-rocm/preview/dev_1.0/02-connect-tools)**
 
@@ -132,7 +132,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/00-guide
 :::
 
 :::note{title="端侧中小模型的实用性现状"}
-过去端侧小模型常因指令遵循与格式稳定性不足而难以胜任工程任务；而新一代开源模型（如 **`Gemma 4 E4B` / `12B`**、**`Qwen3.5-9B`** 与混合专家模型 **`Qwen3.6-35B-A3B`**）在推理精度与结构化输出上已有显著提升，可在消费级 AMD 硬件上稳定完成工具调用（Tool Calling）、多模态理解与结构化信息抽取。
+过去端侧小模型常因指令遵循与格式稳定性不足而难以胜任工程任务；而新一代开源模型（如 **`Gemma 4 E4B` / `12B`**、**`Qwen3.5-9B`** 与混合专家模型 **`Qwen4-35B-A3B`**）在推理精度与结构化输出上已有显著提升，可在消费级 AMD 硬件上稳定完成工具调用（Tool Calling）、多模态理解与结构化信息抽取。
 :::
 
 ---
@@ -248,11 +248,11 @@ amd-smi static 2>/dev/null || rocminfo | grep -E "Marketing Name|Name:\s+gfx" | 
 |:---|:---|:---|:---|:---|
 | **🟢 入门档 / 轻薄本档**<br/>（8G～12G 独显，或 16G～32G 锐龙核显 & NPU 本） | • 独显：RX 7600 / 7600 XT / 7700 XT / RX 9060 XT<br/>• 移动/APU：Ryzen AI 7/9 350 / HX 370 / 8845HS | **`Gemma 4 E4B`**<br/>（`google/gemma-4-E4B-it`） | `Q4_K_M`（GGUF）或 FLM NPU 格式<br/>仅占 **~3.2 GB ～ 4.8 GB**（含 32K 上下文） | 有效约 4.5B 参数（含多模态编码器总参数约 8B），原生支持图文音多模态理解、128K 上下文与工具调用，在入门独显与轻薄本上即可获得高响应速度。 |
 | **🔵 甜点主力档**<br/>（16G～24G 独立显卡） | • RDNA 3：RX 7800 XT (16G) / 7900 GRE (16G) / 7900 XT (20G) / 7900 XTX (24G)<br/>• RDNA 4：RX 9070 / RX 9070 XT (16G)<br/>• 工作站：Radeon PRO W7800 / W7900 | **双主力自由搭档**：<br/>① **`Qwen3.5-9B`**（`Qwen/Qwen3.5-9B`）<br/>② **`Gemma 4 12B`**（`google/gemma-4-12B-it`） | • `Q4_K_M` 约 **6.5 GB ～ 9.2 GB**<br/>• `Q8_0` / `FP8` 约 **10.5 GB ～ 14.5 GB** | • **`Qwen3.5-9B`**：侧重中文理解、公文与表格结构化抽取及中文 Agent 任务；<br/>• **`Gemma 4 12B`**：侧重代码生成与重构（`Qoder`）、英文文献阅读及多步逻辑推理。 |
-| **🟣 旗舰 AI PC 档**<br/>（64G～128G 统一内存工作站/迷你主机） | • **Ryzen AI Max+ 395**（Strix Halo，Radeon 8060S 40 CU 集显 + 最高 96GB 动态划拨显存） | **`Qwen3.6-35B-A3B`**<br/>（`Qwen/Qwen3.6-35B-A3B`） | `Q4_K_M` 约 **~22 GB ～ 26 GB**<br/>`Q8_0` / `BF16` 约 **38 GB ～ 72 GB** | 总参数 35B，采用稀疏混合专家（MoE）架构，每次推理仅激活约 3B 参数，兼顾大容量知识储备与接近 3B 稠密模型的生成速度。 |
-| **☁️ 免费云算力档**<br/>（手头暂无 AMD 卡 / 苹果 Mac / 老旧轻薄本） | • **AMD Radeon Cloud**（MI300X / Radeon PRO 大显存实例）<br/>• **AUP Learning Cloud** | 全系通吃！可直接体验 **`Qwen3.5-9B`**、**`Gemma 4 12B`** 乃至 **`Qwen3.6-35B-A3B`** | 支持全精度 **`BF16`** 与 **`FP8`** 高速推理及第 5 章完整 LoRA 微调 | 注册即可兑换 **100 小时中国区免费云端算力**，通过 SSH 本地端口转发即可让本机 WorkBuddy 与 `Qoder` 直接调用云端引擎。 |
+| **🟣 旗舰 AI PC 档**<br/>（64G～128G 统一内存工作站/迷你主机） | • **Ryzen AI Max+ 395**（Strix Halo，Radeon 8060S 40 CU 集显 + 最高 96GB 动态划拨显存） | **`Qwen4-35B-A3B`**<br/>（`Qwen/Qwen4-35B-A3B`） | `UD-Q4_K_M` 活跃显存约 **~25 GB ～ 28 GB**（含 Engram 双分片 ~35.2 GB）<br/>`Q8_0` / `BF16` 约 **42 GB ～ 74 GB** | 总参数 35B（含 20B Engram 懒加载表），采用稀疏混合专家（MoE）架构，每次推理仅激活约 3B 参数，支持 1M 原生上下文与原生多模态。 |
+| **☁️ 免费云算力档**<br/>（手头暂无 AMD 卡 / 苹果 Mac / 老旧轻薄本） | • **AMD Radeon Cloud**（MI300X / Radeon PRO 大显存实例）<br/>• **AUP Learning Cloud** | 全系通吃！可直接体验 **`Qwen3.5-9B`**、**`Gemma 4 12B`** 乃至 **`Qwen4-35B-A3B`** | 支持全精度 **`BF16`** 与 **`FP8`** 高速推理及第 5 章完整 LoRA 微调 | 注册即可兑换 **100 小时中国区免费云端算力**，通过 SSH 本地端口转发即可让本机 WorkBuddy 与 `Qoder` 直接调用云端引擎。 |
 
 :::info{title="给所有同学的一条省心黄金建议"}
-就算你的电脑是 24G 大显存甚至 128G 顶配，在第 1 章**第一次跑通流程时**，我们也强烈推荐先花 2 分钟下载体积最小（仅 ~2.9 GB）的 **`Gemma 4 E4B`（`Q4_K_M`）** 验证全链路畅通，再切换到 `Qwen3.5-9B`、`Gemma 4 12B` 或 `Qwen3.6-35B-A3B` 主力服役！
+就算你的电脑是 24G 大显存甚至 128G 顶配，在第 1 章**第一次跑通流程时**，我们也强烈推荐先花 2 分钟下载体积最小（仅 ~2.9 GB）的 **`Gemma 4 E4B`（`Q4_K_M`）** 验证全链路畅通，再切换到 `Qwen3.5-9B`、`Gemma 4 12B` 或 `Qwen4-35B-A3B` 主力服役！
 :::
 
 ---
@@ -308,7 +308,7 @@ ssh -N -L 8000:127.0.0.1:8000 -L 8080:127.0.0.1:8080 radeon-cloud
 
 在进入下一节前，请确认你心里已经有了这 3 个答案：
 - [x] 我已经看清了自己的显卡型号与可用显存 / 内存大小（或决定使用 AMD Radeon Cloud）；
-- [x] 我已经选定了第一颗要下载的主体模型（例如 🟢 `Gemma 4 E4B`、🔵 `Qwen3.5-9B` / `Gemma 4 12B` 或 🟣 `Qwen3.6-35B-A3B`）；
+- [x] 我已经选定了第一颗要下载的主体模型（例如 🟢 `Gemma 4 E4B`、🔵 `Qwen3.5-9B` / `Gemma 4 12B` 或 🟣 `Qwen4-35B-A3B`）；
 - [x] 我记下了自己显卡对应的 `gfx` 代号（如 `gfx1100` / `gfx1151` / `gfx1201`）。
 
 👉 接下来，用最后 **5 分钟** 看清全书与 Datawhale 六大王牌课程的衔接全景图，并把你的 24 小时专属助教 **`hello-rocm Skill`** 装进电脑：**[0.4 课程全景地图、跨课程引用体系与 `hello-rocm Skill` 伴学安装](/hello-rocm/preview/dev_1.0/00-guide/04-roadmap-and-skill)**！
@@ -451,7 +451,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/01-first-mod
 | **🟢 入门与轻薄本首选** | **`Gemma 4 E4B`** | **有效 4.5B 参数**（含词表与多模态编码器总计 ~8B，Per-Layer Embeddings 架构）；原生 **128K 上下文**，同时支持**文本 + 图像 + 音频输入**与精准函数调用 | • 原版：`google/gemma-4-E4B-it`<br/>• GGUF：搜索 `gemma-4-E4B-it-GGUF` | 适配 8G 独显与锐龙 AI 核显/NPU 轻薄本的轻量主力，资源占用低且功能完整，适合首次链路验证（`Q4_K_M` 仅 **~2.9 GB**）。 |
 | **🔵 16G 甜点中文王牌** | **`Qwen3.5-9B`** | **90 亿（9B）稠密参数**，融合 Gated DeltaNet 线性注意力混合架构，原生支持 **262K 超长上下文**、思考/非思考双模式切换与极强中文指令遵循 | • 原版：`Qwen/Qwen3.5-9B`<br/>• GGUF：`Qwen/Qwen3.5-9B-GGUF`（或社区 `bartowski/Qwen_Qwen3.5-9B-GGUF`） | **中文办公绝对主力**！第 2 章自动填 Excel、第 3 章长讲义 RAG、第 5 章中文通知 JSON 抽取表现极稳。 |
 | **🔵 16G 甜点编程/推理王牌** | **`Gemma 4 12B`** | **120 亿（12B）稠密参数**，强化的代码生成、跨语言翻译与多步数学/逻辑推理底座，原生 **128K 上下文**与多模态识图 | • 原版：`google/gemma-4-12B-it`<br/>• GGUF：搜索 `gemma-4-12B-it-GGUF` | **代码与英文科研利器**！第 2.3 节接入 `Qoder` 跨文件重构代码、读英文顶会 PDF 论文体验极佳。 |
-| **🟣 旗舰 AI PC 终极杀器** | **`Qwen3.6-35B-A3B`** | **总参数 350 亿（35B），每词仅激活 30 亿（3B）的稀疏混合专家（MoE）架构**！兼具 35B 级大脑容量与 3B 级闪电生成速度 | • 原版：`Qwen/Qwen3.6-35B-A3B`<br/>• GGUF：`Qwen/Qwen3.6-35B-A3B-GGUF` | 专为 **Ryzen AI Max+ 395（64G～128G 统一内存）** 与云算力打造，复杂多步 Agent 规划与 `OpenClaw` 管家中枢天花板！ |
+| **🟣 旗舰 AI PC 终极杀器** | **`Qwen4-35B-A3B`** | **总参数 350 亿（35B），每词仅激活约 30 亿（~3B）的稀疏混合专家（MoE）架构**，配备 20B Engram 查表嵌入（支持按需懒加载）、原生 **1M（104 万）上下文**、原生图文音多模态与可调深度思考（Apache 2.0 开源） | • 原版：`Qwen/Qwen4-35B-A3B`<br/>• GGUF：`unsloth/Qwen4-35B-A3B-GGUF`（或 `ggml-org/Qwen4-35B-A3B-GGUF`） | 专为 **Ryzen AI Max+ 395（64G～128G 统一内存）** 与云算力打造，复杂多步 Agent 规划与 `OpenClaw` 管家中枢天花板！ |
 
 ---
 
@@ -477,7 +477,7 @@ flowchart TD
 3. **[1.3 标准引擎一：`llama-server`（`llama.cpp`）轻量全能部署实战（端口 `8080`）](/hello-rocm/preview/dev_1.0/01-first-model/03-llama-server)**  
    *桌面独显与跨平台最稳首选！从魔搭拉取 GGUF 到开启 `32768` 上下文与 `--jinja` 工具调用一步到位。*
 4. **[1.4 标准引擎二：`lemonade-server` AMD AI PC 原生引擎部署实战（端口 `13305`）](/hello-rocm/preview/dev_1.0/01-first-model/04-lemonade-server)**  
-   *锐龙 AI 笔记本与 Strix Halo 迷你主机绝配！一条命令拉起 `Gemma 4 E4B`（含 NPU 低功耗模式）与旗舰 `Qwen3.6-35B-A3B`。*
+   *锐龙 AI 笔记本与 Strix Halo 迷你主机绝配！一条命令拉起 `Gemma 4 E4B`（含 NPU 低功耗模式）与旗舰 `Qwen4-35B-A3B`。*
 5. **[1.5 标准引擎三：`vLLM` 工业级高并发部署、三大引擎横评与 `self-llm` 导流（端口 `8000`）](/hello-rocm/preview/dev_1.0/01-first-model/05-vllm-server)**  
    *体验数据中心级高吞吐服务，完成《三大引擎选型对比表》与《本机测速记录卡》，并对接 Datawhale `self-llm` 专精课。*
 
@@ -511,7 +511,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/01-first-mod
 
 - **有效参数与分层嵌入架构（如 `Gemma 4 E4B`）**：`E4B` 表示 **Effective 4B（核心计算骨干有效参数约 45 亿）**；加上多语言词表嵌入（Per-Layer Embeddings）与视觉/音频多模态编码器后总参数约 80 亿，推理主干仍保持 4.5B 级的低算力开销；
 - **稠密架构（Dense Model，如 `Qwen3.5-9B`、`Gemma 4 12B`）**：每次前向推理生成 Token 时，模型全部 90 亿或 120 亿参数均需参与矩阵运算。参数量越大，模型的知识容量与复杂逻辑推理能力通常越强，但对应的存储体积与访存开销也同步线性增加；
-- **稀疏混合专家架构（MoE，Mixture of Experts，如 `Qwen3.6-35B-A3B`）**：名称中的 `35B` 代表模型总参数量为 350 亿（所有参数权重均需常驻显存或统一内存），而 **`A3B`（Active 3B）** 表示路由网络（Router）在生成每个 Token 时仅动态激活最相关的约 30 亿专家子网络参数参与计算。因此 MoE 架构能够在保留 35B 级知识广度的同时，获得接近 3B 稠密模型的极高推理吞吐速度。
+- **稀疏混合专家架构（MoE，Mixture of Experts，如 `Qwen4-35B-A3B`）**：名称中的 `35B` 代表模型核心参数量为 350 亿，而 **`A3B`（Active ~3B）** 表示路由网络（Router）在生成每个 Token 时仅动态激活最相关的约 30 亿专家子网络参数参与计算；此外，`Qwen4-35B-A3B` 还配备了约 20B 容量的每层 N-gram 查表嵌入（Engram），支持通过 `llama.cpp` 按需懒加载（`--lazy-mode auto`）保留在 SSD 中，在保留 35B 级知识广度的同时兼顾 3B 级极高推理吞吐与 1M 原生上下文。
 
 :::tip{title="通俗类比：调音台旋钮与“专家会诊团”"}
 可以把模型里的每一个参数想象成调音台上的微调旋钮：稠密模型（Dense）就像每次答题都让全校 **90 亿名老师（旋钮）** 一起开会表决，知识扎实但人多耗力；而混合专家模型（MoE，如 `35B-A3B`）就像一座 **350 亿人的百科专家大楼**，平时大楼要全装进内存里，但每当遇到一个问题，前台只精准叫出最懂这个领域的 **30 亿位专家（Active 3B）** 现场会诊——既聪明绝顶，出字速度又快得像轻量小模型！
@@ -575,10 +575,10 @@ $$\text{总显存占用} \approx \underbrace{\text{① 模型权重体积}}_{\te
 | **`Qwen3.5-9B`** | `BF16` | ~18.2 GB | ~1.8 GB | **~21.5 GB** | 🔵 24G 独显（7900 XTX）或 ☁️ 云算力 |
 | **`Gemma 4 12B`** | **`Q4_K_M`** | ~7.3 GB | ~1.6 GB | **~10.2 GB** | 🔵 **16G～24G 甜点独显代码/推理主力** |
 | **`Gemma 4 12B`** | `Q8_0` | ~12.8 GB | ~2.0 GB | **~16.2 GB** | 🔵 20G～24G 独显或 64G+ AI PC |
-| **`Qwen3.6-35B-A3B`** | **`Q4_K_M`** | ~21.5 GB | ~1.5 GB | **~24.5 GB ～ 26 GB** | 🟣 **64G～128G 统一内存 AI PC（Max+ 395）主力** |
-| **`Qwen3.6-35B-A3B`** | `Q8_0` | ~37.5 GB | ~2.2 GB | **~41.5 GB** | 🟣 128G Strix Halo 或 ☁️ Radeon Cloud |
+| **`Qwen4-35B-A3B`** | **`UD-Q4_K_M` / `Q4_K_M`** | 活跃权重 ~23.7 GB*<br/>（含 Engram 双分片 ~35.2 GB） | ~1.5 GB | **~26.6 GB ～ 38 GB** | 🟣 **64G～128G 统一内存 AI PC（Max+ 395）主力** |
+| **`Qwen4-35B-A3B`** | `Q8_0` | ~38.2 GB（含 Engram 双分片 ~60.0 GB） | ~2.2 GB | **~41.8 GB ～ 63 GB** | 🟣 128G Strix Halo 或 ☁️ Radeon Cloud |
 
-*(注：`Gemma 4 E4B` 的 `BF16` 原版文件因包含完整多模态视觉/音频编码器与大词表嵌入层，总文件约 ~9GB～15GB，而在端侧量化为 GGUF 后极为精巧紧凑。)*
+*(注：`Gemma 4 E4B` 的 `BF16` 原版文件因包含完整多模态视觉/音频编码器与大词表嵌入层，总文件约 ~9GB～15GB，而在端侧量化为 GGUF 后极为精巧紧凑；`Qwen4-35B-A3B` 因额外包含 20B Engram 查表嵌入，`UD-Q4_K_M` 完整双分片磁盘占用约 35.2 GB，配合 `llama.cpp` `--lazy-mode auto` 可将 Engram 表留在 SSD 按需读取，实际常驻显存/统一内存仅约 25–27 GB。)*
 
 ---
 
@@ -819,7 +819,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/01-first-mod
 
 开源项目 **[`ggml-org/llama.cpp`](https://github.com/ggml-org/llama.cpp)** 内置的 **`llama-server`** 是单机与桌面端部署开源大模型的高效推理引擎。它直接加载高度紧凑的 **GGUF（GGML Universal File）单文件量化权重格式**，将模型参数、分词器词表与元数据封装于一体，并通过 C/C++ 底层计算图实现低内存占用的快速推理：
 - **双图形计算后端**：同时支持针对 AMD RDNA 3 / 3.5 / 4 架构深度优化的 **ROCm HIP 后端**，以及依赖标准显卡驱动即可运行的 **Vulkan 跨平台加速后端**；
-- **完整 Agent 协议兼容**：通过启用 `--jinja` 参数，引擎可按模型原生的 Chat Template 模板解析 `Gemma 4` 与 `Qwen3.5 / 3.6` 的结构化函数调用（Tool Calling），稳定支撑后续 WorkBuddy 与 `Qoder` 客户端。
+- **完整 Agent 协议兼容**：通过启用 `--jinja` 参数，引擎可按模型原生的 Chat Template 模板解析 `Gemma 4` 与 `Qwen3.5 / Qwen4` 的结构化函数调用（Tool Calling），稳定支撑后续 WorkBuddy 与 `Qoder` 客户端。
 
 :::tip{title="通俗类比：免装复杂环境的“便携单反一体机”"}
 很多专业推理框架需要安装整套 Python 依赖和容器环境；而 `llama-server` 就像一台轻便的一体化便携相机——把引擎程序（几十 MB 的单一可执行文件）和打包好的 `.gguf` 模型胶卷放在同一个文件夹里，插上电就能直接拍出高质量照片。
@@ -845,13 +845,14 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/01-first-mod
 
 ```bash
 mkdir -p ~/ai_workspace/llama-cpp && cd ~/ai_workspace/llama-cpp
-# 下载官方最新 Ubuntu Vulkan x64 预编译包（自动获取最新 Release 链接）
-LATEST_URL=$(curl -s https://api.github.com/repos/ggml-org/llama.cpp/releases/latest \
-  | grep "browser_download_url.*bin-ubuntu-vulkan-x64.tar.gz" | cut -d '"' -f 4 | head -n 1)
-curl -L "$LATEST_URL" -o llama-vulkan.tar.gz
-tar -xzf llama-vulkan.tar.gz
-# 验证版本并确认识别到 AMD Radeon GPU
-./build/bin/llama-server --version
+# 下载官方最新带预编译二进制的 Ubuntu Vulkan x64 包（跳过无二进制资产的版本 tag）
+LATEST_URL=$(curl -s "https://api.github.com/repos/ggml-org/llama.cpp/releases?per_page=10" \
+  | grep -o "https://[^\"]*bin-ubuntu-vulkan-x64\.tar\.gz" | head -n 1)
+curl -fL "$LATEST_URL" -o llama-vulkan.tar.gz
+tar -xzf llama-vulkan.tar.gz && rm -f llama-vulkan.tar.gz
+# 验证版本并确认识别到 AMD Radeon GPU（解压目录名形如 llama-b13024）
+./llama-b*/llama-server --version
+./llama-b*/llama-server --list-devices
 ```
 
 *(补充方式 B：如果你在 Linux 上追求极致 ROCm HIP 原生编译或使用官方容器，也可以直接拉取 AMD 官方维护的 `docker pull rocm/llama.cpp:llama.cpp-b4855_rocm6.3_ubuntu22.04_server` 或执行 `cmake -B build -DGGML_HIP=ON && cmake --build build --config Release -j $(nproc)`。)*
@@ -875,12 +876,12 @@ modelscope download --model unsloth/Qwen3.5-9B-GGUF \
 modelscope download --model unsloth/gemma-4-12B-it-GGUF \
   gemma-4-12B-it-Q4_K_M.gguf --local_dir ./models/gemma-4-12b
 
-# 🟣 档位三（64G～128G 旗舰统一内存 AI PC 如 Max+ 395）：Qwen3.6-35B-A3B (~21.5 GB)
-modelscope download --model unsloth/Qwen3.6-35B-A3B-GGUF \
-  Qwen3.6-35B-A3B-Q4_K_M.gguf --local_dir ./models/qwen3.6-35b-a3b
+# 🟣 档位三（64G～128G 旗舰统一内存 AI PC 如 Max+ 395）：Qwen4-35B-A3B (UD-Q4_K_M 双分片共 ~35.2 GB)
+modelscope download --model unsloth/Qwen4-35B-A3B-GGUF \
+  --include "UD-Q4_K_M/*" --local_dir ./models/qwen4-35b-a3b
 ```
 
-*(小贴士：Windows PowerShell 同学把行尾的反斜杠 `\` 换成反引号 `` ` `` 或合并成一行运行即可，例如下载到 `D:\ai_workspace\models\gemma-4-e4b`！)*
+*(小贴士：① Windows PowerShell 同学把行尾的反斜杠 `\` 换成反引号 `` ` `` 或合并成一行运行即可，例如下载到 `D:\ai_workspace\models\gemma-4-e4b`；② `Qwen4-35B-A3B` 的 `UD-Q4_K_M` 为 `00001-of-00002.gguf` + `00002-of-00002.gguf` 双分片文件，启动时只需将 `-m` 指向第一个分片 `00001-of-00002.gguf`，`llama-server` 会自动加载其余分片；可按需追加 `--lazy-mode auto` 懒加载 Engram 查表；运行短响应测速或 JSON 抽取任务时，建议追加 `--reasoning off` 关闭默认深度思考以避免额外思考 Token 消耗！)*
 
 ---
 
@@ -891,7 +892,7 @@ modelscope download --model unsloth/Qwen3.6-35B-A3B-GGUF \
 ### 🐧 Ubuntu / Linux 启动命令
 
 ```bash
-./build/bin/llama-server \
+./llama-b*/llama-server \
   -m ./models/gemma-4-e4b/gemma-4-E4B-it-Q4_K_M.gguf \
   --alias gemma-4-e4b \
   --host 127.0.0.1 \
@@ -1016,7 +1017,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/01-first-mod
 
 对于 **AMD Ryzen AI 300 / 400 系列移动处理器**（如 HX 370）、**Ryzen AI Max+ 395（Strix Halo 64G/128G 统一内存工作站）** 以及搭载 Radeon RX 7000 / 9000 系列显卡的桌面平台，`lemonade-server` 提供了面向异构算力架构的一体化调度能力：
 1. **统一模型管理与魔搭拉取通道**：内置 `lemonade-server pull --source modelscope` 指令，自动完成模型权重下载、校验与本地注册表管理；
-2. **GPU + NPU 异构计算路由**：通过统一的服务端网关按需调度不同推理后端——高吞吐计算负载可分配给 **Radeon GPU（`llama.cpp` 后端）** 运行 `Qwen3.6-35B-A3B` 或 `Qwen3.5-9B`，而低功耗后台常驻任务则可路由至 **XDNA 2 NPU（`FastFlowLM` 后端）** 运行 `Gemma 4 E4B`。
+2. **GPU + NPU 异构计算路由**：通过统一的服务端网关按需调度不同推理后端——高吞吐计算负载可分配给 **Radeon GPU（`llama.cpp` 后端）** 运行 `Qwen4-35B-A3B` 或 `Qwen3.5-9B`，而低功耗后台常驻任务则可路由至 **XDNA 2 NPU（`FastFlowLM` 后端）** 运行 `Gemma 4 E4B`。
 
 :::tip{title="通俗类比：同一辆混动车里的“纯电巡航 + 涡轮增压”双引擎"}
 在笔记本或 AI PC 上，`lemonade-server` 就像一位聪明的能源管家：插上电源要赶复杂 PPT 或重构代码时，立刻切换大马力的 Radeon GPU 引擎全速冲刺；出门不带充电器只做后台定时巡检时，切到仅耗几瓦电量的 XDNA 2 NPU 引擎静音待机，兼顾算力与续航。
@@ -1078,16 +1079,16 @@ lemonade-server run Qwen3.5-9B-GGUF \
   --port 13305
 ```
 
-### 配方 C：🟣 旗舰统一内存 AI PC（Ryzen AI Max+ 395）—— 启动王牌 `Qwen3.6-35B-A3B`！
+### 配方 C：🟣 旗舰统一内存 AI PC（Ryzen AI Max+ 395）—— 启动王牌 `Qwen4-35B-A3B`！
 
-在拥有 64G～128G 高带宽统一内存的 Strix Halo 主机上，用 `lemonade-server` 拉起 **350 亿总参数、30 亿激活参数的 `Qwen3.6-35B-A3B`** 简直是一种享受：
+在拥有 64G～128G 高带宽统一内存的 Strix Halo 主机上，用 `lemonade-server` 拉起 **350 亿总参数、约 30 亿激活参数的 `Qwen4-35B-A3B`** 简直是一种享受：
 
 ```bash
-# 1. 从魔搭高速拉取 Qwen3.6-35B-A3B GGUF 权重
-lemonade-server pull Qwen3.6-35B-A3B-GGUF --source modelscope
+# 1. 从魔搭高速拉取 Qwen4-35B-A3B GGUF 权重
+lemonade-server pull Qwen4-35B-A3B-GGUF --source modelscope
 
 # 2. 在 13305 端口满血拉起 32K 上下文服务
-lemonade-server run Qwen3.6-35B-A3B-GGUF \
+lemonade-server run Qwen4-35B-A3B-GGUF \
   --llamacpp vulkan \
   --ctx-size 32768 \
   --port 13305
@@ -1461,7 +1462,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/02-connect-t
 
 ### 方式 B（高手偷懒推荐！）：直接套用本仓库已验证的 `models.json` 全家桶配置
 
-如果你想像切换电视频道一样，在 WorkBuddy 里随时一键切换 **三大引擎 × 四大主体模型（`Gemma 4 E4B` / `Qwen3.5-9B` / `Gemma 4 12B` / `Qwen3.6-35B-A3B`）**，可以直接使用本仓库经过自动化单测校验的标准模板 **[`src/configs/workbuddy-models.json`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/configs/workbuddy-models.json)**！
+如果你想像切换电视频道一样，在 WorkBuddy 里随时一键切换 **三大引擎 × 四大主体模型（`Gemma 4 E4B` / `Qwen3.5-9B` / `Gemma 4 12B` / `Qwen4-35B-A3B`）**，可以直接使用本仓库经过自动化单测校验的标准模板 **[`src/configs/workbuddy-models.json`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/configs/workbuddy-models.json)**！
 
 :::danger{title="全书第一号避坑重点（必看！）"}
 当你直接编辑底层的 **`~/.workbuddy/models.json`**（Windows 位于 `%USERPROFILE%\.workbuddy\models.json`）配置文件时，里面的 **`url` 字段代表完整请求端点，必须写全 `/v1/chat/completions` 后缀**（而在上面的图形界面 Base URL 输入框里只写到 `/v1`）！写错后缀是新手遇到 `404 Not Found` 的头号元凶！
@@ -1509,16 +1510,16 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/02-connect-t
       "supportsVision": true
     },
     {
-      "id": "rocm-lemonade-qwen36-35b",
-      "name": "Local Strix Halo 旗舰 - Qwen3.6-35B-A3B (lemonade-server :13305)",
+      "id": "rocm-lemonade-qwen4-35b",
+      "name": "Local Strix Halo 旗舰 - Qwen4-35B-A3B (lemonade-server :13305)",
       "provider": "openai-compatible",
-      "model": "Qwen3.6-35B-A3B-GGUF",
+      "model": "Qwen4-35B-A3B-GGUF",
       "url": "http://127.0.0.1:13305/v1/chat/completions",
       "apiKey": "local-rocm",
       "maxContextTokens": 32768,
       "maxOutputTokens": 8192,
       "supportsToolCall": true,
-      "supportsVision": false
+      "supportsVision": true
     },
     {
       "id": "rocm-vllm-qwen35-9b",
@@ -1635,7 +1636,7 @@ npx dashi-ppt-skill@latest
 
 ## Step 3：在 WorkBuddy（Craft 模式）发出一句金牌指令！
 
-打开 **WorkBuddy**，切换到 **Craft 模式**，确认工作目录已绑定 `sandbox`，模型选择你本地运行中的 **`Qwen3.5-9B`**、**`Gemma 4 12B`**、**`Qwen3.6-35B-A3B`**（或 8G 卡上的 **`Gemma 4 E4B`**），直接复制发送下面这段提示词：
+打开 **WorkBuddy**，切换到 **Craft 模式**，确认工作目录已绑定 `sandbox`，模型选择你本地运行中的 **`Qwen3.5-9B`**、**`Gemma 4 12B`**、**`Qwen4-35B-A3B`**（或 8G 卡上的 **`Gemma 4 E4B`**），直接复制发送下面这段提示词：
 
 ```text
 请读取当前目录下的 ppt_brief.md，调用 dashi-ppt-skill（大师 PPT Skill）为我制作一份 8 页左右的高管级项目总结汇报 PPT：
@@ -1734,7 +1735,7 @@ EOF
 
 ### Step 2：在 WorkBuddy（Craft 模式）发送「零幻觉自动填表金牌提示词」
 
-确认 WorkBuddy 处于 **Craft 模式** 且绑定了 `sandbox` 目录（推荐选用中文抽取超稳的 **`Qwen3.5-9B`**，或 8G 档 **`Gemma 4 E4B`** / 旗舰 **`Qwen3.6-35B-A3B`**），直接发送以下指令：
+确认 WorkBuddy 处于 **Craft 模式** 且绑定了 `sandbox` 目录（推荐选用中文抽取超稳的 **`Qwen3.5-9B`**，或 8G 档 **`Gemma 4 E4B`** / 旗舰 **`Qwen4-35B-A3B`**），直接发送以下指令：
 
 ```text
 请扫描当前沙箱下 inbox_docs/ 文件夹中的所有单据文件，逐一提取信息并在 output/ 目录下生成一份标准的 Excel 表格文件 `output/10月部门报销自动汇总表.xlsx`：
@@ -1835,7 +1836,7 @@ flowchart LR
 # 2.3 接入 Qoder 全离线 AI 编程助手
 Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/02-connect-tools/05-qoder-ide
 
-> **本节目标**：将你在第 1 章启动的本地 AMD 大模型（强烈推荐代码与推理表现极佳的 **`Gemma 4 12B`** / **`Qwen3.5-9B`**，8G 档可用灵巧的 **`Gemma 4 E4B`**，旗舰档直上 **`Qwen3.6-35B-A3B`**）接入新一代 AI 原生编程 IDE **`Qoder`**，零 API 账单、100% 代码不出本机完成 **项目解读、坏味道重构与单元测试自动生成** 三连闯关！
+> **本节目标**：将你在第 1 章启动的本地 AMD 大模型（强烈推荐代码与推理表现极佳的 **`Gemma 4 12B`** / **`Qwen3.5-9B`**，8G 档可用灵巧的 **`Gemma 4 E4B`**，旗舰档直上 **`Qwen4-35B-A3B`**）接入新一代 AI 原生编程 IDE **`Qoder`**，零 API 账单、100% 代码不出本机完成 **项目解读、坏味道重构与单元测试自动生成** 三连闯关！
 
 无论是计算机专业的同学做课程设计、科研党改实验脚本，还是在企业内网开发保密业务代码，传统的云端编程插件都有两个绕不开的顾虑：**一是内部核心源码不允许上传公网模型，二是高频多文件对话每月动辄几十美元订阅费**。
 
@@ -1856,7 +1857,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/02-connect-t
 | **Display Name（显示名称）** | `Local AMD ROCm - Gemma 4 12B / Qwen3.5-9B` | 方便在侧边栏一眼认出是本地免费模型 |
 | **Base URL（接口根地址）** | • `llama-server`：`http://127.0.0.1:8080/v1`<br/>• `lemonade-server`：`http://127.0.0.1:13305/v1`<br/>• `vLLM`：`http://127.0.0.1:8000/v1` | 结尾写到 `/v1` 即可，勿带末尾斜杠或重复路径 |
 | **API Key** | `local-rocm` | 任意非空英文串即可通过前端非空校验 |
-| **Model ID（模型标识）** | `gemma-4-12b` / `qwen3.5-9b` / `gemma-4-e4b` / `Qwen3.6-35B-A3B-GGUF` | 与你当前后台引擎加载的模型别名完全一致 |
+| **Model ID（模型标识）** | `gemma-4-12b` / `qwen3.5-9b` / `gemma-4-e4b` / `Qwen4-35B-A3B-GGUF` | 与你当前后台引擎加载的模型别名完全一致 |
 | **Context Length（上下文窗口）** | **`32768`** | 跨文件读源码必须保证 `32K` 窗口充裕 |
 | **Tool Calling / Agent 支持** | **✅ 开启** | 允许 `Qoder` 智能体自动检索代码库与运行终端单测 |
 
@@ -2005,7 +2006,7 @@ export LOCAL_ROCM_API_KEY="local-rocm"
 **两个关键避坑配置点**（均已在 [`src/configs/codex-config.toml`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/configs/codex-config.toml) 中为你配妥）：
 - **`wire_api = "chat"`**：必须显式指定走标准的 `/v1/chat/completions` 接口（否则新版 CLI 可能默认尝试云端专属的 `responses` 接口导致本地报 `404`）；
 - **`approval_policy = "on-request"` + `sandbox_mode = "workspace-write"`**：完美契合我们的「三条安全铁律」——只允许修改当前沙箱目录文件，执行高风险命令前必须经过你敲回车点头同意！
-- *(若你后台跑的是 `gemma-4-e4b` 或 `lemonade_rocm` 上的 `Qwen3.6-35B-A3B-GGUF`，只需对应修改第一行的 `model` 和第二行的 `model_provider` 即可！)*
+- *(若你后台跑的是 `gemma-4-e4b` 或 `lemonade_rocm` 上的 `Qwen4-35B-A3B-GGUF`，只需对应修改第一行的 `model` 和第二行的 `model_provider` 即可！)*
 :::
 
 ### Step 2：在沙箱里放一个报错脚本，看 `Codex` 全自动修好它！
@@ -2208,7 +2209,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/03-prompt-an
 flowchart LR
     Q["🙋 你的提问<br/>例：ROCm 显存三本账怎么算？"] --> R["🔍 第 1 步：本地检索<br/>从 Obsidian 笔记库精准翻出<br/>标题匹配的 2～3 个知识切片"]
     R --> P["🛡️ 第 2 步：6 级提示词封装<br/>包裹 <context> 分隔符 +<br/>注入『未提及严禁猜测』认怂锁"]
-    P --> LLM["🔥 第 3 步：本机 AMD 模型<br/>(Gemma 4 / Qwen3.5 / Qwen3.6)<br/>严格对照原文开卷作答"]
+    P --> LLM["🔥 第 3 步：本机 AMD 模型<br/>(Gemma 4 / Qwen3.5 / Qwen4)<br/>严格对照原文开卷作答"]
     LLM --> OUT["✅ 第 4 步：带双链角标输出<br/>回答句句标明 [[笔记名#章节]]<br/>并自动沉淀复习卡片回写知识库"]
 ```
 
@@ -2575,7 +2576,7 @@ tags: [rocm, 显存计算, 必修考点]
 ## 二、四大主体模型 Q4_K_M 实测推荐档位
 - Gemma 4 E4B (Q4_K_M)：权重约 2.9GB，开启 32K 上下文总显存约 4.6GB，8G 独显与锐龙核显本首选。
 - Qwen3.5-9B (Q4_K_M)：权重约 5.6GB，开启 32K 上下文总显存约 8.2GB，16G 甜点独显中文办公首选。
-- Qwen3.6-35B-A3B (Q4_K_M)：总参 35B 但每词仅激活 3B 专家，权重约 21.5GB，适合 64G～128G 统一内存 Ryzen AI Max+ 395。
+- Qwen4-35B-A3B (UD-Q4_K_M)：总参 35B 但每词仅激活约 3B 专家（含 20B Engram 懒加载表），活跃权重约 23.7GB，适合 64G～128G 统一内存 Ryzen AI Max+ 395。
 EOF
 
 cat << 'EOF' > "$VAULT/03-排障错题本/WorkBuddy连接踩坑实录.md"
@@ -3105,7 +3106,7 @@ flowchart TB
     USER["🎓 现在的你（零 API 费 · 100% 隐私可控）"] --> ENTRY["🖥️ WorkBuddy 桌面 / Qoder IDE / Codex CLI"]
     ENTRY --> SKILL["📘 技能层 (Skills)<br/>• dashi-ppt-skill 大师 PPT<br/>• weekly-office-check 周报核对<br/>• hello-rocm-skill 伴学排错"]
     ENTRY --> MCP["🔌 工具与记忆层 (MCP + RAG)<br/>• 自研可共享『知识管理 MCP Server』<br/>• WorkBuddy + Obsidian 双链私人笔记库"]
-    SKILL & MCP --> ENGINE["🔥 本地 AMD 算力引擎层 (/v1)<br/>llama-server (:8080) / lemonade-server (:13305) / vLLM (:8000)<br/>Gemma 4 E4B · Qwen3.5-9B · Gemma 4 12B · Qwen3.6-35B-A3B"]
+    SKILL & MCP --> ENGINE["🔥 本地 AMD 算力引擎层 (/v1)<br/>llama-server (:8080) / lemonade-server (:13305) / vLLM (:8000)<br/>Gemma 4 E4B · Qwen3.5-9B · Gemma 4 12B · Qwen4-35B-A3B"]
 ```
 
 ### ✅ `助手 v2.0` 五项通关核验打钩表
@@ -4045,7 +4046,7 @@ export TORCH_BLAS_PREFER_HIPBLASLT=1
 
 ## 四、第三招：推理大杀器 —— 一键点亮 AMD 官方 [`ROCm/aiter`](https://github.com/ROCm/aiter) 算子库！
 
-如果你在 Ubuntu 或 [AMD Radeon Cloud](/hello-rocm/preview/dev_1.0/cloud/amd-radeon-cloud) 上运行第 1.5 节的工业级引擎 **`vLLM`**，AMD 官方工程师团队已经提前把大模型推理最吃性能的所有核心部件——包括 **PagedAttention、FlashAttention、Fused MoE（专为 `Qwen3.6-35B-A3B` 混合专家加速！）、RMSNorm 与量化反量化**——用极致汇编与 HIP/Triton 打磨成了开源王牌库：**[`ROCm/aiter`（AI Tensor Engine for ROCm）](https://github.com/ROCm/aiter)**！
+如果你在 Ubuntu 或 [AMD Radeon Cloud](/hello-rocm/preview/dev_1.0/cloud/amd-radeon-cloud) 上运行第 1.5 节的工业级引擎 **`vLLM`**，AMD 官方工程师团队已经提前把大模型推理最吃性能的所有核心部件——包括 **PagedAttention、FlashAttention、Fused MoE（专为 `Qwen4-35B-A3B` 混合专家加速！）、RMSNorm 与量化反量化**——用极致汇编与 HIP/Triton 打磨成了开源王牌库：**[`ROCm/aiter`（AI Tensor Engine for ROCm）](https://github.com/ROCm/aiter)**！
 
 你一行算子代码都不用碰，只需在启动 `vLLM` 时开启环境变量：
 
@@ -4142,7 +4143,7 @@ flowchart LR
 
 借助第 1.4 节部署的 **`lemonade-server`**，可在同一台主机上构建科学的 **异构算力路由架构**：
 - **后台定时巡检（第 2.2.3 节 WorkBuddy 定时任务）与轻量日常问答**：路由至运行在 **XDNA 2 NPU（`FastFlowLM` 后端）** 的 `Gemma 4 E4B`，实现静音低功耗待机；
-- **前台复杂任务（大师 PPT、`Qoder` 重构与深度推理）**：路由至运行在 **Radeon GPU** 的 `Qwen3.5-9B`、`Gemma 4 12B` 或 `Qwen3.6-35B-A3B`，保障最佳响应速度。
+- **前台复杂任务（大师 PPT、`Qoder` 重构与深度推理）**：路由至运行在 **Radeon GPU** 的 `Qwen3.5-9B`、`Gemma 4 12B` 或 `Qwen4-35B-A3B`，保障最佳响应速度。
 
 ---
 
@@ -4267,7 +4268,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/07-portfolio
 ## 🎬 第一幕：被激活的“游戏显卡”与我的算力三本账
 - **我的设备家底**：[填你的型号，如 AMD Radeon RX 7800 XT 16G / Ryzen AI Max+ 395 笔记本 / 免费申领的 AMD Radeon Cloud]
 - **为什么要做全本地改造**：不想把未发表论文草稿、报销单和私人笔记传上公有云，也不想为每天几十轮的 Agent 定时任务交昂贵的 Token 税。
-- **我的模型选型账单**：通过心算“权重 + 32K KV Cache + 系统预留”三本账，选定 `[Gemma 4 E4B / Qwen3.5-9B / Qwen3.6-35B-A3B]`，用 `[llama-server / lemonade-server / vLLM]` 点亮本地 `/v1` 接口，首航实测吐字速度达 **[XX.X] tok/s**！
+- **我的模型选型账单**：通过心算“权重 + 32K KV Cache + 系统预留”三本账，选定 `[Gemma 4 E4B / Qwen3.5-9B / Qwen4-35B-A3B]`，用 `[llama-server / lemonade-server / vLLM]` 点亮本地 `/v1` 接口，首航实测吐字速度达 **[XX.X] tok/s**！
 
 ## 💼 第二幕：零代码第一波生产力爽感 —— 3 分钟出可编辑 PPT 与自动填表
 - 接入 **WorkBuddy** 踩过的第一个小坑与秒解方法（如开启 `32768` 上下文窗口、`models.json` 写全 `/v1/chat/completions`）；
@@ -4543,8 +4544,8 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases
 | **Case 10** | 🎙️ 语音交互 | **[桌面 Live2D 实时语音伴侣与英语口语陪练（`Open-LLM-VTuber`）](/hello-rocm/preview/dev_1.0/08-fun-cases/case-10-live2d-voice-tutor)** | 🟢 8G / 🔵 16G | `Gemma 4 E4B` / `MiniCPM-o` | [`self-llm`](https://github.com/datawhalechina/self-llm) |
 | **Case 11** | 💻 编程助手 | **[`Qoder` 全离线 AI 编程搭档：内网代码重构与单测生成](/hello-rocm/preview/dev_1.0/08-fun-cases/case-11-qoder-offline-ide)** | 🟢 8G / 🔵 16G | `Gemma 4 12B` / `Qwen3.5-9B` | [`hello-agents`](https://github.com/datawhalechina/hello-agents) |
 | **Case 12** | 💻 编程助手 | **[终端自主修 Bug 智能体与百行源码手搓（`Codex CLI` & `toy-cli`）](/hello-rocm/preview/dev_1.0/08-fun-cases/case-12-codex-and-toy-cli)** | 🟢 8G | `Gemma 4 12B` / `Gemma 4 E4B` | [`hello-agents`](https://github.com/datawhalechina/hello-agents) |
-| **Case 13** | 🗺️ 任务规划 | **[网页自动化操控与高德 MCP 智能旅行规划师](/hello-rocm/preview/dev_1.0/08-fun-cases/case-13-travel-planner-browser)** | 🔵 16G | `Qwen3.5-9B` / `Qwen3.6-35B-A3B` | [`hello-agents`](https://github.com/datawhalechina/hello-agents) |
-| **Case 14** | 🗺️ 任务规划 | **[24 小时全隐私飞书多端个人管家中枢（`OpenClaw` + Prefix Caching）](/hello-rocm/preview/dev_1.0/08-fun-cases/case-14-openclaw-hub)** | 🟣 旗舰 / ☁️ 云 | **`Qwen3.6-35B-A3B`** | [`hello-agents`](https://github.com/datawhalechina/hello-agents) · [`hello-gpu`](https://github.com/datawhalechina/hello-gpu) |
+| **Case 13** | 🗺️ 任务规划 | **[网页自动化操控与高德 MCP 智能旅行规划师](/hello-rocm/preview/dev_1.0/08-fun-cases/case-13-travel-planner-browser)** | 🔵 16G | `Qwen3.5-9B` / `Qwen4-35B-A3B` | [`hello-agents`](https://github.com/datawhalechina/hello-agents) |
+| **Case 14** | 🗺️ 任务规划 | **[24 小时全隐私飞书多端个人管家中枢（`OpenClaw` + Prefix Caching）](/hello-rocm/preview/dev_1.0/08-fun-cases/case-14-openclaw-hub)** | 🟣 旗舰 / ☁️ 云 | **`Qwen4-35B-A3B`** | [`hello-agents`](https://github.com/datawhalechina/hello-agents) · [`hello-gpu`](https://github.com/datawhalechina/hello-gpu) |
 | **Case 15** | 🎮 游戏互动 | **[从扫雷挑战赛、《我的世界》AI 搭档到文字跑团剧场](/hello-rocm/preview/dev_1.0/08-fun-cases/case-15-minesweeper-and-game-ai)** | 🟢 8G / 🔵 16G | `Qwen3.5-9B` / `Gemma 4 E4B` | [`hello-agents`](https://github.com/datawhalechina/hello-agents) · [`all-in-rag`](https://github.com/datawhalechina/all-in-rag) |
 
 ---
@@ -4599,7 +4600,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases
 |:---|:---|
 | **验证硬件与系统** | Windows 11 / Ubuntu 24.04（🟢 8G 独显核显 / 🔵 16G 独显 / ☁️ AMD Radeon Cloud） |
 | **底层推理服务引擎** | `llama-server`（端口 `8080`）/ `lemonade-server`（端口 `13305`）/ `vLLM`（端口 `8000`） |
-| **推荐模型与精度** | `Gemma 4 E4B`（入门）、`Qwen3.5-9B` & `Gemma 4 12B`（甜点）、`Qwen3.6-35B-A3B`（旗舰） |
+| **推荐模型与精度** | `Gemma 4 E4B`（入门）、`Qwen3.5-9B` & `Gemma 4 12B`（甜点）、`Qwen4-35B-A3B`（旗舰） |
 | **必带服务端启动参数** | `--ctx-size 32768 --jinja`（`llama-server`）或 `--max-model-len 32768 --enable-auto-tool-choice`（`vLLM`） |
 | **客户端与配套配置** | 对照仓库 `src/configs/` 下已验证模板 |
 
@@ -4672,7 +4673,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases
 |:---|:---|
 | **验证硬件与系统** | Windows 11 / Ubuntu 24.04（🟢 8G 独显核显 / 🔵 16G 独显 / 🟣 Max+ 395 / ☁️ Radeon Cloud） |
 | **底层推理服务引擎** | `llama-server`（`:8080`）/ `lemonade-server`（`:13305`）/ `vLLM`（`:8000`） |
-| **推荐主体模型** | 🔵 `Qwen3.5-9B` 或 `Gemma 4 12B`（中文提炼与排版结构最稳）；🟢 `Gemma 4 E4B`；🟣 `Qwen3.6-35B-A3B` |
+| **推荐主体模型** | 🔵 `Qwen3.5-9B` 或 `Gemma 4 12B`（中文提炼与排版结构最稳）；🟢 `Gemma 4 E4B`；🟣 `Qwen4-35B-A3B` |
 | **必带服务端启动参数** | `--ctx-size 32768 --jinja`（`llama-server`）或 `--max-model-len 32768 --enable-auto-tool-choice`（`vLLM`） |
 | **客户端与配套配置** | WorkBuddy（Craft 模式）+ [`src/configs/workbuddy-models.json`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/configs/workbuddy-models.json) + Node.js 18+ |
 
@@ -4977,7 +4978,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases
 |:---|:---|
 | **验证硬件与系统** | Ubuntu 24.04 / Windows 11（🔵 16G～24G 独显 / 🟣 Max+ 395 128G / ☁️ Radeon Cloud） |
 | **底层推理服务引擎** | 强烈推荐 **`vLLM`（`:8000`）** 或 **`llama-server`（`:8080`）**，**务必开启 Prefix Caching**！ |
-| **推荐主体模型** | 🔵 **`Qwen3.5-9B`** 或 **`Gemma 4 12B`**；🟣 旗舰档 **`Qwen3.6-35B-A3B`**（万字长文综述质感极佳！） |
+| **推荐主体模型** | 🔵 **`Qwen3.5-9B`** 或 **`Gemma 4 12B`**；🟣 旗舰档 **`Qwen4-35B-A3B`**（万字长文综述质感极佳！） |
 | **必带服务端启动参数** | `--ctx-size 32768 --cache-reuse 256`（`llama-server`）或 `--max-model-len 32768 --enable-prefix-caching`（`vLLM`） |
 
 ---
@@ -5072,7 +5073,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases
 |:---|:---|
 | **验证硬件与系统** | Windows 11 / Ubuntu 24.04（🔵 16G+ 独显容纳多篇论文长上下文） |
 | **底层推理服务引擎** | `llama-server`（`:8080`）/ `lemonade-server`（`:13305`）/ `vLLM`（`:8000`） |
-| **推荐主体模型** | 🔵 **`Gemma 4 12B`**（英文学术术语与实验表格解析表现极佳！）或 **`Qwen3.5-9B`**；🟣 **`Qwen3.6-35B-A3B`** |
+| **推荐主体模型** | 🔵 **`Gemma 4 12B`**（英文学术术语与实验表格解析表现极佳！）或 **`Qwen3.5-9B`**；🟣 **`Qwen4-35B-A3B`** |
 | **必带服务端启动参数** | `--ctx-size 32768 -fa on --jinja`（显存 ≥20G 可开 `--ctx-size 65536`） |
 | **配套技能组件** | WorkBuddy（Craft 模式）+ `dashi-ppt-skill` + Python `pypdf`/`pymupdf`（提取 PDF 文本） |
 
@@ -5257,7 +5258,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases
 |:---|:---|
 | **验证硬件与系统** | Windows 11 / Ubuntu 24.04 / macOS（连接远程/本机 AMD 引擎） |
 | **底层推理服务引擎** | `llama-server`（`:8080`）/ `lemonade-server`（`:13305`）/ `vLLM`（`:8000`） |
-| **推荐主体模型** | 🟢 `Gemma 4 E4B` · 🔵 `Qwen3.5-9B` / `Gemma 4 12B` · 🟣 `Qwen3.6-35B-A3B` |
+| **推荐主体模型** | 🟢 `Gemma 4 E4B` · 🔵 `Qwen3.5-9B` / `Gemma 4 12B` · 🟣 `Qwen4-35B-A3B` |
 | **核心配套源码** | 仓库 [`src/main-assistant/knowledge_mcp/server.py`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/main-assistant/knowledge_mcp/server.py) + [Obsidian](https://obsidian.md/) + [`obsidian-skills`](https://github.com/obsidianmd/obsidian-skills) |
 
 ---
@@ -5688,7 +5689,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases
 |:---|:---|
 | **验证硬件与系统** | Windows 11 / Ubuntu 24.04 / macOS |
 | **底层推理服务引擎** | `llama-server`（`:8080`，加 `--cache-reuse 256`）或 `vLLM`（`:8000`，加 `--enable-prefix-caching`） |
-| **推荐主体模型** | 🔵 **`Gemma 4 12B`** 或 **`Qwen3.5-9B`**；🟣 **`Qwen3.6-35B-A3B`**；🟢 **`Gemma 4 E4B`** |
+| **推荐主体模型** | 🔵 **`Gemma 4 12B`** 或 **`Qwen3.5-9B`**；🟣 **`Qwen4-35B-A3B`**；🟢 **`Gemma 4 E4B`** |
 | **标准配置模板** | 仓库 [`src/configs/qoder-openai-compatible.json`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/configs/qoder-openai-compatible.json) |
 
 ---
@@ -5894,7 +5895,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases
 |:---|:---|
 | **验证硬件与系统** | Ubuntu 24.04 / Windows 11（🔵 16G+ 独显或 🟣 Ryzen AI Max+ 395） |
 | **底层推理服务引擎** | `llama-server`（`:8080`）/ `lemonade-server`（`:13305`）/ `vLLM`（`:8000`） |
-| **推荐主体模型** | 🔵 **`Qwen3.5-9B`** 或 **`Gemma 4 12B`**；🟣 旗舰 **`Qwen3.6-35B-A3B`**（多工具连续规划极稳！） |
+| **推荐主体模型** | 🔵 **`Qwen3.5-9B`** 或 **`Gemma 4 12B`**；🟣 旗舰 **`Qwen4-35B-A3B`**（多工具连续规划极稳！） |
 | **配套仓库源码与安全要求** | 仓库 [`src/cases/hello-agents/smart-travel-planner`](https://github.com/datawhalechina/hello-rocm/tree/dev_1.0/src/cases/hello-agents/smart-travel-planner)；**高德免费 API Key 必须存入本地 `.env` 且严禁提交 Git！** |
 
 ---
@@ -5981,7 +5982,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases
 
 - **你将亲手做出什么**：
   - **输入**：你人走在校园路上或地铁里，掏出手机在 **飞书（Feishu）/ Telegram / Web 面板** 给自己家里开着的 AMD 电脑随手发一句语音或文字：*“帮我查一下家里电脑 Obsidian 里上周记的实验参数，整理成三点发回给我！”*
-  - **AI 自动执行**：火爆全球的全隐私本地智能体网关 **[`OpenClaw`](https://github.com/openclaw/openclaw)** 在你本机安全沙盒中唤醒旗舰 MoE 模型 **`Qwen3.6-35B-A3B`**（配合第 6.4 节 **Prefix Caching** 化解其庞大的系统提示词开销，次轮秒回！），自主拆解任务、调用本地技能与知识库 MCP，并把结果推回你的手机飞书聊天框；
+  - **AI 自动执行**：火爆全球的全隐私本地智能体网关 **[`OpenClaw`](https://github.com/openclaw/openclaw)** 在你本机安全沙盒中唤醒旗舰 MoE 模型 **`Qwen4-35B-A3B`**（配合第 6.4 节 **Prefix Caching** 化解其庞大的系统提示词开销，次轮秒回！），自主拆解任务、调用本地技能与知识库 MCP，并把结果推回你的手机飞书聊天框；
   - **最终交付物**：一座 24 小时待命在自己书桌上、**零云端月租费、零隐私外泄**的私人贾维斯（J.A.R.V.I.S.）多端智能体中枢！
 
 ![OpenClaw 全隐私本地智能体架构全景](/hello-rocm/preview/dev_1.0/images/05-amd-yes/openclaw/openclaw_architecture.webp)
@@ -5994,7 +5995,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases
 |:---|:---|
 | **验证硬件与系统** | 🟣 **AMD Ryzen AI Max+ 395（Strix Halo 64G～128G 统一内存）** / ☁️ Radeon Cloud / 🔵 24G RX 7900 XTX |
 | **底层推理服务引擎** | **`lemonade-server`（`:13305`）**、**`llama-server`（`:8080`）** 或 **`vLLM`（`:8000`）** |
-| **推荐主体模型** | 🟣 **`Qwen3.6-35B-A3B`**（35B 大脑容量稳控复杂多步规划，3B 激活参数飞速解码！）或 🔵 **`Qwen3.5-9B`** |
+| **推荐主体模型** | 🟣 **`Qwen4-35B-A3B`**（35B 大脑容量稳控复杂多步规划，~3B 激活参数飞速解码，原生支持 1M 上下文！）或 🔵 **`Qwen3.5-9B`** |
 | **⚠️ 生死线必配参数** | **必须开启 `--ctx-size 65536`（至少 `49152`）+ Prefix Caching（`--cache-reuse 256` / `--enable-prefix-caching`）！** |
 
 :::info{title="为什么跑 OpenClaw 必须开大上下文 + Prefix Caching？（真机实测揭秘！）"}
@@ -6012,12 +6013,12 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/08-fun-cases
 ### Step 1：用 `64K` 窗口 + Prefix Caching 启动本地旗舰模型服务
 
 ```bash
-# 方案 1：使用 llama-server 启动 Qwen3.6-35B-A3B (Q4_K_M) 并开启 64K 窗口 + 对称 Q8 KV 省显存 + 前缀缓存
-llama-server \
-  -m ~/ai_workspace/models/qwen3.6-35b-a3b/Qwen3.6-35B-A3B-Q4_K_M.gguf \
-  --alias qwen3.6-35b-a3b \
+# 方案 1：使用 llama-server 启动 Qwen4-35B-A3B (UD-Q4_K_M) 并开启 64K 窗口 + 对称 Q8 KV 省显存 + 前缀缓存
+./llama-b*/llama-server \
+  -m ~/ai_workspace/models/qwen4-35b-a3b/UD-Q4_K_M/Qwen4-35B-A3B-UD-Q4_K_M-00001-of-00002.gguf \
+  --alias qwen4-35b-a3b \
   --host 127.0.0.1 --port 8080 \
-  -ngl 99 -fa on \
+  -ngl 99 -fa on --lazy-mode auto \
   --ctx-size 65536 -ctk q8_0 -ctv q8_0 \
   --jinja --cache-reuse 256
 ```
@@ -6035,7 +6036,7 @@ openclaw onboard
 在初始化配置向导（或 `~/.openclaw/openclaw.json`）中：
 1. **Model Provider**：选择 `Custom OpenAI Compatible`；
 2. **Base URL**：填入 `http://127.0.0.1:8080/v1` ｜ **API Key**：`local-rocm`（第三方通道如飞书 App Secret 请统一通过环境变量 / `.env` 注入，切勿明文提交仓库）；
-3. **Model ID**：`qwen3.6-35b-a3b`（并将模型 `contextWindow` 显式声明为 `65536`）。
+3. **Model ID**：`qwen4-35b-a3b`（并将模型 `contextWindow` 显式声明为 `65536`）。
 
 ### Step 3：打开本地控制面板验收（可选绑定飞书机器人长连接免公网 IP！）
 
@@ -6141,7 +6142,7 @@ jupyter notebook minesweeper_agent.ipynb
 ## 5. 🚀 扩展任务与专精课程导流（Extension Tasks）
 
 - **⭐ 青铜改造（15 分钟）**：改进扫雷 Notebook 中的棋盘展示格式——把枯燥的纯符号网格改成带 `(行, 列)` 显式坐标标注的提示词（例如 `(R2,C3)=1`），实测这一小改动能让 4B 小模型看错行列的概率下降多少！
-- **⭐⭐ 白银改造（30 分钟）**：在本地搞一场 **「四大主体模型扫雷奥运赛」**——同一种子雷局下对比 `Gemma 4 E4B`、`Qwen3.5-9B`、`Gemma 4 12B` 与 `Qwen3.6-35B-A3B` 的通关率与平均每步思考耗时！
+- **⭐⭐ 白银改造（30 分钟）**：在本地搞一场 **「四大主体模型扫雷奥运赛」**——同一种子雷局下对比 `Gemma 4 E4B`、`Qwen3.5-9B`、`Gemma 4 12B` 与 `Qwen4-35B-A3B` 的通关率与平均每步思考耗时！
 - **⭐⭐⭐ 黄金改造（进阶深造）**：想深入掌握复杂状态下 Workflow（确定性工作流）与 Autonomous Agent（自主智能体）的混合架构设计模式？
   - 🔗 **进阶学习入口**：**[Datawhale `hello-agents`](https://github.com/datawhalechina/hello-agents)** + **[Datawhale `all-in-rag`](https://github.com/datawhalechina/all-in-rag)**
 
@@ -6294,7 +6295,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/09-amd-ecosy
 ## 方向四：⚡ 旗舰统一内存 AI PC 极限压榨 —— Strix Halo 128GB 与 `Strix Arena`
 
 以 **AMD Ryzen AI Max+ 395（代号 Strix Halo，`gfx1151`）** 为代表的新一代桌面迷你工作站，凭借 **最高 128GB 256-bit LPDDR5X 统一内存（可划拨高达 96GB～110GB 作为连续 GPU 显存！）**，彻底改写了个人桌面跑大模型的天花板：
-- 以往必须买两三张昂贵专业卡拼服务器才能塞下的 **`Qwen3.6-35B-A3B`（FP8 / Q8_0）** 乃至 **70B～120B 级稀疏 MoE 大模型**，现在一台巴掌大的静音桌面迷你主机就能单机全层放入 GPU 流畅对话！
+- 以往必须买两三张昂贵专业卡拼服务器才能塞下的 **`Qwen4-35B-A3B`（FP8 / Q8_0）** 乃至 **70B～120B 级稀疏 MoE 大模型**，现在一台巴掌大的静音桌面迷你主机就能单机全层放入 GPU 流畅对话！
 - 想查看不同模型、不同量化档位、不同推理引擎在 Ryzen AI Max+ 395 真机上的实测 `Prefill` 与 `Decode tok/s` 权威横评榜单及一键复现参数？欢迎随时查阅社区联合维护的实时基准站：
   👉 **[Strix Arena 真机性能排行榜（strix-arena.web.app）](https://strix-arena.web.app/)**！
 
@@ -6348,7 +6349,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/09-amd-ecosy
 
 | 处理器家族代号 | 代表处理器与内置集显型号 | NPU AI 算力 | GPU `gfx` 代号 | 推荐引擎与部署黄金组合 |
 |:---|:---|:---:|:---:|:---|
-| **Strix Halo**<br/>（旗舰统一内存 AI PC） | **Ryzen AI Max+ 395**（Radeon 8060S 40CU）<br/>**Ryzen AI Max 390**（Radeon 8050S 32CU） | **50 TOPS**<br/>（XDNA 2） | **`gfx1151`** | `"torch[device-gfx1151]"` + **`lemonade-server` / `llama-server`**；64G/128G 统一内存闭眼直上旗舰 **`Qwen3.6-35B-A3B`**！ |
+| **Strix Halo**<br/>（旗舰统一内存 AI PC） | **Ryzen AI Max+ 395**（Radeon 8060S 40CU）<br/>**Ryzen AI Max 390**（Radeon 8050S 32CU） | **50 TOPS**<br/>（XDNA 2） | **`gfx1151`** | `"torch[device-gfx1151]"` + **`lemonade-server` / `llama-server`**；64G/128G 统一内存闭眼直上旗舰 **`Qwen4-35B-A3B`**！ |
 | **Strix Point**<br/>（高端全能轻薄本） | **Ryzen AI 9 HX 370**（Radeon 890M 16CU）<br/>**Ryzen AI 9 365**（Radeon 880M 12CU） | **50 TOPS**<br/>（XDNA 2） | **`gfx1150`** | `"torch[device-gfx1150]"` + **`lemonade-server`**（插电用 GPU 跑 9B，离电用 XDNA 2 NPU 跑 `Gemma 4 E4B` 极省电！） |
 | **Krackan Point**<br/>（主流锐龙 AI 轻薄本） | **Ryzen AI 7 350 / AI 5 340**（Radeon 860M / 840M） | **50 TOPS**<br/>（XDNA 2） | **`gfx1152`** | `"torch[device-gfx1152]"` + **`lemonade-server`**（NPU + iGPU 异构运行 `Gemma 4 E4B`） |
 | **Phoenix / Hawk Point**<br/>（锐龙 7040 / 8040 系列） | Ryzen 7 7840HS / 8845HS（Radeon 780M） | 10～16 TOPS<br/>（XDNA 1） | **`gfx1103`** | 内存 ≥24G/32G 下使用 **`llama-server` / `lemonade-server` Vulkan 后端** 流畅运行 `Gemma 4 E4B` / `Qwen3.5-9B` |
@@ -6705,7 +6706,7 @@ ss -ltnp        # 无任何 TCP 监听端口
 
 | 学习阶段 | 对应教程 | 推荐工作区模板 |
 |---------|---------|---------|
-| 大模型部署 | [第 1 章：Gemma 4 / Qwen3.5 / Qwen3.6 部署](/hello-rocm/preview/dev_1.0/01-first-model) | ROCm + PyTorch |
+| 大模型部署 | [第 1 章：Gemma 4 / Qwen3.5 / Qwen4 部署](/hello-rocm/preview/dev_1.0/01-first-model) | ROCm + PyTorch |
 | LoRA 微调 | [第 5 章：中文 LoRA 微调与人设分身实战](/hello-rocm/preview/dev_1.0/05-fine-tune) | ROCm + PyTorch + Transformers |
 | 量化与加速 | [第 6 章：AMD Quark 量化对比与 Hyperloom 加速](/hello-rocm/preview/dev_1.0/06-optimize-speed) | ROCm + PyTorch |
 | 组队学习 | [hello-rocm 组队学习](/hello-rocm/preview/dev_1.0/learning) | 由 Datawhale 组队营提供 |
@@ -7067,7 +7068,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/en
 
 # hello-rocm
 
-Your First Hands-On Station for AI & Agentic AI on AMD. Turn your AMD PC into an everyday AI assistant for study and work — from local deployment (Gemma 4 E4B/12B, Qwen3.5-9B, Qwen3.6-35B-A3B) to WorkBuddy office automation, shareable Knowledge MCP, Chinese LoRA fine-tuning, and AMD Quark / Hyperloom acceleration.
+Your First Hands-On Station for AI & Agentic AI on AMD. Turn your AMD PC into an everyday AI assistant for study and work — from local deployment (Gemma 4 E4B/12B, Qwen3.5-9B, Qwen4-35B-A3B) to WorkBuddy office automation, shareable Knowledge MCP, Chinese LoRA fine-tuning, and AMD Quark / Hyperloom acceleration.
 
 <div class="hr-start">
 
@@ -7100,7 +7101,7 @@ Explore official AMD open-source projects, gfx hardware dictionary, free Radeon 
 
 **[4 Tiered Flagship Models × 3 Standard Engines](/hello-rocm/preview/dev_1.0/en/01-first-model)**
 
-Standardized on Gemma 4 E4B (8G entry), Qwen3.5-9B & Gemma 4 12B (16G+ sweet-spot), and Qwen3.6-35B-A3B (64G+ unified memory flagship) served via llama-server, lemonade-server, and vLLM.
+Standardized on Gemma 4 E4B (8G entry), Qwen3.5-9B & Gemma 4 12B (16G+ sweet-spot), and Qwen4-35B-A3B (64G+ unified memory flagship) served via llama-server, lemonade-server, and vLLM.
 
 **[Zero-Code Office & Coding First](/hello-rocm/preview/dev_1.0/en/02-connect-tools)**
 

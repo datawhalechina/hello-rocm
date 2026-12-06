@@ -47,7 +47,7 @@ mode: custom
 
 **[四大分档模型 × 三大引擎部署](/hello-rocm/preview/dev_1.0/01-first-model)**
 
-主体采用 Gemma 4 E4B（入门）、Qwen3.5-9B & Gemma 4 12B（甜点）与 Qwen3.6-35B-A3B（旗舰），锁定三大标准引擎极速起跑。
+主体采用 Gemma 4 E4B（入门）、Qwen3.5-9B & Gemma 4 12B（甜点）与 Qwen4-35B-A3B（旗舰），锁定三大标准引擎极速起跑。
 
 **[零代码办公与编程先行](/hello-rocm/preview/dev_1.0/02-connect-tools)**
 

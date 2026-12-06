@@ -60,11 +60,11 @@ amd-smi static 2>/dev/null || rocminfo | grep -E "Marketing Name|Name:\s+gfx" | 
 |:---|:---|:---|:---|:---|
 | **🟢 入门档 / 轻薄本档**<br/>（8G～12G 独显，或 16G～32G 锐龙核显 & NPU 本） | • 独显：RX 7600 / 7600 XT / 7700 XT / RX 9060 XT<br/>• 移动/APU：Ryzen AI 7/9 350 / HX 370 / 8845HS | **`Gemma 4 E4B`**<br/>（`google/gemma-4-E4B-it`） | `Q4_K_M`（GGUF）或 FLM NPU 格式<br/>仅占 **~3.2 GB ～ 4.8 GB**（含 32K 上下文） | 有效约 4.5B 参数（含多模态编码器总参数约 8B），原生支持图文音多模态理解、128K 上下文与工具调用，在入门独显与轻薄本上即可获得高响应速度。 |
 | **🔵 甜点主力档**<br/>（16G～24G 独立显卡） | • RDNA 3：RX 7800 XT (16G) / 7900 GRE (16G) / 7900 XT (20G) / 7900 XTX (24G)<br/>• RDNA 4：RX 9070 / RX 9070 XT (16G)<br/>• 工作站：Radeon PRO W7800 / W7900 | **双主力自由搭档**：<br/>① **`Qwen3.5-9B`**（`Qwen/Qwen3.5-9B`）<br/>② **`Gemma 4 12B`**（`google/gemma-4-12B-it`） | • `Q4_K_M` 约 **6.5 GB ～ 9.2 GB**<br/>• `Q8_0` / `FP8` 约 **10.5 GB ～ 14.5 GB** | • **`Qwen3.5-9B`**：侧重中文理解、公文与表格结构化抽取及中文 Agent 任务；<br/>• **`Gemma 4 12B`**：侧重代码生成与重构（`Qoder`）、英文文献阅读及多步逻辑推理。 |
-| **🟣 旗舰 AI PC 档**<br/>（64G～128G 统一内存工作站/迷你主机） | • **Ryzen AI Max+ 395**（Strix Halo，Radeon 8060S 40 CU 集显 + 最高 96GB 动态划拨显存） | **`Qwen3.6-35B-A3B`**<br/>（`Qwen/Qwen3.6-35B-A3B`） | `Q4_K_M` 约 **~22 GB ～ 26 GB**<br/>`Q8_0` / `BF16` 约 **38 GB ～ 72 GB** | 总参数 35B，采用稀疏混合专家（MoE）架构，每次推理仅激活约 3B 参数，兼顾大容量知识储备与接近 3B 稠密模型的生成速度。 |
-| **☁️ 免费云算力档**<br/>（手头暂无 AMD 卡 / 苹果 Mac / 老旧轻薄本） | • **AMD Radeon Cloud**（MI300X / Radeon PRO 大显存实例）<br/>• **AUP Learning Cloud** | 全系通吃！可直接体验 **`Qwen3.5-9B`**、**`Gemma 4 12B`** 乃至 **`Qwen3.6-35B-A3B`** | 支持全精度 **`BF16`** 与 **`FP8`** 高速推理及第 5 章完整 LoRA 微调 | 注册即可兑换 **100 小时中国区免费云端算力**，通过 SSH 本地端口转发即可让本机 WorkBuddy 与 `Qoder` 直接调用云端引擎。 |
+| **🟣 旗舰 AI PC 档**<br/>（64G～128G 统一内存工作站/迷你主机） | • **Ryzen AI Max+ 395**（Strix Halo，Radeon 8060S 40 CU 集显 + 最高 96GB 动态划拨显存） | **`Qwen4-35B-A3B`**<br/>（`Qwen/Qwen4-35B-A3B`） | `UD-Q4_K_M` 活跃显存约 **~25 GB ～ 28 GB**（含 Engram 双分片 ~35.2 GB）<br/>`Q8_0` / `BF16` 约 **42 GB ～ 74 GB** | 总参数 35B（含 20B Engram 懒加载表），采用稀疏混合专家（MoE）架构，每次推理仅激活约 3B 参数，支持 1M 原生上下文与原生多模态。 |
+| **☁️ 免费云算力档**<br/>（手头暂无 AMD 卡 / 苹果 Mac / 老旧轻薄本） | • **AMD Radeon Cloud**（MI300X / Radeon PRO 大显存实例）<br/>• **AUP Learning Cloud** | 全系通吃！可直接体验 **`Qwen3.5-9B`**、**`Gemma 4 12B`** 乃至 **`Qwen4-35B-A3B`** | 支持全精度 **`BF16`** 与 **`FP8`** 高速推理及第 5 章完整 LoRA 微调 | 注册即可兑换 **100 小时中国区免费云端算力**，通过 SSH 本地端口转发即可让本机 WorkBuddy 与 `Qoder` 直接调用云端引擎。 |
 
 :::info{title="给所有同学的一条省心黄金建议"}
-就算你的电脑是 24G 大显存甚至 128G 顶配，在第 1 章**第一次跑通流程时**，我们也强烈推荐先花 2 分钟下载体积最小（仅 ~2.9 GB）的 **`Gemma 4 E4B`（`Q4_K_M`）** 验证全链路畅通，再切换到 `Qwen3.5-9B`、`Gemma 4 12B` 或 `Qwen3.6-35B-A3B` 主力服役！
+就算你的电脑是 24G 大显存甚至 128G 顶配，在第 1 章**第一次跑通流程时**，我们也强烈推荐先花 2 分钟下载体积最小（仅 ~2.9 GB）的 **`Gemma 4 E4B`（`Q4_K_M`）** 验证全链路畅通，再切换到 `Qwen3.5-9B`、`Gemma 4 12B` 或 `Qwen4-35B-A3B` 主力服役！
 :::
 
 ---
@@ -120,7 +120,7 @@ ssh -N -L 8000:127.0.0.1:8000 -L 8080:127.0.0.1:8080 radeon-cloud
 
 在进入下一节前，请确认你心里已经有了这 3 个答案：
 - [x] 我已经看清了自己的显卡型号与可用显存 / 内存大小（或决定使用 AMD Radeon Cloud）；
-- [x] 我已经选定了第一颗要下载的主体模型（例如 🟢 `Gemma 4 E4B`、🔵 `Qwen3.5-9B` / `Gemma 4 12B` 或 🟣 `Qwen3.6-35B-A3B`）；
+- [x] 我已经选定了第一颗要下载的主体模型（例如 🟢 `Gemma 4 E4B`、🔵 `Qwen3.5-9B` / `Gemma 4 12B` 或 🟣 `Qwen4-35B-A3B`）；
 - [x] 我记下了自己显卡对应的 `gfx` 代号（如 `gfx1100` / `gfx1151` / `gfx1201`）。
 
 👉 接下来，用最后 **5 分钟** 看清全书与 Datawhale 六大王牌课程的衔接全景图，并把你的 24 小时专属助教 **`hello-rocm Skill`** 装进电脑：**[0.4 课程全景地图、跨课程引用体系与 `hello-rocm Skill` 伴学安装](/hello-rocm/preview/dev_1.0/00-guide/04-roadmap-and-skill)**！

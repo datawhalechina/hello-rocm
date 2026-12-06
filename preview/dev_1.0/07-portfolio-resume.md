@@ -29,7 +29,7 @@ sidebar:
 ## 🎬 第一幕：被激活的“游戏显卡”与我的算力三本账
 - **我的设备家底**：[填你的型号，如 AMD Radeon RX 7800 XT 16G / Ryzen AI Max+ 395 笔记本 / 免费申领的 AMD Radeon Cloud]
 - **为什么要做全本地改造**：不想把未发表论文草稿、报销单和私人笔记传上公有云，也不想为每天几十轮的 Agent 定时任务交昂贵的 Token 税。
-- **我的模型选型账单**：通过心算“权重 + 32K KV Cache + 系统预留”三本账，选定 `[Gemma 4 E4B / Qwen3.5-9B / Qwen3.6-35B-A3B]`，用 `[llama-server / lemonade-server / vLLM]` 点亮本地 `/v1` 接口，首航实测吐字速度达 **[XX.X] tok/s**！
+- **我的模型选型账单**：通过心算“权重 + 32K KV Cache + 系统预留”三本账，选定 `[Gemma 4 E4B / Qwen3.5-9B / Qwen4-35B-A3B]`，用 `[llama-server / lemonade-server / vLLM]` 点亮本地 `/v1` 接口，首航实测吐字速度达 **[XX.X] tok/s**！
 
 ## 💼 第二幕：零代码第一波生产力爽感 —— 3 分钟出可编辑 PPT 与自动填表
 - 接入 **WorkBuddy** 踩过的第一个小坑与秒解方法（如开启 `32768` 上下文窗口、`models.json` 写全 `/v1/chat/completions`）；

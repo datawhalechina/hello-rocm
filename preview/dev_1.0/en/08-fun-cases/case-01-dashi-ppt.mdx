@@ -27,7 +27,7 @@ sidebar:
 |:---|:---|
 | **验证硬件与系统** | Windows 11 / Ubuntu 24.04（🟢 8G 独显核显 / 🔵 16G 独显 / 🟣 Max+ 395 / ☁️ Radeon Cloud） |
 | **底层推理服务引擎** | `llama-server`（`:8080`）/ `lemonade-server`（`:13305`）/ `vLLM`（`:8000`） |
-| **推荐主体模型** | 🔵 `Qwen3.5-9B` 或 `Gemma 4 12B`（中文提炼与排版结构最稳）；🟢 `Gemma 4 E4B`；🟣 `Qwen3.6-35B-A3B` |
+| **推荐主体模型** | 🔵 `Qwen3.5-9B` 或 `Gemma 4 12B`（中文提炼与排版结构最稳）；🟢 `Gemma 4 E4B`；🟣 `Qwen4-35B-A3B` |
 | **必带服务端启动参数** | `--ctx-size 32768 --jinja`（`llama-server`）或 `--max-model-len 32768 --enable-auto-tool-choice`（`vLLM`） |
 | **客户端与配套配置** | WorkBuddy（Craft 模式）+ [`src/configs/workbuddy-models.json`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/configs/workbuddy-models.json) + Node.js 18+ |
 

@@ -26,7 +26,7 @@ sidebar:
 | **🟢 入门与轻薄本首选** | **`Gemma 4 E4B`** | **有效 4.5B 参数**（含词表与多模态编码器总计 ~8B，Per-Layer Embeddings 架构）；原生 **128K 上下文**，同时支持**文本 + 图像 + 音频输入**与精准函数调用 | • 原版：`google/gemma-4-E4B-it`<br/>• GGUF：搜索 `gemma-4-E4B-it-GGUF` | 适配 8G 独显与锐龙 AI 核显/NPU 轻薄本的轻量主力，资源占用低且功能完整，适合首次链路验证（`Q4_K_M` 仅 **~2.9 GB**）。 |
 | **🔵 16G 甜点中文王牌** | **`Qwen3.5-9B`** | **90 亿（9B）稠密参数**，融合 Gated DeltaNet 线性注意力混合架构，原生支持 **262K 超长上下文**、思考/非思考双模式切换与极强中文指令遵循 | • 原版：`Qwen/Qwen3.5-9B`<br/>• GGUF：`Qwen/Qwen3.5-9B-GGUF`（或社区 `bartowski/Qwen_Qwen3.5-9B-GGUF`） | **中文办公绝对主力**！第 2 章自动填 Excel、第 3 章长讲义 RAG、第 5 章中文通知 JSON 抽取表现极稳。 |
 | **🔵 16G 甜点编程/推理王牌** | **`Gemma 4 12B`** | **120 亿（12B）稠密参数**，强化的代码生成、跨语言翻译与多步数学/逻辑推理底座，原生 **128K 上下文**与多模态识图 | • 原版：`google/gemma-4-12B-it`<br/>• GGUF：搜索 `gemma-4-12B-it-GGUF` | **代码与英文科研利器**！第 2.3 节接入 `Qoder` 跨文件重构代码、读英文顶会 PDF 论文体验极佳。 |
-| **🟣 旗舰 AI PC 终极杀器** | **`Qwen3.6-35B-A3B`** | **总参数 350 亿（35B），每词仅激活 30 亿（3B）的稀疏混合专家（MoE）架构**！兼具 35B 级大脑容量与 3B 级闪电生成速度 | • 原版：`Qwen/Qwen3.6-35B-A3B`<br/>• GGUF：`Qwen/Qwen3.6-35B-A3B-GGUF` | 专为 **Ryzen AI Max+ 395（64G～128G 统一内存）** 与云算力打造，复杂多步 Agent 规划与 `OpenClaw` 管家中枢天花板！ |
+| **🟣 旗舰 AI PC 终极杀器** | **`Qwen4-35B-A3B`** | **总参数 350 亿（35B），每词仅激活约 30 亿（~3B）的稀疏混合专家（MoE）架构**，配备 20B Engram 查表嵌入（支持按需懒加载）、原生 **1M（104 万）上下文**、原生图文音多模态与可调深度思考（Apache 2.0 开源） | • 原版：`Qwen/Qwen4-35B-A3B`<br/>• GGUF：`unsloth/Qwen4-35B-A3B-GGUF`（或 `ggml-org/Qwen4-35B-A3B-GGUF`） | 专为 **Ryzen AI Max+ 395（64G～128G 统一内存）** 与云算力打造，复杂多步 Agent 规划与 `OpenClaw` 管家中枢天花板！ |
 
 ---
 
@@ -52,7 +52,7 @@ flowchart TD
 3. **[1.3 标准引擎一：`llama-server`（`llama.cpp`）轻量全能部署实战（端口 `8080`）](/hello-rocm/preview/dev_1.0/en/01-first-model/03-llama-server)**  
    *桌面独显与跨平台最稳首选！从魔搭拉取 GGUF 到开启 `32768` 上下文与 `--jinja` 工具调用一步到位。*
 4. **[1.4 标准引擎二：`lemonade-server` AMD AI PC 原生引擎部署实战（端口 `13305`）](/hello-rocm/preview/dev_1.0/en/01-first-model/04-lemonade-server)**  
-   *锐龙 AI 笔记本与 Strix Halo 迷你主机绝配！一条命令拉起 `Gemma 4 E4B`（含 NPU 低功耗模式）与旗舰 `Qwen3.6-35B-A3B`。*
+   *锐龙 AI 笔记本与 Strix Halo 迷你主机绝配！一条命令拉起 `Gemma 4 E4B`（含 NPU 低功耗模式）与旗舰 `Qwen4-35B-A3B`。*
 5. **[1.5 标准引擎三：`vLLM` 工业级高并发部署、三大引擎横评与 `self-llm` 导流（端口 `8000`）](/hello-rocm/preview/dev_1.0/en/01-first-model/05-vllm-server)**  
    *体验数据中心级高吞吐服务，完成《三大引擎选型对比表》与《本机测速记录卡》，并对接 Datawhale `self-llm` 专精课。*
 

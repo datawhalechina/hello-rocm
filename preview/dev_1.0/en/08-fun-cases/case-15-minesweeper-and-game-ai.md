@@ -74,7 +74,7 @@ jupyter notebook minesweeper_agent.ipynb
 ## 5. 🚀 扩展任务与专精课程导流（Extension Tasks）
 
 - **⭐ 青铜改造（15 分钟）**：改进扫雷 Notebook 中的棋盘展示格式——把枯燥的纯符号网格改成带 `(行, 列)` 显式坐标标注的提示词（例如 `(R2,C3)=1`），实测这一小改动能让 4B 小模型看错行列的概率下降多少！
-- **⭐⭐ 白银改造（30 分钟）**：在本地搞一场 **「四大主体模型扫雷奥运赛」**——同一种子雷局下对比 `Gemma 4 E4B`、`Qwen3.5-9B`、`Gemma 4 12B` 与 `Qwen3.6-35B-A3B` 的通关率与平均每步思考耗时！
+- **⭐⭐ 白银改造（30 分钟）**：在本地搞一场 **「四大主体模型扫雷奥运赛」**——同一种子雷局下对比 `Gemma 4 E4B`、`Qwen3.5-9B`、`Gemma 4 12B` 与 `Qwen4-35B-A3B` 的通关率与平均每步思考耗时！
 - **⭐⭐⭐ 黄金改造（进阶深造）**：想深入掌握复杂状态下 Workflow（确定性工作流）与 Autonomous Agent（自主智能体）的混合架构设计模式？
   - 🔗 **进阶学习入口**：**[Datawhale `hello-agents`](https://github.com/datawhalechina/hello-agents)** + **[Datawhale `all-in-rag`](https://github.com/datawhalechina/all-in-rag)**
 
