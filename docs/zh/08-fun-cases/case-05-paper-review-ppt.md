@@ -20,7 +20,7 @@
 |:---|:---|
 | **验证硬件与系统** | Windows 11 / Ubuntu 24.04（🔵 16G+ 独显容纳多篇论文长上下文） |
 | **底层推理服务引擎** | `llama-server`（`:8080`）/ `lemonade-server`（`:13305`）/ `vLLM`（`:8000`） |
-| **推荐主体模型** | 🔵 **`Gemma 4 12B`**（英文学术术语与实验表格解析表现极佳！）或 **`Qwen3.5-9B`**；🟣 **`Qwen3.6-35B-A3B`** |
+| **推荐主体模型** | 🔵 **`Gemma 4 12B`**（英文学术术语与实验表格解析表现极佳！）或 **`Qwen3.5-9B`**；🟣 **`Qwen4-35B-A3B`** |
 | **必带服务端启动参数** | `--ctx-size 32768 -fa on --jinja`（显存 ≥20G 可开 `--ctx-size 65536`） |
 | **配套技能组件** | WorkBuddy（Craft 模式）+ `dashi-ppt-skill` + Python `pypdf`/`pymupdf`（提取 PDF 文本） |
 

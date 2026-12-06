@@ -20,7 +20,7 @@
 |:---|:---|
 | **验证硬件与系统** | Windows 11 / Ubuntu 24.04 / macOS（连接远程/本机 AMD 引擎） |
 | **底层推理服务引擎** | `llama-server`（`:8080`）/ `lemonade-server`（`:13305`）/ `vLLM`（`:8000`） |
-| **推荐主体模型** | 🟢 `Gemma 4 E4B` · 🔵 `Qwen3.5-9B` / `Gemma 4 12B` · 🟣 `Qwen3.6-35B-A3B` |
+| **推荐主体模型** | 🟢 `Gemma 4 E4B` · 🔵 `Qwen3.5-9B` / `Gemma 4 12B` · 🟣 `Qwen4-35B-A3B` |
 | **核心配套源码** | 仓库 [`src/main-assistant/knowledge_mcp/server.py`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/main-assistant/knowledge_mcp/server.py) + [Obsidian](https://obsidian.md/) + [`obsidian-skills`](https://github.com/obsidianmd/obsidian-skills) |
 
 ---

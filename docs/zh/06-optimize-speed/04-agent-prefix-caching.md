@@ -72,7 +72,7 @@ flowchart LR
 
 借助第 1.4 节部署的 **`lemonade-server`**，可在同一台主机上构建科学的 **异构算力路由架构**：
 - **后台定时巡检（第 2.2.3 节 WorkBuddy 定时任务）与轻量日常问答**：路由至运行在 **XDNA 2 NPU（`FastFlowLM` 后端）** 的 `Gemma 4 E4B`，实现静音低功耗待机；
-- **前台复杂任务（大师 PPT、`Qoder` 重构与深度推理）**：路由至运行在 **Radeon GPU** 的 `Qwen3.5-9B`、`Gemma 4 12B` 或 `Qwen3.6-35B-A3B`，保障最佳响应速度。
+- **前台复杂任务（大师 PPT、`Qoder` 重构与深度推理）**：路由至运行在 **Radeon GPU** 的 `Qwen3.5-9B`、`Gemma 4 12B` 或 `Qwen4-35B-A3B`，保障最佳响应速度。
 
 ---
 

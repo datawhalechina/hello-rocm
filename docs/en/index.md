@@ -4,7 +4,7 @@ layout: home
 hero:
   name: hello-rocm
   text: Your First Hands-On Station for AI & Agentic AI on AMD.
-  tagline: Turn your AMD PC into an everyday AI assistant for study and work — from local deployment (Gemma 4 E4B/12B, Qwen3.5-9B, Qwen3.6-35B-A3B) to WorkBuddy office automation, shareable Knowledge MCP, Chinese LoRA fine-tuning, and AMD Quark / Hyperloom acceleration.
+  tagline: Turn your AMD PC into an everyday AI assistant for study and work — from local deployment (Gemma 4 E4B/12B, Qwen3.5-9B, Qwen4-35B-A3B) to WorkBuddy office automation, shareable Knowledge MCP, Chinese LoRA fine-tuning, and AMD Quark / Hyperloom acceleration.
   image:
     src: /images/logo.png
     alt: hello-rocm
@@ -23,7 +23,7 @@ hero:
 
 features:
   - title: 🚀 4 Tiered Flagship Models × 3 Standard Engines
-    details: Standardized on Gemma 4 E4B (8G entry), Qwen3.5-9B & Gemma 4 12B (16G+ sweet-spot), and Qwen3.6-35B-A3B (64G+ unified memory flagship) served via llama-server, lemonade-server, and vLLM.
+    details: Standardized on Gemma 4 E4B (8G entry), Qwen3.5-9B & Gemma 4 12B (16G+ sweet-spot), and Qwen4-35B-A3B (64G+ unified memory flagship) served via llama-server, lemonade-server, and vLLM.
     link: /zh/01-first-model/
   - title: 💼 Zero-Code Office & Coding First
     details: Connect local models directly to WorkBuddy (editable .pptx via dashi-ppt-skill, auto Excel filling, RRULE scheduled tasks), Qoder IDE, and Codex CLI.

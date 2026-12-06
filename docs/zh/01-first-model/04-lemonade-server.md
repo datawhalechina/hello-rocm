@@ -4,7 +4,7 @@
 
 对于 **AMD Ryzen AI 300 / 400 系列移动处理器**（如 HX 370）、**Ryzen AI Max+ 395（Strix Halo 64G/128G 统一内存工作站）** 以及搭载 Radeon RX 7000 / 9000 系列显卡的桌面平台，`lemonade-server` 提供了面向异构算力架构的一体化调度能力：
 1. **统一模型管理与魔搭拉取通道**：内置 `lemonade-server pull --source modelscope` 指令，自动完成模型权重下载、校验与本地注册表管理；
-2. **GPU + NPU 异构计算路由**：通过统一的服务端网关按需调度不同推理后端——高吞吐计算负载可分配给 **Radeon GPU（`llama.cpp` 后端）** 运行 `Qwen3.6-35B-A3B` 或 `Qwen3.5-9B`，而低功耗后台常驻任务则可路由至 **XDNA 2 NPU（`FastFlowLM` 后端）** 运行 `Gemma 4 E4B`。
+2. **GPU + NPU 异构计算路由**：通过统一的服务端网关按需调度不同推理后端——高吞吐计算负载可分配给 **Radeon GPU（`llama.cpp` 后端）** 运行 `Qwen4-35B-A3B` 或 `Qwen3.5-9B`，而低功耗后台常驻任务则可路由至 **XDNA 2 NPU（`FastFlowLM` 后端）** 运行 `Gemma 4 E4B`。
 
 > [!TIP]
 > **通俗类比：同一辆混动车里的“纯电巡航 + 涡轮增压”双引擎**  
@@ -66,16 +66,16 @@ lemonade-server run Qwen3.5-9B-GGUF \
   --port 13305
 ```
 
-### 配方 C：🟣 旗舰统一内存 AI PC（Ryzen AI Max+ 395）—— 启动王牌 `Qwen3.6-35B-A3B`！
+### 配方 C：🟣 旗舰统一内存 AI PC（Ryzen AI Max+ 395）—— 启动王牌 `Qwen4-35B-A3B`！
 
-在拥有 64G～128G 高带宽统一内存的 Strix Halo 主机上，用 `lemonade-server` 拉起 **350 亿总参数、30 亿激活参数的 `Qwen3.6-35B-A3B`** 简直是一种享受：
+在拥有 64G～128G 高带宽统一内存的 Strix Halo 主机上，用 `lemonade-server` 拉起 **350 亿总参数、约 30 亿激活参数的 `Qwen4-35B-A3B`** 简直是一种享受：
 
 ```bash
-# 1. 从魔搭高速拉取 Qwen3.6-35B-A3B GGUF 权重
-lemonade-server pull Qwen3.6-35B-A3B-GGUF --source modelscope
+# 1. 从魔搭高速拉取 Qwen4-35B-A3B GGUF 权重
+lemonade-server pull Qwen4-35B-A3B-GGUF --source modelscope
 
 # 2. 在 13305 端口满血拉起 32K 上下文服务
-lemonade-server run Qwen3.6-35B-A3B-GGUF \
+lemonade-server run Qwen4-35B-A3B-GGUF \
   --llamacpp vulkan \
   --ctx-size 32768 \
   --port 13305

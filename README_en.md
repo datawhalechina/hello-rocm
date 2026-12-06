@@ -106,14 +106,14 @@ Use src/hello-rocm-skill in the current repository as the hello-rocm Skill. If y
     </td>
   </tr>
   <tr>
-    <td colspan="2" align="center" style="border: none !important;"><strong>Qwen3.6</strong></td>
+    <td colspan="2" align="center" style="border: none !important;"><strong>Qwen4</strong></td>
   </tr>
   <tr>
     <td valign="top" width="50%" style="border: none !important;">
-      • <a href="./docs/en/01-deploy/qwen36/qwen36_model.md">Qwen3.6 overview</a><br>
-      • <a href="./docs/en/01-deploy/qwen36/fastflowlm-npu-deploy.md">FastFlowLM NPU</a><br>
-      • <a href="./docs/en/01-deploy/qwen36/lemonade-gpu-deploy.md">Lemonade GPU</a><br>
-      • <a href="./docs/en/01-deploy/qwen36/lemonade-npu-deploy.md">Lemonade NPU</a><br>
+      • <a href="./docs/zh/01-first-model/index.md">Qwen4-35B-A3B overview (zh)</a><br>
+      • <a href="./docs/zh/01-first-model/03-llama-server.md">llama.cpp / llama-server</a><br>
+      • <a href="./docs/zh/01-first-model/04-lemonade-server.md">Lemonade Server (GPU / NPU)</a><br>
+      • <a href="./docs/zh/01-first-model/05-vllm-server.md">vLLM</a><br>
     </td>
     <td valign="top" width="50%" style="border: none !important;">
     </td>

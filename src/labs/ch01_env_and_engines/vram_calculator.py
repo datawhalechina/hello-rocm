@@ -27,9 +27,11 @@ MODEL_PROFILES: dict[str, dict[str, Any]] = {
         "weights_gb": {"BF16": 24.4, "FP8": 12.6, "Q8_0": 12.8, "Q4_K_M": 7.3},
         "kv_per_32k_gb": 1.60,
     },
-    "qwen3.6-35b-a3b": {
-        "display_name": "Qwen3.6-35B-A3B (MoE)",
-        "weights_gb": {"BF16": 70.5, "FP8": 36.2, "Q8_0": 37.5, "Q4_K_M": 21.5},
+    "qwen4-35b-a3b": {
+        "display_name": "Qwen4-35B-A3B (MoE)",
+        # 注：Qwen4-35B-A3B 含 20B Engram 查表嵌入，UD-Q4_K_M 磁盘双分片总计约 35.2 GB；
+        # 启用 llama.cpp --lazy-mode auto 懒加载后，常规 GPU/内存活跃权重约 23.7 GB。
+        "weights_gb": {"BF16": 72.0, "FP8": 36.8, "Q8_0": 38.2, "Q4_K_M": 23.7},
         "kv_per_32k_gb": 1.50,
     },
 }
@@ -101,7 +103,7 @@ def format_all_models_markdown(ctx_tokens: int = 32768) -> str:
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="大模型显存三本账计算器")
-    parser.add_argument("--model", default="qwen3.5-9b", help="模型标识 (gemma-4-e4b / qwen3.5-9b / gemma-4-12b / qwen3.6-35b-a3b)")
+    parser.add_argument("--model", default="qwen3.5-9b", help="模型标识 (gemma-4-e4b / qwen3.5-9b / gemma-4-12b / qwen4-35b-a3b)")
     parser.add_argument("--quant", default="Q4_K_M", help="精度规格 (Q4_K_M / Q8_0 / FP8 / BF16)")
     parser.add_argument("--ctx", type=int, default=32768, help="上下文窗口大小")
     parser.add_argument("--kv-q8", action="store_true", help="是否开启对称 8-bit KV Cache 省显存")

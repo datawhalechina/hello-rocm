@@ -20,7 +20,7 @@ SEED_NOTES: dict[str, str] = {
         "## 二、四大主体模型 Q4_K_M 推荐档位\n"
         "- Gemma 4 E4B (Q4_K_M)：权重约 2.9GB，32K 上下文总显存约 4.6GB，8G 独显与锐龙核显本首选。\n"
         "- Qwen3.5-9B (Q4_K_M)：权重约 5.6GB，32K 上下文总显存约 8.1GB，16G 甜点独显中文办公首选。\n"
-        "- Qwen3.6-35B-A3B (Q4_K_M)：总参 35B 每词激活 3B，权重约 21.5GB，适合 64G～128G Ryzen AI Max+ 395。\n"
+        "- Qwen4-35B-A3B (Q4_K_M)：总参 35B 每词激活 3B（含 20B Engram 懒加载表），活跃权重约 23.7GB（完整双分片约 35.2GB），适合 64G～128G Ryzen AI Max+ 395。\n"
     ),
     "01-课程讲义/三大标准推理引擎端口速查.md": (
         "---\ntitle: 三大标准推理引擎端口速查\ncreated: 2026-11-24\ntags: [rocm, 部署引擎, 必修考点]\n---\n"
@@ -49,7 +49,7 @@ SEED_NOTES: dict[str, str] = {
 
 RAG_10_QUIZ: list[dict[str, str]] = [
     {"id": "Q01", "type": "single_note", "question": "Gemma 4 E4B 在 Q4_K_M 精度下的权重体积和 32K 上下文总显存大约是多少？", "expected_source": "ROCm显存三本账笔记"},
-    {"id": "Q02", "type": "single_note", "question": "Qwen3.6-35B-A3B 总参数量是多少，每生成一个词激活多少参数？", "expected_source": "ROCm显存三本账笔记"},
+    {"id": "Q02", "type": "single_note", "question": "Qwen4-35B-A3B 总参数量是多少，每生成一个词激活多少参数？", "expected_source": "ROCm显存三本账笔记"},
     {"id": "Q03", "type": "single_note", "question": "lemonade-server 在本课程中约定监听哪个端口，支持哪两类硬件单元？", "expected_source": "三大标准推理引擎端口速查"},
     {"id": "Q04", "type": "single_note", "question": "在 vLLM 中开启 AMD 高性能融合算子库需要设置哪个环境变量？", "expected_source": "三大标准推理引擎端口速查"},
     {"id": "Q05", "type": "single_note", "question": "SKILL.md 平时待机时只加载顶部的哪两个字段？大约占多少 Tokens？", "expected_source": "SKILL渐进式披露原理"},

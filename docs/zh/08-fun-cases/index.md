@@ -22,8 +22,8 @@
 | **Case 10** | 🎙️ 语音交互 | **[桌面 Live2D 实时语音伴侣与英语口语陪练（`Open-LLM-VTuber`）](./case-10-live2d-voice-tutor.md)** | 🟢 8G / 🔵 16G | `Gemma 4 E4B` / `MiniCPM-o` | [`self-llm`](https://github.com/datawhalechina/self-llm) |
 | **Case 11** | 💻 编程助手 | **[`Qoder` 全离线 AI 编程搭档：内网代码重构与单测生成](./case-11-qoder-offline-ide.md)** | 🟢 8G / 🔵 16G | `Gemma 4 12B` / `Qwen3.5-9B` | [`hello-agents`](https://github.com/datawhalechina/hello-agents) |
 | **Case 12** | 💻 编程助手 | **[终端自主修 Bug 智能体与百行源码手搓（`Codex CLI` & `toy-cli`）](./case-12-codex-and-toy-cli.md)** | 🟢 8G | `Gemma 4 12B` / `Gemma 4 E4B` | [`hello-agents`](https://github.com/datawhalechina/hello-agents) |
-| **Case 13** | 🗺️ 任务规划 | **[网页自动化操控与高德 MCP 智能旅行规划师](./case-13-travel-planner-browser.md)** | 🔵 16G | `Qwen3.5-9B` / `Qwen3.6-35B-A3B` | [`hello-agents`](https://github.com/datawhalechina/hello-agents) |
-| **Case 14** | 🗺️ 任务规划 | **[24 小时全隐私飞书多端个人管家中枢（`OpenClaw` + Prefix Caching）](./case-14-openclaw-hub.md)** | 🟣 旗舰 / ☁️ 云 | **`Qwen3.6-35B-A3B`** | [`hello-agents`](https://github.com/datawhalechina/hello-agents) · [`hello-gpu`](https://github.com/datawhalechina/hello-gpu) |
+| **Case 13** | 🗺️ 任务规划 | **[网页自动化操控与高德 MCP 智能旅行规划师](./case-13-travel-planner-browser.md)** | 🔵 16G | `Qwen3.5-9B` / `Qwen4-35B-A3B` | [`hello-agents`](https://github.com/datawhalechina/hello-agents) |
+| **Case 14** | 🗺️ 任务规划 | **[24 小时全隐私飞书多端个人管家中枢（`OpenClaw` + Prefix Caching）](./case-14-openclaw-hub.md)** | 🟣 旗舰 / ☁️ 云 | **`Qwen4-35B-A3B`** | [`hello-agents`](https://github.com/datawhalechina/hello-agents) · [`hello-gpu`](https://github.com/datawhalechina/hello-gpu) |
 | **Case 15** | 🎮 游戏互动 | **[从扫雷挑战赛、《我的世界》AI 搭档到文字跑团剧场](./case-15-minesweeper-and-game-ai.md)** | 🟢 8G / 🔵 16G | `Qwen3.5-9B` / `Gemma 4 E4B` | [`hello-agents`](https://github.com/datawhalechina/hello-agents) · [`all-in-rag`](https://github.com/datawhalechina/all-in-rag) |
 
 ---

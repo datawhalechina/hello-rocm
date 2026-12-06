@@ -1,5 +1,5 @@
 {
-  "description": "Qoder IDE 本地自定义模型参考配置（四大分档主体模型：Gemma 4 E4B / Qwen3.5-9B / Gemma 4 12B / Qwen3.6-35B-A3B）",
+  "description": "Qoder IDE 本地自定义模型参考配置（四大分档主体模型：Gemma 4 E4B / Qwen3.5-9B / Gemma 4 12B / Qwen4-35B-A3B）",
   "providers": [
     {
       "name": "AMD-llama-Gemma4-E4B",
@@ -32,11 +32,11 @@
       "supportsToolCall": true
     },
     {
-      "name": "AMD-lemonade-Qwen3.6-35B-A3B",
+      "name": "AMD-lemonade-Qwen4-35B-A3B",
       "protocol": "OpenAI Compatible (Chat Completions API)",
       "baseUrl": "http://127.0.0.1:13305/v1",
       "apiKey": "lemonade",
-      "modelId": "Qwen3.6-35B-A3B-GGUF",
+      "modelId": "Qwen4-35B-A3B-GGUF",
       "contextLength": 32768,
       "maxOutputTokens": 4096,
       "supportsToolCall": true

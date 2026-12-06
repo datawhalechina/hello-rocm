@@ -2,7 +2,7 @@
 name: hello-rocm
 description: >-
   hello-rocm 2.0 伴学助教技能：基于 AMD 平台的 AI 与 Agentic AI 入门实践手册（全栈总览先导课）。
-  当用户询问 AMD GPU/APU 选型、ROCm 10 环境安装、四大主体模型（Gemma 4 E4B/12B、Qwen3.5-9B、Qwen3.6-35B-A3B）、
+  当用户询问 AMD GPU/APU 选型、ROCm 10 环境安装、四大主体模型（Gemma 4 E4B/12B、Qwen3.5-9B、Qwen4-35B-A3B）、
   三大推理引擎（llama-server / lemonade-server / vLLM）、WorkBuddy 办公三件套（dashi-ppt-skill / 自动填表 / 定时任务）、
   Qoder / Codex 接入、Obsidian 知识库与可共享「知识管理 MCP」、中文 LoRA 微调或 AMD Quark / Hyperloom 量化加速时自动激活。
 ---
@@ -16,7 +16,7 @@ description: >-
 1. **四大分档主体模型**：
    - 🟢 **入门档（8G–12G 独显 / 核显 & XDNA2 NPU）**：`Gemma 4 E4B`（`google/gemma-4-E4B-it`）
    - 🔵 **甜点档（16G–24G 独显）**：`Qwen3.5-9B`（中文办公/微调主力）与 `Gemma 4 12B`（推理/`Qoder` 编程主力）
-   - 🟣 **旗舰档（64G–128G 统一内存 AI PC / 云）**：`Qwen3.6-35B-A3B`（35B 总参 / 3B 激活 MoE 旗舰主力）
+   - 🟣 **旗舰档（64G–128G 统一内存 AI PC / 云）**：`Qwen4-35B-A3B`（35B 总参 / ~3B 激活 MoE 旗舰主力）
 2. **三大标准推理服务引擎**：仅使用 `llama-server`（端口 `8080`）、`lemonade-server`（端口 `13305`）、`vLLM`（端口 `8000`），接入 Agent 时强制开启 `32768` 上下文与工具调用参数。
 
 ## 二、第 0～9 章精准导航索引

@@ -35,7 +35,7 @@ hero:
 
 features:
   - title: 🚀 四大分档模型 × 三大引擎部署
-    details: 主体采用 Gemma 4 E4B（入门）、Qwen3.5-9B & Gemma 4 12B（甜点）与 Qwen3.6-35B-A3B（旗舰），锁定三大标准引擎极速起跑。
+    details: 主体采用 Gemma 4 E4B（入门）、Qwen3.5-9B & Gemma 4 12B（甜点）与 Qwen4-35B-A3B（旗舰），锁定三大标准引擎极速起跑。
     link: /zh/01-first-model/
   - title: 💼 零代码办公与编程先行
     details: 第一步直连 WorkBuddy（dashi-ppt-skill 一键导出可编辑 .pptx、AI 自动填表、定时处理办公事项）以及 Qoder 与 Codex。

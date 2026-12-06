@@ -26,7 +26,7 @@ flowchart TB
     USER["🎓 现在的你（零 API 费 · 100% 隐私可控）"] --> ENTRY["🖥️ WorkBuddy 桌面 / Qoder IDE / Codex CLI"]
     ENTRY --> SKILL["📘 技能层 (Skills)<br/>• dashi-ppt-skill 大师 PPT<br/>• weekly-office-check 周报核对<br/>• hello-rocm-skill 伴学排错"]
     ENTRY --> MCP["🔌 工具与记忆层 (MCP + RAG)<br/>• 自研可共享『知识管理 MCP Server』<br/>• WorkBuddy + Obsidian 双链私人笔记库"]
-    SKILL & MCP --> ENGINE["🔥 本地 AMD 算力引擎层 (/v1)<br/>llama-server (:8080) / lemonade-server (:13305) / vLLM (:8000)<br/>Gemma 4 E4B · Qwen3.5-9B · Gemma 4 12B · Qwen3.6-35B-A3B"]
+    SKILL & MCP --> ENGINE["🔥 本地 AMD 算力引擎层 (/v1)<br/>llama-server (:8080) / lemonade-server (:13305) / vLLM (:8000)<br/>Gemma 4 E4B · Qwen3.5-9B · Gemma 4 12B · Qwen4-35B-A3B"]
 ```
 
 ### ✅ `助手 v2.0` 五项通关核验打钩表

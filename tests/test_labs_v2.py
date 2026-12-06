@@ -39,9 +39,9 @@ class TestLabsCh01EnvAndEngines(unittest.TestCase):
         self.assertLess(q9b["total_vram_gb"], 14.0)
         self.assertIn("16G", q9b["recommended_tier"])
 
-        # 旗舰档 Qwen3.6-35B-A3B Q4_K_M 应匹配 64G+ 统一内存 AI PC 档
-        q35b = estimate_vram_budget("qwen3.6-35b-a3b", "Q4_K_M", ctx_tokens=32768)
-        self.assertGreater(q35b["total_vram_gb"], 22.0)
+        # 旗舰档 Qwen4-35B-A3B Q4_K_M 应匹配 64G+ 统一内存 AI PC 档
+        q35b = estimate_vram_budget("qwen4-35b-a3b", "Q4_K_M", ctx_tokens=32768)
+        self.assertGreater(q35b["total_vram_gb"], 24.0)
         self.assertIn("64G", q35b["recommended_tier"])
 
         # 异常情况：未知模型、未知量化精度、非正上下文或负系统开销必须抛出 ValueError
@@ -57,6 +57,7 @@ class TestLabsCh01EnvAndEngines(unittest.TestCase):
     def test_verify_rocm_and_stream_metrics(self) -> None:
         from src.labs.ch01_env_and_engines.benchmark_openai_stream import (
             compute_stream_metrics,
+            extract_stream_delta_text,
             format_speed_card,
         )
         from src.labs.ch01_env_and_engines.verify_rocm_env import check_environment
@@ -65,6 +66,10 @@ class TestLabsCh01EnvAndEngines(unittest.TestCase):
         self.assertIn("python_version", diag)
         self.assertIn("torch_installed", diag)
         self.assertIn("gpu_available", diag)
+
+        self.assertEqual(extract_stream_delta_text({"content": "你好"}), ("你好", False))
+        self.assertEqual(extract_stream_delta_text({"reasoning_content": "先想一下"}), ("先想一下", True))
+        self.assertEqual(extract_stream_delta_text({}), ("", False))
 
         metrics = compute_stream_metrics(ttft_sec=0.24, total_sec=2.24, output_tokens=120)
         self.assertAlmostEqual(metrics["ttft_ms"], 240.0)

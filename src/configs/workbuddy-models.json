@@ -43,18 +43,18 @@
       "supportsImages": true
     },
     {
-      "id": "rocm-lemonade-qwen36-35b",
-      "name": "🟣 旗舰档主体：Qwen3.6-35B-A3B MoE (lemonade-server 统一内存旗舰)",
+      "id": "rocm-lemonade-qwen4-35b",
+      "name": "🟣 旗舰档主体：Qwen4-35B-A3B MoE (lemonade-server 统一内存旗舰)",
       "vendor": "custom",
       "apiKey": "lemonade",
       "url": "http://127.0.0.1:13305/v1/chat/completions",
-      "model": "Qwen3.6-35B-A3B-GGUF",
+      "model": "Qwen4-35B-A3B-GGUF",
       "maxInputTokens": 28672,
       "maxOutputTokens": 4096,
       "maxContextTokens": 32768,
       "temperature": 0.3,
       "supportsToolCall": true,
-      "supportsImages": false
+      "supportsImages": true
     }
   ]
 }

@@ -44,6 +44,17 @@ def format_speed_card(model: str, engine_label: str, metrics: dict[str, float]) 
     )
 
 
+def extract_stream_delta_text(delta: dict[str, Any]) -> tuple[str, bool]:
+    """从流式 delta 对象中提取文本；兼容 Qwen4/Qwen3.5 等思考模型的 reasoning_content 字段"""
+    content = delta.get("content") or ""
+    if content:
+        return str(content), False
+    reasoning = delta.get("reasoning_content") or ""
+    if reasoning:
+        return str(reasoning), True
+    return "", False
+
+
 def run_live_stream_benchmark(base_url: str, model: str, prompt: str, api_key: str = "local-rocm") -> dict[str, float]:
     url = f"{base_url.rstrip('/')}/chat/completions"
     payload = json.dumps(
@@ -51,7 +62,7 @@ def run_live_stream_benchmark(base_url: str, model: str, prompt: str, api_key: s
             "model": model,
             "messages": [{"role": "user", "content": prompt}],
             "temperature": 0.2,
-            "max_tokens": 180,
+            "max_tokens": 512,
             "stream": True,
         }
     ).encode("utf-8")
@@ -63,17 +74,27 @@ def run_live_stream_benchmark(base_url: str, model: str, prompt: str, api_key: s
     t0 = time.perf_counter()
     first_tok: float | None = None
     chunks_cnt = 0
+    in_reasoning = False
     with urllib.request.urlopen(req, timeout=60) as resp:
         for raw_line in resp:
             line = raw_line.decode("utf-8", errors="ignore").strip()
             if not line.startswith("data:") or line == "data: [DONE]":
                 continue
             data = json.loads(line.removeprefix("data:").strip())
-            delta = data.get("choices", [{}])[0].get("delta", {}).get("content", "")
-            if delta:
+            delta_obj = data.get("choices", [{}])[0].get("delta", {})
+            piece, is_reasoning = extract_stream_delta_text(delta_obj)
+            if piece:
                 if first_tok is None:
                     first_tok = time.perf_counter()
-                print(delta, end="", flush=True)
+                if is_reasoning:
+                    if not in_reasoning:
+                        print("[思考中...]", end=" ", flush=True)
+                        in_reasoning = True
+                else:
+                    if in_reasoning:
+                        print("\n", end="", flush=True)
+                        in_reasoning = False
+                    print(piece, end="", flush=True)
                 chunks_cnt += 1
     print()
     total_sec = time.perf_counter() - t0

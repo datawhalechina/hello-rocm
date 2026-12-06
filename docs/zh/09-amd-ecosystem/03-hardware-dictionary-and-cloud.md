@@ -26,7 +26,7 @@
 
 | 处理器家族代号 | 代表处理器与内置集显型号 | NPU AI 算力 | GPU `gfx` 代号 | 推荐引擎与部署黄金组合 |
 |:---|:---|:---:|:---:|:---|
-| **Strix Halo**<br/>（旗舰统一内存 AI PC） | **Ryzen AI Max+ 395**（Radeon 8060S 40CU）<br/>**Ryzen AI Max 390**（Radeon 8050S 32CU） | **50 TOPS**<br/>（XDNA 2） | **`gfx1151`** | `"torch[device-gfx1151]"` + **`lemonade-server` / `llama-server`**；64G/128G 统一内存闭眼直上旗舰 **`Qwen3.6-35B-A3B`**！ |
+| **Strix Halo**<br/>（旗舰统一内存 AI PC） | **Ryzen AI Max+ 395**（Radeon 8060S 40CU）<br/>**Ryzen AI Max 390**（Radeon 8050S 32CU） | **50 TOPS**<br/>（XDNA 2） | **`gfx1151`** | `"torch[device-gfx1151]"` + **`lemonade-server` / `llama-server`**；64G/128G 统一内存闭眼直上旗舰 **`Qwen4-35B-A3B`**！ |
 | **Strix Point**<br/>（高端全能轻薄本） | **Ryzen AI 9 HX 370**（Radeon 890M 16CU）<br/>**Ryzen AI 9 365**（Radeon 880M 12CU） | **50 TOPS**<br/>（XDNA 2） | **`gfx1150`** | `"torch[device-gfx1150]"` + **`lemonade-server`**（插电用 GPU 跑 9B，离电用 XDNA 2 NPU 跑 `Gemma 4 E4B` 极省电！） |
 | **Krackan Point**<br/>（主流锐龙 AI 轻薄本） | **Ryzen AI 7 350 / AI 5 340**（Radeon 860M / 840M） | **50 TOPS**<br/>（XDNA 2） | **`gfx1152`** | `"torch[device-gfx1152]"` + **`lemonade-server`**（NPU + iGPU 异构运行 `Gemma 4 E4B`） |
 | **Phoenix / Hawk Point**<br/>（锐龙 7040 / 8040 系列） | Ryzen 7 7840HS / 8845HS（Radeon 780M） | 10～16 TOPS<br/>（XDNA 1） | **`gfx1103`** | 内存 ≥24G/32G 下使用 **`llama-server` / `lemonade-server` Vulkan 后端** 流畅运行 `Gemma 4 E4B` / `Qwen3.5-9B` |

@@ -22,7 +22,7 @@
 |:---|:---|
 | **验证硬件与系统** | Ubuntu 24.04 / Windows 11（🔵 16G～24G 独显 / 🟣 Max+ 395 128G / ☁️ Radeon Cloud） |
 | **底层推理服务引擎** | 强烈推荐 **`vLLM`（`:8000`）** 或 **`llama-server`（`:8080`）**，**务必开启 Prefix Caching**！ |
-| **推荐主体模型** | 🔵 **`Qwen3.5-9B`** 或 **`Gemma 4 12B`**；🟣 旗舰档 **`Qwen3.6-35B-A3B`**（万字长文综述质感极佳！） |
+| **推荐主体模型** | 🔵 **`Qwen3.5-9B`** 或 **`Gemma 4 12B`**；🟣 旗舰档 **`Qwen4-35B-A3B`**（万字长文综述质感极佳！） |
 | **必带服务端启动参数** | `--ctx-size 32768 --cache-reuse 256`（`llama-server`）或 `--max-model-len 32768 --enable-prefix-caching`（`vLLM`） |
 
 ---
