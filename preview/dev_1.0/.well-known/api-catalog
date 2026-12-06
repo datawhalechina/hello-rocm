@@ -1,0 +1,19 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/api/docs",
+      "service-desc": [
+        {
+          "href": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/openapi.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0",
+          "type": "text/html"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+{
+  "artifacts": {
+    "markdown": {
+      "pattern": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/{route}.md"
+    },
+    "api": {
+      "openapi": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/openapi.json",
+      "pages": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/api/docs/pages.json"
+    },
+    "llmsFullTxt": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/llms-full.txt",
+    "llmsTxt": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/llms.txt",
+    "aiCatalog": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/.well-known/ai-catalog.json",
+    "apiCatalog": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/.well-known/api-catalog",
+    "agentSkills": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/.well-known/agent-skills/index.json",
+    "sitemap": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/sitemap.xml"
+  },
+  "description": "每个 AI 小白，从零开始，动手实践的第一站 —— 基于 AMD 平台的 AI 与 Agentic AI 入门实践手册",
+  "generator": "blume@2.1.3",
+  "name": "hello-rocm",
+  "site": "https://datawhalechina.github.io",
+  "contentUsage": {
+    "search": true,
+    "ai-input": true,
+    "ai-train": true
+  },
+  "repository": "https://github.com/datawhalechina/hello-rocm"
+}

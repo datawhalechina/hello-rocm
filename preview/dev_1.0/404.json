@@ -1,0 +1,26 @@
+{
+  "code": "PAGE_NOT_FOUND",
+  "detail": "我们找不到你要访问的页面。",
+  "resolution": "Where to look next: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0, https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/sitemap.xml, https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/llms.txt, https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/openapi.json",
+  "status": 404,
+  "title": "页面未找到",
+  "type": "about:blank",
+  "links": [
+    {
+      "href": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0",
+      "label": "返回首页"
+    },
+    {
+      "href": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/sitemap.xml",
+      "label": "Sitemap"
+    },
+    {
+      "href": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/llms.txt",
+      "label": "Docs index for AI agents (llms.txt)"
+    },
+    {
+      "href": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/openapi.json",
+      "label": "JSON API description (openapi.json)"
+    }
+  ]
+}

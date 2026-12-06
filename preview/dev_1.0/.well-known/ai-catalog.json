@@ -1,0 +1,44 @@
+{
+  "entries": [
+    {
+      "displayName": "hello-rocm",
+      "identifier": "urn:air:datawhalechina.github.io:skill:hello-rocm",
+      "representativeQueries": [
+        "load the hello-rocm agent skill",
+        "how do I use hello-rocm"
+      ],
+      "type": "application/agent-skills+md",
+      "url": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/.well-known/agent-skills/hello-rocm/SKILL.md",
+      "description": "Read the hello-rocm docs instead of answering from memory. 每个 AI 小白，从零开始，动手实践的第一站 —— 基于 AMD 平台的 AI 与 Agentic AI 入门实践手册 Use when a task involves hello-rocm: how it works, how to set it up or configure it, or its API."
+    },
+    {
+      "displayName": "hello-rocm docs API",
+      "identifier": "urn:air:datawhalechina.github.io:api:docs",
+      "representativeQueries": [
+        "fetch a page of the hello-rocm docs as JSON",
+        "list the pages in the hello-rocm docs",
+        "get the navigation tree of the hello-rocm docs"
+      ],
+      "type": "application/vnd.oai.openapi+json",
+      "url": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/openapi.json",
+      "description": "REST API over the hello-rocm documentation: the page index, each page as JSON or Markdown, and the navigation tree, described by this OpenAPI document."
+    },
+    {
+      "displayName": "hello-rocm llms.txt",
+      "identifier": "urn:air:datawhalechina.github.io:docs:llms-txt",
+      "representativeQueries": [
+        "what is hello-rocm",
+        "overview of the hello-rocm documentation"
+      ],
+      "type": "text/plain",
+      "url": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/llms.txt",
+      "description": "llms.txt index of the hello-rocm documentation: every page with a one-line summary, plus the agent-facing resources on this site."
+    }
+  ],
+  "host": {
+    "displayName": "hello-rocm",
+    "documentationUrl": "https://datawhalechina.github.io/hello-rocm/preview/dev_1.0",
+    "identifier": "did:web:datawhalechina.github.io"
+  },
+  "specVersion": "1.0"
+}

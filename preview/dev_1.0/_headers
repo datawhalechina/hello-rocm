@@ -1,0 +1,26 @@
+/hello-rocm/preview/dev_1.0/*.md
+  Content-Type: text/markdown; charset=utf-8
+/hello-rocm/preview/dev_1.0/*.mdx
+  Content-Type: text/markdown; charset=utf-8
+/hello-rocm/preview/dev_1.0/*.txt
+  Content-Type: text/plain; charset=utf-8
+/hello-rocm/preview/dev_1.0/*
+  X-Powered-By: Blume
+/hello-rocm/preview/dev_1.0/
+  Link: </hello-rocm/preview/dev_1.0/.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json; profile=\"https://www.rfc-editor.org/info/rfc9727\"", </hello-rocm/preview/dev_1.0/.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </hello-rocm/preview/dev_1.0/openapi.json>; rel="service-desc"; type="application/json", </hello-rocm/preview/dev_1.0/agent-readability.json>; rel="describedby"; type="application/json", </hello-rocm/preview/dev_1.0/llms.txt>; rel="describedby"; type="text/plain", </hello-rocm/preview/dev_1.0/index.md>; rel="alternate"; type="text/markdown"
+/hello-rocm/preview/dev_1.0/.well-known/api-catalog
+  Content-Type: application/linkset+json; profile="https://www.rfc-editor.org/info/rfc9727"
+/hello-rocm/preview/dev_1.0/.well-known/ai-catalog.json
+  Access-Control-Allow-Origin: *
+/hello-rocm/preview/dev_1.0/.well-known/ard.json
+  Access-Control-Allow-Origin: *
+/hello-rocm/preview/dev_1.0/.well-known/api-catalog
+  Access-Control-Allow-Origin: *
+/hello-rocm/preview/dev_1.0/.well-known/agent-skills/*.md
+  Content-Type: text/markdown; charset=utf-8
+/hello-rocm/preview/dev_1.0/.well-known/agent-skills/*.tar.gz
+  Content-Type: application/gzip
+/hello-rocm/preview/dev_1.0/blume-assets/*.svg
+  Content-Security-Policy: sandbox
+/hello-rocm/preview/dev_1.0/blume-assets/*.svg
+  X-Content-Type-Options: nosniff
