@@ -29,14 +29,14 @@ description: AMD Radeon Cloud（开发者云）模块导航与上手入口
 
 ## 模块导航
 
-改版后的控制台顶部只有四个入口：**首页**（开实例）、**模板库**、**TOKEN FACTORY**，以及右上角个人菜单里的 **积分与用量 / 设置**。文档按实际操作顺序拆成四篇：
+控制台分上下两栏：顶栏右侧是 **实例状态胶囊**（显示是否有实例在跑、离自动销毁还剩多久）、**站内信**、深浅色与中英文切换，以及个人菜单（**积分与用量 / 设置 / 新手指引**）；下方导航栏是 **首页**（开实例）、**作品集**（原模板库）、**TOKEN FACTORY**、**社区 → 活动**。文档按实际操作顺序拆成四篇：
 
 | 章节 | 解决什么问题 |
 | :--- | :--- |
-| **[1. 算力获取：注册、登录与积分兑换](./radeon-compute-credits.md)** | 怎么领初始 100 开发者积分、活动 `DP-` 券码在哪兑、怎么按 **1 积分 = 1 小时** 换成云平台算力 |
-| **[2. 容器启动：实例配置、Notebook 与 SSH](./radeon-containers.md)** | 镜像怎么选、怎么挂 **25GB 持久化 `/workspace`**、浏览器 JupyterLab 和本地 SSH 怎么连、怎么起独占 vLLM 接口 |
-| **[3. 模板库：Datawhale × AMD 合作项目](./radeon-templates.md)** | 免配环境直接启动 **Hello ROCm**、**Hello GPU**、**Every Embodied（ROCm 具身策略复刻）** 等合作项目 |
-| **[4. Token Factory：在线模型与 API 用量](./radeon-token-factory.md)** | 不开容器，拿 `rc-` 密钥免费调 17 款模型（Qwen4、DeepSeek-V4.1、Gemma 4、MiniCPM 等），以及每日 `pts` 配额与限流规则 |
+| **[1. 算力获取：注册、登录与积分兑换](./radeon-compute-credits.md)** | 怎么领初始 100 开发者积分、活动 `DP-` 券码在哪兑、怎么按 **1 积分 = 1 小时** 换成云平台算力，以及在哪看实例记录 |
+| **[2. 容器启动：实例配置、Notebook 与 SSH](./radeon-containers.md)** | 镜像怎么选、自动销毁与「延长」怎么用、怎么挂 **持久化 `/workspace`**、浏览器 JupyterLab 和本地 SSH 怎么连、活动口令怎么免积分开机 |
+| **[3. 作品集：Datawhale × AMD 合作项目](./radeon-templates.md)** | 免配环境直接启动 **Hello ROCm**、**Hello GPU**、**Every Embodied（ROCm 具身策略复刻）**、**How-Agentic（从零开始设计智能体）** 等合作项目 |
+| **[4. Token Factory：在线模型与 API 用量](./radeon-token-factory.md)** | 不开容器，拿 `rc-` 密钥免费调 16 款模型（Qwen4、DeepSeek-V4.1、Gemma 4、MiniCPM 等），以及每日 `pts` 配额与限流规则 |
 
 <div align="center">
   <img src="../../public/images/cloud/radeon/08-launch-default.png" alt="AMD Radeon Cloud 控制台首页" width="820" style="max-width: 820px; width: 100%; height: auto;" />
@@ -48,11 +48,11 @@ description: AMD Radeon Cloud（开发者云）模块导航与上手入口
 
 先去 [算力获取与积分兑换](./radeon-compute-credits.md) 把中文站的开发者积分换成云平台积分（单卡 `1 GPU · 16 核 · 55GB` 每小时扣 1 积分），然后看你要干什么：
 
-- **跟着 Datawhale 教程做实验**：别自己在首页选空镜像。直接进 [模板库](./radeon-templates.md) 搜 `Datawhale`，点 **启动**，代码仓库、分支和依赖都已经配好了。
+- **跟着 Datawhale 教程做实验**：别自己在首页选空镜像。直接进 [作品集](./radeon-templates.md) 搜 `Datawhale` 或 `How-Agentic`，点 **一键启动**，代码仓库、分支和依赖都已经配好了。
 - **跑自己的训练或微调代码**：在首页勾选右上角 **自定义**，把工作区改成 **持久化 `/workspace`** 再启动，详见 [容器启动与连接](./radeon-containers.md)。默认是临时盘，实例一删文件就没了。
 - **只想调大模型写代码或跑 Agent**：不用开 GPU 实例，直接去 [Token Factory](./radeon-token-factory.md) 复制 API Key，每天有免费额度。
 
-> **随手删实例**：实例只要处于运行状态就会按小时扣积分，哪怕 Jupyter 里什么都没跑。用完记得回首页点 **销毁实例**。
+> **随手删实例**：实例只要处于运行状态就会按小时扣积分，哪怕 Jupyter 里什么都没跑。用完记得回首页点 **销毁实例**；启动时选好的 **自动销毁** 时长是最后一道保险。
 
 ---
 

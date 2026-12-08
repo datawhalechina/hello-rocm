@@ -5,16 +5,17 @@ description: AMD Radeon Cloud Token Factory 在线模型列表、OpenAI/Anthropi
 
 # Token Factory：在线模型与 API 用量
 
-**[Token Factory（Beta）](https://developer.amd.com.cn/radeon/tokenfactory?source=91kadjjnI)** 是 Radeon Cloud 中国区提供的在线模型 API 服务。**不用开 GPU 容器**，拿到 `rc-` 开头的密钥就能直接按 OpenAI 或 Anthropic 格式调平台托管好的 17 款模型。
+**[Token Factory（Beta）](https://developer.amd.com.cn/radeon/tokenfactory?source=91kadjjnI)** 是 Radeon Cloud 中国区提供的在线模型 API 服务。**不用开 GPU 容器**，拿到 `rc-` 开头的密钥就能直接按 OpenAI 或 Anthropic 格式调平台托管好的 16 款模型。
 
 ---
 
 ## 一、拿 API Key 与理解「两档额度」
 
-点顶部导航栏进 **[TOKEN FACTORY](https://developer.amd.com.cn/radeon/tokenfactory?source=91kadjjnI)**，页面上半部分就是配额开关和 API 密钥卡片：
+点顶部导航栏进 **[TOKEN FACTORY](https://developer.amd.com.cn/radeon/tokenfactory?source=91kadjjnI)**，页面上半部分是 **Token Factory 积分兑换** 面板（今天的档位、今天已用积分、积分余额、今天已用额度），下面是 **您的 API 密钥** 卡片：
 
 - **接口地址（Base URL）**：`https://developer.amd.com.cn/radeon/api/v1`
-- **API 密钥**：以 `rc-` 开头，点 **复制** 即可拿走，一把 Key 通用下面所有模型。密钥泄露了可以去右上角 **设置 → 重新生成密钥** 换新。
+- **API 密钥**：以 `rc-` 开头，默认隐藏，点 **显示密钥** 查看、点 **复制** 拿走，一把 Key 通用下面所有模型。密钥泄露了可以去右上角 **设置 → API 密钥 → 重新生成密钥** 换新（旧 Key 立即失效）。
+- **新账号先兑一次积分**：第一次创建 API 密钥前，需要先在 [积分与用量](https://developer.amd.com.cn/radeon/activity?source=91kadjjnI) 成功兑换过一次积分（数量不限），否则卡片会提示「先兑换任意额度的积分，再创建 API 密钥」。已有密钥的账号不受影响。
 - **免费基础档 vs 1 积分翻倍档**：
   - **默认不打开「积分兑换」开关（基础档）**：**完全免费，不扣云平台积分**。每个账号每天有免费的基础点数额度（目前常规账号为 **1.0 pts / 天**，账户限速约 **20 次/分钟**，人多时可能动态微调）。
   - **打开「积分兑换」开关**：打开开关本身不扣分；**只有当天真正发出第一笔 API 请求时，才会从你的云平台积分余额里扣 1 积分**（和开 GPU 实例用的是同一个积分池）。扣这 1 分之后，当天额度变成 **基础档的 2 倍**，请求速率上限提到 **30 次/分钟**；当天后续再调不再扣分，哪天没调就不扣分。
@@ -28,20 +29,19 @@ description: AMD Radeon Cloud Token Factory 在线模型列表、OpenAI/Anthropi
 
 ## 二、能调哪些模型？每次扣多少 pts？
 
-平台用 **pts（点数）** 来算你每天用了多少免费配额——它只是一个配额计数器，不涉及充钱。页面左侧可以按 `VLM (Vision)`、`LLM (Text)`、`Decision (Classifier)` 或厂商筛选，每张卡片底部还会实时标出模型当前的繁忙程度（`Idle` / `Busy` / `At capacity`）。
+平台用 **pts（点数）** 来算你每天用了多少免费配额——它只是一个配额计数器，不涉及充钱。页面左侧可以按 **用途**（`VLM (Vision)`、`LLM (Text)`、`Decision (Classifier)`）、**推理提供方** 或 **发布方** 筛选，也能直接搜模型名；每张卡片底部还会实时标出模型当前的繁忙程度（`Idle` / `Busy` / `At capacity`）和负载百分比。
 
 <div align="center">
   <img src="../../public/images/cloud/radeon/18-token-factory-models.png" alt="Token Factory 模型卡片与实时负载状态" width="820" style="max-width: 820px; width: 100%; height: auto;" />
 </div>
 
-### 1. 对话与视觉多模态模型（14 款）
+### 1. 对话与视觉多模态模型（13 款）
 
 > **看准 `model` 名字再发请求**：个别模型的卡片大标题带日期后缀（比如卡片上写 `DeepSeek-V4.1-Flash-1017`），但代码里传的 `model` 参数必须填下表第一列的 **Model ID**（`DeepSeek-V4.1-Flash`）。不确定时点开模型卡片，复制弹窗里的 `Model` 字段最保险。
 
 | 代码里传的 `model` ID | 发布方 | 类型 | 上下文 | 支持传图 | 默认带思考 | 输入<br>(pts / 1M tokens) | 输出<br>(pts / 1M tokens) | 缓存命中<br>(pts / 1M tokens) |
 | :--- | :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
 | `Qwen4-35B-A3B` | Qwen | VLM | 1M | ✅ | — | `0.035` | `0.07` | `0.0007` |
-| `Qwen4-35B-A3B-Radeon` *(Preview)* | Qwen | LLM | 256K | ❌ | ✅ | `0.018` | `0.037` | `0.00037` |
 | `Qwen3.8-Flash-Next` *(Fast)* | Qwen | LLM | 256K | ❌ | ✅ | `0.03666` | `0.07333` | `0.00073` |
 | `Qwen3.8-27B` | Qwen | VLM | 256K | ✅ | ✅ | `0.035` | `0.07` | `0.0007` |
 | `DeepSeek-V4.1-Flash` | DeepSeek | VLM | 1M | ✅ | ❌ | `0.28` | `0.56` | `0.0056` |
@@ -70,7 +70,7 @@ description: AMD Radeon Cloud Token Factory 在线模型列表、OpenAI/Anthropi
 *(平台上线模型会不定期增减，写脚本时调一次 `GET /v1/models` 就能拿到最新列表。)*
 
 <div align="center">
-  <img src="../../public/images/cloud/radeon/19-token-factory-drawer.png" alt="点开模型卡片查看费率、Model ID 与 curl 示例" width="820" style="max-width: 820px; width: 100%; height: auto;" />
+  <img src="../../public/images/cloud/radeon/19-token-factory-drawer.png" alt="点开模型卡片查看费率、Model ID 与 OpenAI / Anthropic curl 示例" width="820" style="max-width: 820px; width: 100%; height: auto;" />
 </div>
 
 ---
@@ -180,4 +180,4 @@ curl "https://developer.amd.com.cn/radeon/api/v1/usage?include_recent=true" \
 
 ---
 
-上一页：[← 模板库：Datawhale × AMD 合作项目](./radeon-templates.md) ｜ 返回：[AMD Radeon Cloud 使用指南](./amd-radeon-cloud.md)
+上一页：[← 作品集：Datawhale × AMD 合作项目](./radeon-templates.md) ｜ 返回：[AMD Radeon Cloud 使用指南](./amd-radeon-cloud.md)
