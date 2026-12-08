@@ -85,6 +85,10 @@ Radeon Cloud 中国区的账号和 **[AMD AI 开发者计划中文站](https://d
 3. 输入框里写着 `RDN-XXXX-XXXX-XXXX` 的浅色示例，**不用管那个格式**，直接把刚才复制的一整串长字符粘进去，点 **兑换**。
 4. 一般几秒钟余额就会刷新（官方说明最慢 5 分钟内），充进去的算力积分**有效期 90 天**。
 
+同一页往下是 **实例记录** 表：每台实例的 ID、起止时间、运行时长、**耗费积分** 和 **结束原因**（手动销毁 / 到期销毁 / 积分不足销毁 / 启动失败 / 异常销毁）。对账或者排查「机器怎么没了」都先看这里；每次兑换的结果也会留在 **兑换记录** 里。
+
+> **Token Factory 也从这里拿额度**：新版把 GPU 实例和 Token Factory 的「积分兑换」档放进了同一个积分余额。另外，**第一次创建 Token Factory API 密钥前，必须先在本页成功兑换过一次积分**（数量不限），这是平台防批量注册的限制。
+
 <div align="center">
   <img src="../../public/images/cloud/radeon/06-credits-usage.png" alt="Radeon Cloud 积分与用量页面" width="820" style="max-width: 820px; width: 100%; height: auto;" />
 </div>
