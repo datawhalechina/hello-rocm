@@ -38,20 +38,6 @@ export default defineConfig({
     ],
   },
   navigation: {
-    selectors: [
-      {
-        kind: "product",
-        label: "文档区",
-        items: [
-          { label: "首页", path: "/" },
-          { label: "入门主线 (第0~6章)", path: "/00-guide" },
-          { label: "作品与简历 (第7章)", path: "/07-portfolio-resume" },
-          { label: "15大趣味案例 (第8章)", path: "/08-fun-cases" },
-          { label: "AMD生态百宝箱 (第9章)", path: "/09-amd-ecosystem" },
-          { label: "组队学习与云算力", path: "/learning" },
-        ],
-      },
-    ],
     sidebar: {
       display: "flat",
       items: [

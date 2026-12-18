@@ -9,6 +9,7 @@ on:
       - 'tests/**'
       - 'scripts/**'
       - 'blume.config.ts'
+      - 'components.ts'
       - 'theme.css'
       - 'package.json'
       - 'package-lock.json'

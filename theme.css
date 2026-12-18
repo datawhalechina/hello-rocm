@@ -42,15 +42,222 @@ h6 {
   text-wrap: balance;
 }
 
-/* Reserve balanced room for sidebar, prose column, and TOC on desktop. */
-@media (min-width: 80rem) {
+/* =========================
+   Top single-row grouped nav & Left-positioned TOC layout
+   ========================= */
+.hr-topnav {
+  display: none;
+}
+
+@media screen and (min-width: 64rem) {
+  .hr-topnav {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.2rem;
+    min-width: 0;
+  }
+
+  /* Move book tree to top bar: hide desktop left sidebar drawer */
+  [data-blume-nav-drawer] {
+    display: none !important;
+  }
+
+  /* Move right TOC rail to the left column alongside main prose */
   [data-blume-doc-grid]:has(> [data-blume-toc]) {
-    max-width: 98rem;
-    grid-template-columns: 18.5rem minmax(0, 1fr) 15rem;
+    max-width: 90rem;
+    grid-template-columns: 16.5rem minmax(0, 1fr) !important;
+  }
+
+  [data-blume-doc-grid]:not(:has(> [data-blume-toc])) {
+    max-width: 84rem;
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  [data-blume-toc] {
+    display: block !important;
+    grid-column: 1;
+    grid-row: 1;
+    border-inline-end: 1px solid
+      color-mix(in oklab, var(--blume-border) 75%, transparent);
+    padding-inline: 1.25rem 1.1rem;
+  }
+
+  [data-blume-doc-grid]:has(> [data-blume-toc]) > #blume-content {
+    grid-column: 2;
+    grid-row: 1;
+    min-width: 0;
+  }
+
+  /* Hide inline collapsible mobile TOC once left sticky TOC rail is active */
+  #blume-content > details:has([data-blume-page-actions-mount]) {
+    display: none !important;
   }
 }
 
-/* Sidebar navigation readability for multi-word Chinese labels. */
+/* Open PageActions floating popovers toward the right from the left TOC rail */
+[data-blume-toc] [data-blume-menu] {
+  left: 0 !important;
+  right: auto !important;
+}
+
+/* Left TOC scrollspy polish */
+[data-blume-toc] blume-toc > ul {
+  border-inline-start: 1px solid
+    color-mix(in oklab, var(--blume-border) 72%, transparent);
+  padding-inline-start: 0.65rem;
+}
+
+[data-blume-toc] blume-toc a[aria-current="location"] {
+  color: var(--blume-accent) !important;
+  font-weight: 600;
+}
+
+/* Single-row top navigation triggers & multi-column chapter dropdown panels */
+.hr-topnav-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  height: 2.2rem;
+  padding-inline: 0.72rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  cursor: pointer;
+  list-style: none;
+  color: var(--blume-muted-foreground);
+  transition:
+    background-color 140ms ease,
+    color 140ms ease;
+}
+
+.hr-topnav-trigger::-webkit-details-marker {
+  display: none;
+}
+
+.hr-topnav-trigger:hover,
+.hr-topnav-dropdown[open] > .hr-topnav-trigger {
+  background: var(--blume-muted);
+  color: var(--blume-foreground);
+}
+
+.hr-topnav-trigger[aria-current="page"],
+.hr-topnav-trigger[aria-current="true"] {
+  background: color-mix(in oklab, var(--blume-accent) 11%, var(--blume-muted));
+  color: var(--blume-accent);
+  font-weight: 600;
+}
+
+.hr-topnav-chevron {
+  opacity: 0.72;
+  flex-shrink: 0;
+}
+
+.hr-topnav-panel {
+  position: absolute;
+  top: calc(100% + 0.55rem);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  display: grid;
+  gap: 1rem 1.25rem;
+  width: max-content;
+  max-width: min(54rem, calc(100vw - 1.5rem));
+  max-height: min(76dvh, 36rem);
+  overflow-y: auto;
+  padding: 1rem 1.15rem;
+  border-radius: var(--blume-radius);
+  border: 1px solid var(--blume-border);
+  background: var(--blume-background);
+  box-shadow:
+    0 18px 40px -12px rgb(0 0 0 / 0.18),
+    0 4px 12px -4px rgb(0 0 0 / 0.08);
+}
+
+.hr-topnav-panel--2col {
+  grid-template-columns: repeat(2, minmax(14rem, 16.5rem));
+}
+
+.hr-topnav-panel--3col {
+  grid-template-columns: repeat(3, minmax(13rem, 15.5rem));
+}
+
+.hr-topnav-panel--cases {
+  grid-template-columns: minmax(13.5rem, 15rem) minmax(24rem, 32rem);
+}
+
+.hr-topnav-section {
+  min-width: 0;
+}
+
+.hr-topnav-section-title {
+  margin-bottom: 0.45rem;
+  padding: 0 0.45rem 0.4rem;
+  border-bottom: 1px solid
+    color-mix(in oklab, var(--blume-border) 70%, transparent);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--blume-foreground);
+}
+
+.hr-topnav-section-title a {
+  color: inherit;
+  text-decoration: none;
+  transition: color 120ms ease;
+}
+
+.hr-topnav-section-title a:hover {
+  color: var(--blume-accent);
+}
+
+.hr-topnav-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.15rem;
+}
+
+.hr-topnav-list--two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.15rem 0.65rem;
+}
+
+.hr-topnav-link {
+  display: flex;
+  align-items: flex-start;
+  padding: 0.38rem 0.5rem;
+  border-radius: 0.45rem;
+  font-size: 0.825rem;
+  line-height: 1.42;
+  text-decoration: none;
+  color: var(--blume-muted-foreground);
+  transition:
+    background-color 120ms ease,
+    color 120ms ease;
+}
+
+.hr-topnav-link:hover {
+  background: var(--blume-muted);
+  color: var(--blume-foreground);
+}
+
+.hr-topnav-link[aria-current="page"] {
+  background: color-mix(in oklab, var(--blume-accent) 11%, var(--blume-muted));
+  color: var(--blume-accent);
+  font-weight: 600;
+}
+
+.hr-topnav-link-label {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Mobile drawer navigation readability for multi-word Chinese labels. */
 .blume-nav-link,
 .blume-nav-summary,
 .blume-nav-heading {
@@ -65,11 +272,6 @@ h6 {
   background: color-mix(in oklab, var(--blume-accent) 10%, var(--blume-muted));
   color: var(--blume-accent);
   font-weight: 600;
-}
-
-/* Keep product switching in the header when the page tree becomes a drawer. */
-[data-blume-header] > div:first-child > div:has(> [data-blume-dropdown]) {
-  display: flex;
 }
 
 /* =========================

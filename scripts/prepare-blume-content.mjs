@@ -378,11 +378,23 @@ function transformInlineSegment(segment, currentRelMdPath, isEnLocale) {
   );
 
   // 4. Close unclosed void HTML tags (<br>, <hr>, <img ...>)
+  const deployBase = (process.env.BLUME_BASE || "").replace(/\/+$/, "");
   out = out.replace(/<(br|hr)\b([^>/]*?)>/gi, "<$1$2 />");
-  out = out.replace(/<img\b([^>]*?)(?<!\/)>/gi, (full, attrs) => {
+  out = out.replace(/<img\b([^>]*?)\s*\/?>/gi, (full, attrs) => {
     const fixedAttrs = attrs.replace(
       /\bsrc="([^"]+)"/i,
-      (_, src) => `src="${normalizeInternalUrl(src, currentRelMdPath, isEnLocale)}"`
+      (_, src) => {
+        const normalized = normalizeInternalUrl(src, currentRelMdPath, isEnLocale);
+        const withBase =
+          deployBase &&
+          normalized.startsWith("/") &&
+          !normalized.startsWith("//") &&
+          normalized !== deployBase &&
+          !normalized.startsWith(`${deployBase}/`)
+            ? `${deployBase}${normalized}`
+            : normalized;
+        return `src="${withBase}"`;
+      }
     );
     return `<img${fixedAttrs} />`;
   });

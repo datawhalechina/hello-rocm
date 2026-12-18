@@ -1,0 +1,493 @@
+---
+import Ask from "blume:ask";
+import data from "blume:data";
+import type { ComponentOverride } from "blume/core/define-components.ts";
+import { EN_UI } from "blume/core/i18n-ui.ts";
+import type { UIStrings } from "blume/core/i18n-ui.ts";
+import { newTabAttrs } from "blume/core/new-tab.ts";
+import type {
+  LocaleSwitchOption,
+  Navigation,
+  NavNode,
+  NavSelector as NavSelectorConfig,
+} from "blume/core/types.ts";
+import Icon from "blume/components/Icon.astro";
+import { withBase, withMountedBase } from "blume/components/islands/base-path.ts";
+import LanguageSwitcher from "blume/components/layout/LanguageSwitcher.astro";
+import Logo from "blume/components/layout/Logo.astro";
+import NavSelector from "blume/components/layout/NavSelector.astro";
+import { resolveSlot } from "blume/components/layout/overrides.ts";
+import Search from "blume/components/layout/Search.astro";
+
+interface Props {
+  site: { title: string };
+  logo?: {
+    svg?: string;
+    light?: string;
+    dark?: string;
+    alt: string;
+    href: string;
+    text?: string;
+  } | null;
+  navigation: Navigation;
+  route: string;
+  searchEnabled: boolean;
+  locale?: string;
+  assistantEnabled?: boolean;
+  assistantStrings?: UIStrings["assistant"];
+  hasSidebar?: boolean;
+  hasDrawer?: boolean;
+  searchStrings?: UIStrings["search"];
+  switcherStrings?: UIStrings["languageSwitcher"];
+  navStrings?: UIStrings["nav"];
+  localeSwitch?: LocaleSwitchOption[];
+  versionSelector?: NavSelectorConfig | null;
+  searchLocale?: string;
+  searchVersion?: string | null;
+  layout?: Record<string, ComponentOverride>;
+  transparent?: boolean;
+}
+
+const {
+  site,
+  logo,
+  navigation,
+  route,
+  searchEnabled,
+  locale,
+  assistantEnabled = Boolean(data.config.assistant),
+  assistantStrings,
+  hasSidebar = true,
+  hasDrawer = true,
+  searchStrings,
+  switcherStrings,
+  navStrings,
+  localeSwitch,
+  versionSelector,
+  searchLocale,
+  searchVersion = null,
+  layout = {},
+  transparent = false,
+} = Astro.props;
+
+const n = { ...EN_UI.nav, ...navStrings };
+const LogoSlot = resolveSlot(layout.Logo, Logo);
+const SearchSlot = resolveSlot(layout.Search, Search);
+
+const isEn = locale === "en" || route === "/en" || route.startsWith("/en/");
+const homeRoute = isEn ? "/en" : "/";
+
+const stripLocalePrefix = (r: string): string => {
+  if (r === "/en") return "/";
+  if (r.startsWith("/en/")) return r.slice(3);
+  return r;
+};
+
+const normalizedRoute = stripLocalePrefix(route);
+
+interface PageEntry {
+  label: string;
+  route: string;
+}
+
+interface ChapterSection {
+  prefix: string;
+  label: string;
+  route?: string;
+  icon?: string;
+  pages: PageEntry[];
+}
+
+const sections: ChapterSection[] = [];
+
+const collectLeafSections = (nodes: NavNode[]): void => {
+  for (const node of nodes) {
+    if (node.kind !== "group") continue;
+    const directPages = node.children.filter(
+      (child): child is Extract<NavNode, { kind: "page" }> =>
+        child.kind === "page"
+    );
+    const childGroups = node.children.filter((child) => child.kind === "group");
+    if (directPages.length > 0) {
+      const rawAnchor = node.route ?? node.path ?? directPages[0]?.route ?? "";
+      sections.push({
+        prefix: stripLocalePrefix(rawAnchor),
+        label: node.label,
+        route: node.route,
+        icon: node.icon,
+        pages: directPages.map((p) => ({ label: p.label, route: p.route })),
+      });
+    }
+    if (childGroups.length > 0) {
+      collectLeafSections(childGroups);
+    }
+  }
+};
+
+collectLeafSections(navigation.sidebar);
+
+interface NavBucketDef {
+  id: string;
+  label: string;
+  prefixes: string[];
+  columns: 2 | 3 | "cases";
+}
+
+const BUCKET_DEFS: NavBucketDef[] = [
+  {
+    id: "start",
+    label: isEn ? "Start & Engines" : "起步与引擎",
+    prefixes: ["/00-guide", "/01-first-model"],
+    columns: 2,
+  },
+  {
+    id: "agent",
+    label: isEn ? "Office & Agents" : "办公与 Agent",
+    prefixes: ["/02-connect-tools", "/03-prompt-and-rag", "/04-mcp-and-skills"],
+    columns: 3,
+  },
+  {
+    id: "finetune",
+    label: isEn ? "Fine-Tune & Speed" : "微调与加速",
+    prefixes: ["/05-fine-tune", "/06-optimize-speed"],
+    columns: 2,
+  },
+  {
+    id: "cases",
+    label: isEn ? "Portfolio & 15 Cases" : "作品与 15 案例",
+    prefixes: ["/07-portfolio-resume", "/08-fun-cases"],
+    columns: "cases",
+  },
+  {
+    id: "ecosystem",
+    label: isEn ? "Ecosystem & Cloud" : "生态与云算力",
+    prefixes: ["/09-amd-ecosystem", "/learning", "/cloud"],
+    columns: 2,
+  },
+];
+
+const matchesPrefix = (target: string, prefix: string): boolean =>
+  target === prefix || target.startsWith(`${prefix}/`);
+
+const assigned = new Set<ChapterSection>();
+const buckets = BUCKET_DEFS.map((def) => {
+  const matched = sections.filter((sec) =>
+    def.prefixes.some(
+      (p) =>
+        matchesPrefix(sec.prefix, p) ||
+        sec.pages.some((pg) => matchesPrefix(stripLocalePrefix(pg.route), p))
+    )
+  );
+  for (const m of matched) assigned.add(m);
+  return { ...def, sections: matched };
+});
+
+// Ensure any future custom sidebar group is never orphaned
+const unassigned = sections.filter((s) => !assigned.has(s));
+if (unassigned.length > 0) {
+  buckets[buckets.length - 1]?.sections.push(...unassigned);
+}
+
+const isBucketActive = (bucket: (typeof buckets)[number]): boolean =>
+  bucket.prefixes.some((p) => matchesPrefix(normalizedRoute, p)) ||
+  bucket.sections.some((sec) => sec.pages.some((pg) => pg.route === route));
+
+const showNavToggle =
+  hasDrawer && (hasSidebar || sections.length > 0 || navigation.tabs.length > 0);
+
+const switcherClass = showNavToggle ? "hidden shrink-0 lg:block" : "shrink-0";
+const iconButton =
+  "inline-flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-muted hover:text-foreground";
+const actionClass =
+  "hidden rounded-full px-3 py-1.5 font-medium text-muted-foreground text-sm transition-colors hover:text-foreground sm:inline-flex";
+const ctaClass = [
+  showNavToggle ? "hidden sm:inline-flex" : "inline-flex",
+  "items-center gap-1 rounded-full bg-accent px-3.5 py-1.5 font-medium text-accent-foreground text-sm transition-opacity hover:opacity-90",
+].join(" ");
+
+const transparentScript = `(()=>{const sync=()=>{const h=document.querySelector("[data-blume-header-transparent]");if(h){h.toggleAttribute("data-blume-header-scrolled",scrollY>8);}};sync();if(window.__blumeTransparentHeader){return;}window.__blumeTransparentHeader=true;addEventListener("scroll",sync,{passive:true});document.addEventListener("astro:after-swap",sync);})();`;
+
+const clickScript = `(()=>{const dr=()=>{const h=document.querySelector("[data-blume-header]");if(h){document.documentElement.style.setProperty("--blume-drawer-top",h.getBoundingClientRect().bottom+"px");}};const save=(k,v)=>{try{localStorage.setItem(k,v);}catch{}};document.addEventListener("click",(e)=>{const t=e.target.closest("[data-blume-theme-toggle]");if(t){const d=document.documentElement;const next=d.dataset.theme==="dark"?"light":"dark";const s=document.createElement("style");s.appendChild(document.createTextNode("*,*::before,*::after{transition:none!important}"));document.head.appendChild(s);d.dataset.theme=next;window.getComputedStyle(d).opacity;setTimeout(()=>document.head.removeChild(s),1);save("blume-theme",next);}const n=e.target.closest("[data-blume-nav-toggle]");if(n){const d=document.documentElement;const open=d.toggleAttribute("data-blume-nav-open");if(open){dr();}}const b=e.target.closest("[data-blume-banner-dismiss]");if(b){document.documentElement.setAttribute("data-blume-banner-hidden","");requestAnimationFrame(dr);const bar=b.closest("[data-blume-banner]");const k=bar&&bar.getAttribute("data-banner-key");if(k){save("blume-banner:"+k,"1");}}const panelLink=e.target.closest("[data-hr-topnav] [data-blume-dropdown-panel] a");if(panelLink){const det=panelLink.closest("details[open]");if(det){det.open=false;}}});addEventListener("resize",()=>{const d=document.documentElement;if(!d.hasAttribute("data-blume-nav-open")){return;}if(matchMedia("(min-width:64rem)").matches){d.removeAttribute("data-blume-nav-open");}else{dr();}});})();`;
+---
+
+<header
+  class="sticky top-0 z-40 flex h-16 items-center gap-2 border-border/70 border-b bg-background/92 px-4 backdrop-blur sm:gap-3 md:px-6 lg:grid lg:grid-cols-[auto_minmax(0,1fr)_auto]"
+  data-blume-header
+  data-blume-header-transparent={transparent ? "" : undefined}
+>
+  <div class="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3 lg:col-start-1">
+    {
+      showNavToggle && (
+        <button
+          aria-controls="blume-nav-drawer"
+          aria-expanded="false"
+          aria-label={n.toggleNavigation}
+          class={`${iconButton} lg:hidden`}
+          data-blume-nav-toggle
+          type="button"
+        >
+          <Icon name="menu" size={20} />
+        </button>
+      )
+    }
+    <LogoSlot locale={locale} logo={logo} site={site} />
+  </div>
+
+  <nav
+    aria-label={isEn ? "Book Chapters" : "电子书章节导航"}
+    class="hr-topnav"
+    data-hr-topnav
+  >
+    <a
+      aria-current={route === homeRoute ? "page" : undefined}
+      class="hr-topnav-trigger"
+      href={withMountedBase(homeRoute)}
+    >
+      <span>{isEn ? "Home" : "首页"}</span>
+    </a>
+
+    {
+      buckets
+        .filter((bucket) => bucket.sections.length > 0)
+        .map((bucket) => {
+          const active = isBucketActive(bucket);
+          return (
+            <details
+              class="group relative hr-topnav-dropdown"
+              data-blume-dropdown
+            >
+              <summary
+                aria-current={active ? "true" : undefined}
+                class="hr-topnav-trigger"
+              >
+                <span>{bucket.label}</span>
+                <Icon
+                  class="hr-topnav-chevron transition-transform group-open:rotate-180"
+                  name="chevron-down"
+                  size={14}
+                />
+              </summary>
+              <div
+                class:list={[
+                  "hr-topnav-panel",
+                  bucket.columns === 3 && "hr-topnav-panel--3col",
+                  bucket.columns === 2 && "hr-topnav-panel--2col",
+                  bucket.columns === "cases" && "hr-topnav-panel--cases",
+                ]}
+                data-blume-dropdown-panel
+              >
+                {bucket.sections.map((sec) => {
+                  const isCasesSection = sec.pages.length > 8;
+                  return (
+                    <div
+                      class:list={[
+                        "hr-topnav-section",
+                        isCasesSection && "hr-topnav-section--wide",
+                      ]}
+                    >
+                      <div class="hr-topnav-section-title">
+                        {sec.route ? (
+                          <a href={withMountedBase(sec.route)}>{sec.label}</a>
+                        ) : (
+                          <span>{sec.label}</span>
+                        )}
+                      </div>
+                      <ul
+                        class:list={[
+                          "hr-topnav-list",
+                          isCasesSection && "hr-topnav-list--two-col",
+                        ]}
+                      >
+                        {sec.pages.map((pg) => (
+                          <li>
+                            <a
+                              aria-current={
+                                pg.route === route ? "page" : undefined
+                              }
+                              class="hr-topnav-link"
+                              href={withMountedBase(pg.route)}
+                            >
+                              <span class="hr-topnav-link-label">
+                                {pg.label}
+                              </span>
+                            </a>
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  );
+                })}
+              </div>
+            </details>
+          );
+        })
+    }
+  </nav>
+
+  <div class="flex-1 lg:hidden"></div>
+
+  <div class="flex shrink-0 items-center gap-1 lg:col-start-3 lg:justify-self-end">
+    {
+      versionSelector && (
+        <div class={switcherClass}>
+          <NavSelector align="end" route={route} selector={versionSelector} />
+        </div>
+      )
+    }
+    {
+      localeSwitch && localeSwitch.length > 1 && (
+        <div class={switcherClass}>
+          <LanguageSwitcher
+            label={switcherStrings?.label ?? "Language"}
+            options={localeSwitch}
+            untranslatedLabel={
+              switcherStrings?.untranslated ?? "Not translated"
+            }
+          />
+        </div>
+      )
+    }
+    {
+      (navigation.actions ?? []).map((action) => (
+        <a
+          class={actionClass}
+          href={withBase(action.href)}
+          {...newTabAttrs(action.href)}
+        >
+          {action.label}
+        </a>
+      ))
+    }
+    {
+      navigation.cta && (
+        <a
+          class={ctaClass}
+          href={withBase(navigation.cta.href)}
+          {...newTabAttrs(navigation.cta.href)}
+        >
+          {navigation.cta.label}
+          <Icon name="chevron-right" size={14} />
+        </a>
+      )
+    }
+    {
+      searchEnabled && (
+        <SearchSlot
+          assistantEnabled={assistantEnabled}
+          locale={searchLocale}
+          navigation={navigation}
+          popularPages={data.config.search.popular}
+          strings={searchStrings}
+          version={searchVersion}
+        />
+      )
+    }
+    <button
+      aria-label={n.toggleTheme}
+      class={iconButton}
+      data-blume-theme-toggle
+      data-blume-tooltip={n.toggleTheme}
+      type="button"
+    >
+      <span class="inline-flex dark:hidden"><Icon name="sun" size={18} /></span>
+      <span class="hidden dark:inline-flex"><Icon name="moon" size={18} /></span>
+    </button>
+    {assistantEnabled && <Ask strings={assistantStrings} />}
+  </div>
+</header>
+<script is:inline set:html={clickScript} />
+{transparent && <script is:inline set:html={transparentScript} />}
+
+<script>
+  import { installDropdownDismiss } from "blume/components/dropdown-dismiss.ts";
+  import { installDropdownClamp } from "blume/components/layout/dropdown-clamp.ts";
+
+  installDropdownDismiss();
+  installDropdownClamp();
+
+  const initTopNavAccordion = () => {
+    const nav = document.querySelector("[data-hr-topnav]");
+    if (!nav) return;
+    const menus = [...nav.querySelectorAll<HTMLDetailsElement>("details[data-blume-dropdown]")];
+    for (const det of menus) {
+      det.addEventListener("toggle", () => {
+        if (!det.open) return;
+        for (const other of menus) {
+          if (other !== det) other.open = false;
+        }
+      });
+    }
+  };
+
+  // Since the TOC rail is moved to the left and shown starting at `lg` (64rem),
+  // keep [data-blume-page-actions] mounted in [data-blume-toc] from 64rem upward.
+  const desktopTocQuery = window.matchMedia("(min-width: 64rem)");
+  const syncLeftTocActions = () => {
+    requestAnimationFrame(() => {
+      const actions = document.querySelector("[data-blume-page-actions]");
+      const target = document.querySelector(
+        desktopTocQuery.matches
+          ? "[data-blume-toc]"
+          : "[data-blume-page-actions-mount]"
+      );
+      if (!(actions && target) || actions.parentElement === target) return;
+      for (const details of actions.querySelectorAll("details")) {
+        details.open = false;
+        details.toggleAttribute("data-blume-dropdown", desktopTocQuery.matches);
+      }
+      target.append(actions);
+    });
+  };
+
+  initTopNavAccordion();
+  syncLeftTocActions();
+  document.addEventListener("astro:after-swap", initTopNavAccordion);
+  document.addEventListener("astro:after-swap", syncLeftTocActions);
+  desktopTocQuery.addEventListener("change", syncLeftTocActions);
+</script>
+
+<style is:global>
+  [data-blume-tooltip] {
+    position: relative;
+  }
+  [data-blume-tooltip]::after {
+    content: attr(data-blume-tooltip);
+    position: absolute;
+    top: calc(100% + 0.375rem);
+    inset-inline-end: 0;
+    z-index: 50;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.375rem;
+    background-color: var(--blume-header-foreground);
+    color: var(--blume-header-background);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1rem;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transition:
+      opacity 120ms ease,
+      visibility 0s linear 120ms;
+  }
+  [data-blume-tooltip]:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transition: opacity 120ms ease;
+  }
+  @media (hover: hover) {
+    [data-blume-tooltip]:hover::after {
+      opacity: 1;
+      visibility: visible;
+      transition: opacity 120ms ease 400ms;
+    }
+  }
+  :root {
+    --blume-header-background: var(--blume-background);
+    --blume-header-foreground: var(--blume-foreground);
+    --blume-header-muted: var(--blume-muted);
+    --blume-header-muted-foreground: var(--blume-muted-foreground);
+    --blume-header-border: var(--blume-border);
+  }
+</style>

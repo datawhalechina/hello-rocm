@@ -310,6 +310,42 @@ class TestVerifiedConfigsAndDocsLinks(unittest.TestCase):
             for sec in required_sections:
                 self.assertIn(sec, txt, f"独立案例 {cf.name} 缺少五要素标准章节标题: {sec}")
 
+    def test_blume_topnav_and_left_toc_layout_contract(self):
+        """校验 Blume 电子书单行聚合顶栏 + 左置本页目录布局契约与子路径图片前缀逻辑"""
+        components_ts = REPO_ROOT / "components.ts"
+        header_astro = REPO_ROOT / "src/docs-ui/TopNavHeader.astro"
+        theme_css = REPO_ROOT / "theme.css"
+
+        self.assertTrue(components_ts.exists(), "缺少 components.ts 布局槽位覆盖声明")
+        self.assertTrue(header_astro.exists(), "缺少 src/docs-ui/TopNavHeader.astro 顶栏组件")
+
+        comp_text = components_ts.read_text(encoding="utf-8")
+        self.assertIn("defineComponents", comp_text)
+        self.assertIn("Header", comp_text)
+
+        header_text = header_astro.read_text(encoding="utf-8")
+        for prefix in [
+            "/00-guide",
+            "/01-first-model",
+            "/02-connect-tools",
+            "/03-prompt-and-rag",
+            "/04-mcp-and-skills",
+            "/05-fine-tune",
+            "/06-optimize-speed",
+            "/07-portfolio-resume",
+            "/08-fun-cases",
+            "/09-amd-ecosystem",
+            "/learning",
+            "/cloud",
+        ]:
+            self.assertIn(prefix, header_text, f"TopNavHeader 顶栏聚合分组遗漏路由前缀: {prefix}")
+
+        css_text = theme_css.read_text(encoding="utf-8")
+        self.assertIn("[data-blume-toc]", css_text)
+        self.assertIn("grid-column: 1", css_text)
+        self.assertIn("grid-column: 2", css_text)
+        self.assertIn("[data-blume-toc] [data-blume-menu]", css_text)
+
 
 if __name__ == "__main__":
     unittest.main()
