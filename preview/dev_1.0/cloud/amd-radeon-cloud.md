@@ -17,7 +17,7 @@ sidebar:
 
 <br />
 
-<img src="/images/qr-radeon-cloud.webp" alt="扫码登录 AMD Radeon Cloud" width="200" />
+<img src="/hello-rocm/preview/dev_1.0/images/qr-radeon-cloud.webp" alt="扫码登录 AMD Radeon Cloud" width="200" />
 
 **📱 微信 / 浏览器扫码直达**
 
@@ -43,7 +43,7 @@ sidebar:
 加入 AMD AI 开发者计划中文站，成员将围绕技术、资源、交流三大维度，解锁完整的本地化服务版图：
 
 <div align="center">
-  <img src="/images/cloud/08-six-benefits.webp" alt="6 大核心权益总览" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/08-six-benefits.webp" alt="6 大核心权益总览" />
 </div>
 
 
@@ -62,7 +62,7 @@ sidebar:
 | 📱 **手机号 / 邮箱验证码** | 输入接收验证码 | 灵活适配个人习惯 |
 
 <div align="center">
-  <img src="/images/cloud/01-login-methods.webp" alt="3 种登录方式入口" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/01-login-methods.webp" alt="3 种登录方式入口" />
 </div>
 
 > 💡 推荐使用微信登录，节省注册成本。
@@ -70,7 +70,7 @@ sidebar:
 **首次登录会跳转注册表单**，按提示填写姓名、邮箱 / 手机号并完成验证：
 
 <div align="center">
-  <img src="/images/cloud/02-login-methods-alt.webp" alt="AMD AI 开发者计划注册表单" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/02-login-methods-alt.webp" alt="AMD AI 开发者计划注册表单" />
 </div>
 
 ### 2. 完善信息领取积分
@@ -78,7 +78,7 @@ sidebar:
 注册完成后，进入会员中心补全 **个人基础信息 → 项目环境与偏好 → 学术身份**，提交后即可获得 **100 积分** 奖励，用于后续兑换算力券。
 
 <div align="center">
-  <img src="/images/cloud/03-profile-points.webp" alt="完善信息获取 100 积分" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/03-profile-points.webp" alt="完善信息获取 100 积分" />
 </div>
 
 ### 3. 进入云算力 / 创建工作区
@@ -86,7 +86,7 @@ sidebar:
 登录后在中文站首页一键进入 **AMD 开发者云（Radeon Cloud）**：
 
 <div align="center">
-  <img src="/images/cloud/04-enter-cloud.webp" alt="一键进入 Radeon Cloud" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/04-enter-cloud.webp" alt="一键进入 Radeon Cloud" />
 </div>
 
 - 活动期间，注册成员**免费获得 100 小时中国区专属算力额度**
@@ -95,7 +95,7 @@ sidebar:
 - 直接选择模板 → 启动工作区 → 在浏览器内进入开发环境
 
 <div align="center">
-  <img src="/images/cloud/05-workspace-templates.webp" alt="Radeon Cloud 工作区与技术模板" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/05-workspace-templates.webp" alt="Radeon Cloud 工作区与技术模板" />
 </div>
 
 ### 4. 算力扩展：积分兑换 + 魔搭联动
@@ -107,7 +107,7 @@ sidebar:
 中文站采用透明的积分成长规则，开发者可通过技术贡献多维度积累积分，**积分等额兑换云算力券**——边沉淀技术能力边累积算力资源。
 
 <div align="center">
-  <img src="/images/cloud/06-points-exchange.webp" alt="积分等额兑换云算力券" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/06-points-exchange.webp" alt="积分等额兑换云算力券" />
 </div>
 
 #### 路径 B：魔搭社区「开发者激励计划」
@@ -119,7 +119,7 @@ AMD 与魔搭社区联合启动激励计划，提供 **3 条完全独立的进�
 3. 完成对应进阶任务即可解锁算力
 
 <div align="center">
-  <img src="/images/cloud/07-modelscope-paths.webp" alt="魔搭联动三条进阶任务路径" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/07-modelscope-paths.webp" alt="魔搭联动三条进阶任务路径" />
 </div>
 
 > 📌 详情参见 AMD AI 开发者计划中文站公告。
@@ -129,10 +129,10 @@ AMD 与魔搭社区联合启动激励计划，提供 **3 条完全独立的进�
 积分兑换的完整逻辑是：先在 **AMD AI 开发者计划中文站**消耗积分生成云算力券链接，再前往 **AMD 开发者云平台**完成兑换入账。
 
 <div align="center">
-  <img src="/images/cloud/01-convert.webp" alt="兑换入口" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/01-convert.webp" alt="兑换入口" />
 </div>
 <div align="center">
-  <img src="/images/cloud/02-convert.webp" alt="兑换入口" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/02-convert.webp" alt="兑换入口" />
 </div>
 
 ##### 兑换规则
@@ -145,7 +145,7 @@ AMD 与魔搭社区联合启动激励计划，提供 **3 条完全独立的进�
 - **注意事项**：兑换的是线上云算力服务，不是实物或现金；请勿转售或违规获取积分
 
 <div align="center">
-  <img src="/images/cloud/03-convert.webp" alt="兑换规则" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/03-convert.webp" alt="兑换规则" />
 </div>
 
 ##### 兑换流程

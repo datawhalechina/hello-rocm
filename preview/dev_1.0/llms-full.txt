@@ -6420,7 +6420,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/cloud/amd-ra
 
 <br />
 
-<img src="/images/qr-radeon-cloud.webp" alt="扫码登录 AMD Radeon Cloud" width="200" />
+<img src="/hello-rocm/preview/dev_1.0/images/qr-radeon-cloud.webp" alt="扫码登录 AMD Radeon Cloud" width="200" />
 
 **📱 微信 / 浏览器扫码直达**
 
@@ -6446,7 +6446,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/cloud/amd-ra
 加入 AMD AI 开发者计划中文站，成员将围绕技术、资源、交流三大维度，解锁完整的本地化服务版图：
 
 <div align="center">
-  <img src="/images/cloud/08-six-benefits.webp" alt="6 大核心权益总览" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/08-six-benefits.webp" alt="6 大核心权益总览" />
 </div>
 
 
@@ -6465,7 +6465,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/cloud/amd-ra
 | 📱 **手机号 / 邮箱验证码** | 输入接收验证码 | 灵活适配个人习惯 |
 
 <div align="center">
-  <img src="/images/cloud/01-login-methods.webp" alt="3 种登录方式入口" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/01-login-methods.webp" alt="3 种登录方式入口" />
 </div>
 
 > 💡 推荐使用微信登录，节省注册成本。
@@ -6473,7 +6473,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/cloud/amd-ra
 **首次登录会跳转注册表单**，按提示填写姓名、邮箱 / 手机号并完成验证：
 
 <div align="center">
-  <img src="/images/cloud/02-login-methods-alt.webp" alt="AMD AI 开发者计划注册表单" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/02-login-methods-alt.webp" alt="AMD AI 开发者计划注册表单" />
 </div>
 
 ### 2. 完善信息领取积分
@@ -6481,7 +6481,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/cloud/amd-ra
 注册完成后，进入会员中心补全 **个人基础信息 → 项目环境与偏好 → 学术身份**，提交后即可获得 **100 积分** 奖励，用于后续兑换算力券。
 
 <div align="center">
-  <img src="/images/cloud/03-profile-points.webp" alt="完善信息获取 100 积分" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/03-profile-points.webp" alt="完善信息获取 100 积分" />
 </div>
 
 ### 3. 进入云算力 / 创建工作区
@@ -6489,7 +6489,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/cloud/amd-ra
 登录后在中文站首页一键进入 **AMD 开发者云（Radeon Cloud）**：
 
 <div align="center">
-  <img src="/images/cloud/04-enter-cloud.webp" alt="一键进入 Radeon Cloud" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/04-enter-cloud.webp" alt="一键进入 Radeon Cloud" />
 </div>
 
 - 活动期间，注册成员**免费获得 100 小时中国区专属算力额度**
@@ -6498,7 +6498,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/cloud/amd-ra
 - 直接选择模板 → 启动工作区 → 在浏览器内进入开发环境
 
 <div align="center">
-  <img src="/images/cloud/05-workspace-templates.webp" alt="Radeon Cloud 工作区与技术模板" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/05-workspace-templates.webp" alt="Radeon Cloud 工作区与技术模板" />
 </div>
 
 ### 4. 算力扩展：积分兑换 + 魔搭联动
@@ -6510,7 +6510,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/cloud/amd-ra
 中文站采用透明的积分成长规则，开发者可通过技术贡献多维度积累积分，**积分等额兑换云算力券**——边沉淀技术能力边累积算力资源。
 
 <div align="center">
-  <img src="/images/cloud/06-points-exchange.webp" alt="积分等额兑换云算力券" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/06-points-exchange.webp" alt="积分等额兑换云算力券" />
 </div>
 
 #### 路径 B：魔搭社区「开发者激励计划」
@@ -6522,7 +6522,7 @@ AMD 与魔搭社区联合启动激励计划，提供 **3 条完全独立的进�
 3. 完成对应进阶任务即可解锁算力
 
 <div align="center">
-  <img src="/images/cloud/07-modelscope-paths.webp" alt="魔搭联动三条进阶任务路径" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/07-modelscope-paths.webp" alt="魔搭联动三条进阶任务路径" />
 </div>
 
 > 📌 详情参见 AMD AI 开发者计划中文站公告。
@@ -6532,10 +6532,10 @@ AMD 与魔搭社区联合启动激励计划，提供 **3 条完全独立的进�
 积分兑换的完整逻辑是：先在 **AMD AI 开发者计划中文站**消耗积分生成云算力券链接，再前往 **AMD 开发者云平台**完成兑换入账。
 
 <div align="center">
-  <img src="/images/cloud/01-convert.webp" alt="兑换入口" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/01-convert.webp" alt="兑换入口" />
 </div>
 <div align="center">
-  <img src="/images/cloud/02-convert.webp" alt="兑换入口" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/02-convert.webp" alt="兑换入口" />
 </div>
 
 ##### 兑换规则
@@ -6548,7 +6548,7 @@ AMD 与魔搭社区联合启动激励计划，提供 **3 条完全独立的进�
 - **注意事项**：兑换的是线上云算力服务，不是实物或现金；请勿转售或违规获取积分
 
 <div align="center">
-  <img src="/images/cloud/03-convert.webp" alt="兑换规则" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/03-convert.webp" alt="兑换规则" />
 </div>
 
 ##### 兑换流程
@@ -6771,7 +6771,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/cloud/aup-le
 在浏览器地址栏输入：[https://tpe.aupcloud.io](https://tpe.aupcloud.io)
 
 <div align="center">
-  <img src="/images/cloud/aup/01-login-page.webp" alt="AUP Learning Cloud 登录页面" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/01-login-page.webp" alt="AUP Learning Cloud 登录页面" />
 </div>
 
 ### 3. 选择登录方式
@@ -6779,7 +6779,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/cloud/aup-le
 平台提供两种登录方式：**GitHub 账户登录（推荐）** 和 **本地账户登录**（本地账户需管理员提供）。
 
 <div align="center">
-  <img src="/images/cloud/aup/02-login-methods.webp" alt="选择登录方式" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/02-login-methods.webp" alt="选择登录方式" />
 </div>
 
 #### 方式 1：GitHub 账户登录（推荐）
@@ -6788,7 +6788,7 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/cloud/aup-le
 2. 跳转到 GitHub 授权页面，选择已授权的 GitHub 账户
 
 <div align="center">
-  <img src="/images/cloud/aup/03-github-login.webp" alt="GitHub 账户授权登录" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/03-github-login.webp" alt="GitHub 账户授权登录" />
 </div>
 
 #### 方式 2：本地账户登录
@@ -6801,11 +6801,11 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/cloud/aup-le
 ### 4. 成功登录后的界面
 
 <div align="center">
-  <img src="/images/cloud/aup/04-jupyterhub-home-1.webp" alt="登录成功后的 JupyterHub 界面" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/04-jupyterhub-home-1.webp" alt="登录成功后的 JupyterHub 界面" />
 </div>
 
 <div align="center">
-  <img src="/images/cloud/aup/05-jupyterhub-home-2.webp" alt="JupyterHub 启动服务器界面" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/05-jupyterhub-home-2.webp" alt="JupyterHub 启动服务器界面" />
 </div>
 
 ## 三、平台使用须知与可用资源
@@ -6830,11 +6830,11 @@ Source: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/cloud/aup-le
 - **Custom Repo**（自定义仓库，提供基础镜像）：Basic Python Environment、Basic GPU Environment
 
 <div align="center">
-  <img src="/images/cloud/aup/06-available-resources-1.webp" alt="可用资源目录" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/06-available-resources-1.webp" alt="可用资源目录" />
 </div>
 
 <div align="center">
-  <img src="/images/cloud/aup/07-available-resources-2.webp" alt="可用资源目录（资源类别）" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/07-available-resources-2.webp" alt="可用资源目录（资源类别）" />
 </div>
 
 :::warning[注意]
@@ -6881,14 +6881,14 @@ cp <需要保存的文件> /home/jovyan
 2. 选择所需的硬件配置（如 AMD Radeon™ 8060S GPU）
 
 <div align="center">
-  <img src="/images/cloud/aup/08-code-server-select.webp" alt="选择 Code Server 环境" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/08-code-server-select.webp" alt="选择 Code Server 环境" />
 </div>
 
 3. 设置运行时长，点击 **Launch Server**
 4. 等待几秒后，浏览器将自动打开 VSCode 界面
 
 <div align="center">
-  <img src="/images/cloud/aup/09-code-server-launch.webp" alt="Code Server 启动配置页面" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/09-code-server-launch.webp" alt="Code Server 启动配置页面" />
 </div>
 
 ### 2. 界面介绍
@@ -6915,13 +6915,13 @@ node test.js
 2. 右下角会弹出通知提示端口已转发，点击 **Open in Browser** 即可在新标签页访问
 
 <div align="center">
-  <img src="/images/cloud/aup/10-port-forward-1.webp" alt="端口转发通知" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/10-port-forward-1.webp" alt="端口转发通知" />
 </div>
 
 3. 也可以在底部 **PORTS** 面板中查看所有已转发的端口
 
 <div align="center">
-  <img src="/images/cloud/aup/11-port-forward-2.webp" alt="PORTS 端口面板" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/11-port-forward-2.webp" alt="PORTS 端口面板" />
 </div>
 
 **转发地址格式**：
@@ -6933,7 +6933,7 @@ https://tpe.aupcloud.io/user/<your-username>/proxy/<port>/
 例如：`https://tpe.aupcloud.io/user/github%3Ausername/proxy/3000/`
 
 <div align="center">
-  <img src="/images/cloud/aup/12-port-forward-url.webp" alt="端口转发地址示例" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/12-port-forward-url.webp" alt="端口转发地址示例" />
 </div>
 
 **注意事项**：
@@ -6965,7 +6965,7 @@ Code Server 支持安装 VSCode 插件来增强开发体验。
 3. 点击 **Install** 安装
 
 <div align="center">
-  <img src="/images/cloud/aup/13-install-extension.webp" alt="安装新插件" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/13-install-extension.webp" alt="安装新插件" />
 </div>
 
 **推荐安装的插件**：C/C++（配合 HIP 开发）、ROCm HIP（AMD GPU 编程支持）、Remote - Containers、Thunder Client、Markdown Preview。
@@ -7007,7 +7007,7 @@ python -m http.server 8080
 ⚠️ 不要长时间占用服务器资源！
 
 <div align="center">
-  <img src="/images/cloud/aup/14-exit-hub-control-panel.webp" alt="File → Hub Control Panel 退出入口" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/14-exit-hub-control-panel.webp" alt="File → Hub Control Panel 退出入口" />
 </div>
 
 **VSCode Server GPU：如何回到主页**
@@ -7015,7 +7015,7 @@ python -m http.server 8080
 在 Code Server（VSCode Server）环境中，若要退出或切换镜像，需先回到 JupyterHub 主页：点击**左下角状态栏的 JupyterHub 按钮**（见下图红色箭头处），即可返回 Hub 主页，随后按上文点击 **Stop My Server** 停止服务器。
 
 <div align="center">
-  <img src="/images/cloud/aup/16-code-server-back-home.webp" alt="Code Server 左下角 JupyterHub 按钮回到主页" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/16-code-server-back-home.webp" alt="Code Server 左下角 JupyterHub 按钮回到主页" />
 </div>
 
 ## 七、常见问题答疑（FAQ）
@@ -7027,7 +7027,7 @@ python -m http.server 8080
 请在选择界面点击 **Stop my server** 关闭当前镜像后再启动新镜像。
 
 <div align="center">
-  <img src="/images/cloud/aup/15-stop-my-server.webp" alt="Stop my server 关闭当前镜像" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/15-stop-my-server.webp" alt="Stop my server 关闭当前镜像" />
 </div>
 
 **Q3：代码报错了，是平台的问题吗？**

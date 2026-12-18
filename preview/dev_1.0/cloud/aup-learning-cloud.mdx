@@ -58,7 +58,7 @@ sidebar:
 在浏览器地址栏输入：[https://tpe.aupcloud.io](https://tpe.aupcloud.io)
 
 <div align="center">
-  <img src="/images/cloud/aup/01-login-page.webp" alt="AUP Learning Cloud 登录页面" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/01-login-page.webp" alt="AUP Learning Cloud 登录页面" />
 </div>
 
 ### 3. 选择登录方式
@@ -66,7 +66,7 @@ sidebar:
 平台提供两种登录方式：**GitHub 账户登录（推荐）** 和 **本地账户登录**（本地账户需管理员提供）。
 
 <div align="center">
-  <img src="/images/cloud/aup/02-login-methods.webp" alt="选择登录方式" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/02-login-methods.webp" alt="选择登录方式" />
 </div>
 
 #### 方式 1：GitHub 账户登录（推荐）
@@ -75,7 +75,7 @@ sidebar:
 2. 跳转到 GitHub 授权页面，选择已授权的 GitHub 账户
 
 <div align="center">
-  <img src="/images/cloud/aup/03-github-login.webp" alt="GitHub 账户授权登录" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/03-github-login.webp" alt="GitHub 账户授权登录" />
 </div>
 
 #### 方式 2：本地账户登录
@@ -88,11 +88,11 @@ sidebar:
 ### 4. 成功登录后的界面
 
 <div align="center">
-  <img src="/images/cloud/aup/04-jupyterhub-home-1.webp" alt="登录成功后的 JupyterHub 界面" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/04-jupyterhub-home-1.webp" alt="登录成功后的 JupyterHub 界面" />
 </div>
 
 <div align="center">
-  <img src="/images/cloud/aup/05-jupyterhub-home-2.webp" alt="JupyterHub 启动服务器界面" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/05-jupyterhub-home-2.webp" alt="JupyterHub 启动服务器界面" />
 </div>
 
 ## 三、平台使用须知与可用资源
@@ -117,11 +117,11 @@ sidebar:
 - **Custom Repo**（自定义仓库，提供基础镜像）：Basic Python Environment、Basic GPU Environment
 
 <div align="center">
-  <img src="/images/cloud/aup/06-available-resources-1.webp" alt="可用资源目录" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/06-available-resources-1.webp" alt="可用资源目录" />
 </div>
 
 <div align="center">
-  <img src="/images/cloud/aup/07-available-resources-2.webp" alt="可用资源目录（资源类别）" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/07-available-resources-2.webp" alt="可用资源目录（资源类别）" />
 </div>
 
 :::warning[注意]
@@ -168,14 +168,14 @@ cp <需要保存的文件> /home/jovyan
 2. 选择所需的硬件配置（如 AMD Radeon™ 8060S GPU）
 
 <div align="center">
-  <img src="/images/cloud/aup/08-code-server-select.webp" alt="选择 Code Server 环境" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/08-code-server-select.webp" alt="选择 Code Server 环境" />
 </div>
 
 3. 设置运行时长，点击 **Launch Server**
 4. 等待几秒后，浏览器将自动打开 VSCode 界面
 
 <div align="center">
-  <img src="/images/cloud/aup/09-code-server-launch.webp" alt="Code Server 启动配置页面" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/09-code-server-launch.webp" alt="Code Server 启动配置页面" />
 </div>
 
 ### 2. 界面介绍
@@ -202,13 +202,13 @@ node test.js
 2. 右下角会弹出通知提示端口已转发，点击 **Open in Browser** 即可在新标签页访问
 
 <div align="center">
-  <img src="/images/cloud/aup/10-port-forward-1.webp" alt="端口转发通知" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/10-port-forward-1.webp" alt="端口转发通知" />
 </div>
 
 3. 也可以在底部 **PORTS** 面板中查看所有已转发的端口
 
 <div align="center">
-  <img src="/images/cloud/aup/11-port-forward-2.webp" alt="PORTS 端口面板" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/11-port-forward-2.webp" alt="PORTS 端口面板" />
 </div>
 
 **转发地址格式**：
@@ -220,7 +220,7 @@ https://tpe.aupcloud.io/user/<your-username>/proxy/<port>/
 例如：`https://tpe.aupcloud.io/user/github%3Ausername/proxy/3000/`
 
 <div align="center">
-  <img src="/images/cloud/aup/12-port-forward-url.webp" alt="端口转发地址示例" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/12-port-forward-url.webp" alt="端口转发地址示例" />
 </div>
 
 **注意事项**：
@@ -252,7 +252,7 @@ Code Server 支持安装 VSCode 插件来增强开发体验。
 3. 点击 **Install** 安装
 
 <div align="center">
-  <img src="/images/cloud/aup/13-install-extension.webp" alt="安装新插件" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/13-install-extension.webp" alt="安装新插件" />
 </div>
 
 **推荐安装的插件**：C/C++（配合 HIP 开发）、ROCm HIP（AMD GPU 编程支持）、Remote - Containers、Thunder Client、Markdown Preview。
@@ -294,7 +294,7 @@ python -m http.server 8080
 ⚠️ 不要长时间占用服务器资源！
 
 <div align="center">
-  <img src="/images/cloud/aup/14-exit-hub-control-panel.webp" alt="File → Hub Control Panel 退出入口" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/14-exit-hub-control-panel.webp" alt="File → Hub Control Panel 退出入口" />
 </div>
 
 **VSCode Server GPU：如何回到主页**
@@ -302,7 +302,7 @@ python -m http.server 8080
 在 Code Server（VSCode Server）环境中，若要退出或切换镜像，需先回到 JupyterHub 主页：点击**左下角状态栏的 JupyterHub 按钮**（见下图红色箭头处），即可返回 Hub 主页，随后按上文点击 **Stop My Server** 停止服务器。
 
 <div align="center">
-  <img src="/images/cloud/aup/16-code-server-back-home.webp" alt="Code Server 左下角 JupyterHub 按钮回到主页" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/16-code-server-back-home.webp" alt="Code Server 左下角 JupyterHub 按钮回到主页" />
 </div>
 
 ## 七、常见问题答疑（FAQ）
@@ -314,7 +314,7 @@ python -m http.server 8080
 请在选择界面点击 **Stop my server** 关闭当前镜像后再启动新镜像。
 
 <div align="center">
-  <img src="/images/cloud/aup/15-stop-my-server.webp" alt="Stop my server 关闭当前镜像" />
+  <img src="/hello-rocm/preview/dev_1.0/images/cloud/aup/15-stop-my-server.webp" alt="Stop my server 关闭当前镜像" />
 </div>
 
 **Q3：代码报错了，是平台的问题吗？**
