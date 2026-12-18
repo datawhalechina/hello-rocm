@@ -1,0 +1,5 @@
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+
+Sitemap: https://datawhalechina.github.io/hello-rocm/preview/dev_1.0/sitemap.xml

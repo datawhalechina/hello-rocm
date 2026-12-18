@@ -1,0 +1,122 @@
+{
+  "redirects": [],
+  "headers": [
+    {
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ],
+      "source": "/hello-rocm/preview/dev_1.0/(.*).md"
+    },
+    {
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ],
+      "source": "/hello-rocm/preview/dev_1.0/(.*).mdx"
+    },
+    {
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ],
+      "source": "/hello-rocm/preview/dev_1.0/(.*).txt"
+    },
+    {
+      "headers": [
+        {
+          "key": "X-Powered-By",
+          "value": "Blume"
+        }
+      ],
+      "source": "/hello-rocm/preview/dev_1.0/:path(.*)?"
+    },
+    {
+      "headers": [
+        {
+          "key": "Link",
+          "value": "</hello-rocm/preview/dev_1.0/.well-known/api-catalog>; rel=\"api-catalog\"; type=\"application/linkset+json; profile=\\\"https://www.rfc-editor.org/info/rfc9727\\\"\", </hello-rocm/preview/dev_1.0/.well-known/ai-catalog.json>; rel=\"ai-catalog\"; type=\"application/ai-catalog+json\", </hello-rocm/preview/dev_1.0/openapi.json>; rel=\"service-desc\"; type=\"application/json\", </hello-rocm/preview/dev_1.0/agent-readability.json>; rel=\"describedby\"; type=\"application/json\", </hello-rocm/preview/dev_1.0/llms.txt>; rel=\"describedby\"; type=\"text/plain\", </hello-rocm/preview/dev_1.0/index.md>; rel=\"alternate\"; type=\"text/markdown\""
+        }
+      ],
+      "source": "/hello-rocm/preview/dev_1.0"
+    },
+    {
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/linkset+json; profile=\"https://www.rfc-editor.org/info/rfc9727\""
+        }
+      ],
+      "source": "/hello-rocm/preview/dev_1.0/.well-known/api-catalog"
+    },
+    {
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ],
+      "source": "/hello-rocm/preview/dev_1.0/.well-known/ai-catalog.json"
+    },
+    {
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ],
+      "source": "/hello-rocm/preview/dev_1.0/.well-known/ard.json"
+    },
+    {
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        }
+      ],
+      "source": "/hello-rocm/preview/dev_1.0/.well-known/api-catalog"
+    },
+    {
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "text/markdown; charset=utf-8"
+        }
+      ],
+      "source": "/hello-rocm/preview/dev_1.0/.well-known/agent-skills/(.*).md"
+    },
+    {
+      "headers": [
+        {
+          "key": "Content-Type",
+          "value": "application/gzip"
+        }
+      ],
+      "source": "/hello-rocm/preview/dev_1.0/.well-known/agent-skills/(.*).tar.gz"
+    },
+    {
+      "headers": [
+        {
+          "key": "Content-Security-Policy",
+          "value": "sandbox"
+        }
+      ],
+      "source": "/hello-rocm/preview/dev_1.0/blume-assets/(.*).svg"
+    },
+    {
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        }
+      ],
+      "source": "/hello-rocm/preview/dev_1.0/blume-assets/(.*).svg"
+    }
+  ]
+}
