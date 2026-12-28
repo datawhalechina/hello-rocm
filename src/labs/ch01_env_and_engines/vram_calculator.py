@@ -86,14 +86,14 @@ def estimate_vram_budget(
     }
 
 
-def format_all_models_markdown(ctx_tokens: int = 32768) -> str:
+def format_all_models_markdown(ctx_tokens: int = 32768, kv_q8: bool = False) -> str:
     lines = [
         f"| 主体模型 | 精度 | ① 权重体积 | ② {ctx_tokens // 1024}K KV Cache | ③ 预计总显存 | 推荐硬件档位 |",
         "|:---|:---:|:---:|:---:|:---:|:---|",
     ]
     for mk in MODEL_PROFILES:
         for qt in ("Q4_K_M", "Q8_0", "BF16"):
-            r = estimate_vram_budget(mk, qt, ctx_tokens=ctx_tokens)
+            r = estimate_vram_budget(mk, qt, ctx_tokens=ctx_tokens, kv_q8=kv_q8)
             lines.append(
                 f"| **{r['display_name']}** | `{r['quant']}` | {r['weights_gb']:.1f} GB | "
                 f"{r['kv_cache_gb']:.2f} GB | **{r['total_vram_gb']:.2f} GB** | {r['recommended_tier']} |"
@@ -111,7 +111,7 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     if args.all_table:
-        print(format_all_models_markdown(args.ctx))
+        print(format_all_models_markdown(args.ctx, kv_q8=args.kv_q8))
     else:
         res = estimate_vram_budget(args.model, args.quant, ctx_tokens=args.ctx, kv_q8=args.kv_q8)
         print(f"📊 模型: {res['display_name']} ({res['quant']}, ctx={res['ctx_tokens']})")
