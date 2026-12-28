@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import json
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -53,6 +54,22 @@ class TestLabsCh01EnvAndEngines(unittest.TestCase):
             estimate_vram_budget("gemma-4-e4b", "Q4_K_M", ctx_tokens=0)
         with self.assertRaises(ValueError):
             estimate_vram_budget("gemma-4-e4b", "Q4_K_M", os_overhead_gb=-0.5)
+
+    def test_vram_all_table_respects_kv_q8(self) -> None:
+        from src.labs.ch01_env_and_engines import vram_calculator as vram
+
+        # 从命令行检查总表，确保两种 KV 设置都与单模型估算一致。
+        for kv_q8 in (False, True):
+            with self.subTest(kv_q8=kv_q8):
+                cmd = [sys.executable, "-X", "utf8", vram.__file__, "--all-table", "--ctx", "32768"]
+                if kv_q8:
+                    cmd.append("--kv-q8")
+                table = subprocess.check_output(cmd, encoding="utf-8")
+                expected = vram.estimate_vram_budget("qwen3.5-9b", "Q4_K_M", ctx_tokens=32768, kv_q8=kv_q8)
+                rows = [line for line in table.splitlines() if "Qwen3.5-9B" in line and "Q4_K_M" in line]
+                self.assertEqual(len(rows), 1)
+                self.assertIn(f"{expected['kv_cache_gb']:.2f} GB", rows[0])
+                self.assertIn(f"{expected['total_vram_gb']:.2f} GB", rows[0])
 
     def test_verify_rocm_and_stream_metrics(self) -> None:
         from src.labs.ch01_env_and_engines.benchmark_openai_stream import (
