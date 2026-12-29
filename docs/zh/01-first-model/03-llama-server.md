@@ -143,9 +143,9 @@ curl http://127.0.0.1:8080/v1/chat/completions \
   }'
 ```
 
-### 验收 3：15 行 Python 标准 OpenAI SDK 流式测速脚本
+### 验收 3：用 Python 测量流式响应速度
 
-运行下面这段短脚本，精确测出你电脑的 **首字响应时间（TTFT）** 与 **每秒吐字速度（`tok/s`）**（这两项数字马上填进你的第一张作品集卡片！）：
+先用 OpenAI SDK 测量从发出请求到收到首段正文的时间（TTFT）和请求总耗时。
 
 ```bash
 python -c "
@@ -155,7 +155,6 @@ from openai import OpenAI
 client = OpenAI(base_url='http://127.0.0.1:8080/v1', api_key='local-rocm')
 t0 = time.perf_counter()
 first_tok_time = None
-chars = 0
 
 stream = client.chat.completions.create(
     model='gemma-4-e4b',
@@ -163,17 +162,32 @@ stream = client.chat.completions.create(
     stream=True,
 )
 for chunk in stream:
+    if not chunk.choices or chunk.choices[0].delta is None:
+        continue
     delta = chunk.choices[0].delta.content or ''
     if delta and first_tok_time is None:
         first_tok_time = time.perf_counter()
     print(delta, end='', flush=True)
-    chars += len(delta)
 
 total = time.perf_counter() - t0
-ttft_ms = ((first_tok_time or time.perf_counter()) - t0) * 1000
+if first_tok_time is None:
+    raise SystemExit('没有收到正文，无法测量首字延迟')
+ttft_ms = (first_tok_time - t0) * 1000
 print(f'\n\n📊 [本机实测] 首字延迟 TTFT: {ttft_ms:.0f} ms | 总耗时: {total:.2f} s | 服务端精确 tok/s 请看 llama-server 窗口日志！')
 "
 ```
+
+要生成测速卡，在仓库根目录运行配套脚本。
+
+```bash
+python src/labs/ch01_env_and_engines/benchmark_openai_stream.py --base-url http://127.0.0.1:8080/v1 --model gemma-4-e4b
+```
+
+同一句话可以一次返回，也可以分成多个文本块。测速卡用服务端返回的 `usage.completion_tokens` 除以请求总耗时，得到**端到端输出吞吐量**，其中包括首字等待时间。假设输出 6 个 token，整个请求耗时 3 秒，无论文本分成几块，结果都是 2 tok/s。
+
+配套脚本把第一段非空的正文或思考内容作为首字响应。比较不同引擎时请使用相同的提示词和测量方式，把服务端日志中的纯解码速度另行记录。
+
+如果服务端没有返回用量，测速卡仍会记录首字延迟和总耗时，吞吐量一栏显示“暂无 token 统计”。旧服务若拒绝 `stream_options` 参数，可在命令末尾加 `--no-stream-options`。
 
 ---
 
