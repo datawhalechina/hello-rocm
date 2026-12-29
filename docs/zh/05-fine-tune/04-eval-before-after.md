@@ -1,6 +1,6 @@
 # 5.4 微调前后客观评测实战：基于自建中文测试集的量化对比
 
-> **本节目标**：掌握大模型微调工程中的规范评估方法 —— **基于严格隔离的独立测试集（Hold-out Test Set）进行控制变量对比评测**。运行本仓库内置的 **[`src/main-assistant/eval/eval_before_after_zh.py`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/main-assistant/eval/eval_before_after_zh.py)**，定量计算 **JSON 格式合法率**、**关键字段精确匹配率** 与 **AI 模板化腔调触发率**，形成具备工程说服力的量化对比报告。
+> 本节用 [`eval_before_after_zh.py`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/main-assistant/eval/eval_before_after_zh.py) 对比微调前后的中文通知抽取效果。即使模型答对了每个字段，带有寒暄或代码块的回答也可能让直接读取 JSON 的应用报错。下面用同一份独立测试集分别检查输出格式和字段内容。
 
 ---
 
@@ -8,10 +8,9 @@
 
 在技术面试或工程评审中，仅凭“人工试了几条样例觉得效果更好”的主观感受，无法证明模型是否真正获得了泛化能力，也无法排除训练集过拟合或记忆泄露的可能。
 
-具备可信度的微调评估方案必须包含以下三项工程约束：
-1. **数据集严格物理隔离（Hold-out Split）**：在数据预处理阶段即切分并隔离 30～50 条训练阶段完全不可见的样本作为独立测试集，确保评测结果反映真实泛化性能；
-2. **多维自动化硬指标**：编写确定性评测程序，同步统计 **JSON 语法合法率（Valid JSON Rate）** 与 **字段级精确匹配率（Exact Field Accuracy，含缺失字段 `待确认` 召回）**；
-3. **控制变量同台对比（A/B Testing）**：在完全一致的采样温度（如 `temperature=0.1`）与相同提示词模板下测试微调前后模型——例如基座模型字段准确率为 `74.4%`，经 3 Epoch LoRA 微调后提升至 `96.7%`（且无需再堆砌冗长示例，提示词长度同步缩减 `65%`）。
+1. **隔离测试集**。在训练前留出一批通知，确认没有用于训练或提示词示例。
+2. **分别衡量格式与内容**。检查模型是否只输出一个 JSON 对象、去掉说明文字后能否提取对象，以及提取出的字段是否正确。
+3. **控制变量**。两轮使用相同的测试文件、提示词和采样设置（脚本默认 `temperature=0.1`），只切换模型。
 
 > [!TIP]
 > **通俗类比：拒绝“拿着原题背答案”，必须用独立考卷同台评分**  
@@ -19,27 +18,32 @@
 
 ---
 
-## 二、逐块读懂本仓库评测神器：`eval_before_after_zh.py`
+## 二、读懂评测脚本 `eval_before_after_zh.py`
 
-打开本仓库配套源码 **[`src/main-assistant/eval/eval_before_after_zh.py`](https://github.com/datawhalechina/hello-rocm/blob/dev_1.0/src/main-assistant/eval/eval_before_after_zh.py)**，它只用 Python 标准库就实现了稳健的三大核心打分器：
+### 1. 为什么字段全对，原文却不合格？
 
-### 1. 宽容提取 + 严格验法的 JSON 解析器（`extract_json_object`）
-有些未微调的模型喜欢把 JSON 包在 ```` ```json ... ``` ```` 代码块里，甚至前面带一句废话；而如果大括号写漏了则会触发 `json.JSONDecodeError`。脚本先做代码块剥离，再验证能否合法反序列化为 Python `dict`：
+在仓库根目录启动 Python，试着给同一份答案加一句说明。这个例子只调用评分函数，无需启动推理服务。
 
 ```python
-def evaluate_json_sample(pred_text: str, gold: dict[str, Any]) -> dict[str, Any]:
-    """评估单条中文通知抽取样本的 JSON 合法性与字段准确率"""
-    parsed = extract_json_object(pred_text)
-    if parsed is None:
-        return {"json_valid": False, "field_accuracy": 0.0}
-    if not gold:
-        return {"json_valid": True, "field_accuracy": 1.0}
-    matched = sum(1 for k, v in gold.items() if str(parsed.get(k, "")).strip() == str(v).strip())
-    return {
-        "json_valid": True,
-        "field_accuracy": matched / len(gold),
-    }
+from src.main_assistant_pkg import load_eval_zh
+
+ev = load_eval_zh()
+gold = {"负责人": "待确认"}
+answer = '{"负责人": "待确认"}'
+for reply in (answer, "提取结果如下\n" + answer, "{}", "无法回答"):
+    print(ev.evaluate_json_sample(reply, gold))
 ```
+
+| 模型回复 | 原文 JSON 对象合法 | 清洗后可提取 | 关键字段准确率 |
+|:---|:---:|:---:|:---:|
+| 只输出标准答案 | 是 | 是 | 100% |
+| 标准答案前加一句说明 | 否 | 是 | 100% |
+| 空对象 `{}` | 是 | 是 | 0% |
+| 只回答“无法回答” | 否 | 否 | 0% |
+
+- **原文 JSON 对象合法率**（`raw_json_valid`）要求整条回复可直接解析成一个 JSON 对象。允许 JSON 规定的首尾空白。数组和字符串即使符合 JSON 语法，也不符合本任务的对象要求。
+- **清洗后可提取率**（沿用 `json_valid`）也计入去掉 Markdown 代码块或说明文字后能解析出对象的回答。上表中前两项指标分别是 2/4 和 3/4。
+- **关键字段准确率**（`field_accuracy`）先在每条样本内按标准答案逐字段比较，再对全部样本取平均。值转为字符串并去掉首尾空白后比较。漏掉字段不得分，包括应填 `待确认` 的字段。无法提取对象的样本按 0 分计入，上表平均为 50%。
 
 ### 2. 专为下一节「网感分身」准备的“AI 客服腔破功词雷达”（`has_ai_cliche`）
 当你在 `5.5` 节训练 `WeClone` 微信分身或小红书种草文案时，最扫兴的就是模型突然蹦出一句 *“作为一个人工智能语言模型，我没有个人情感”* 或 *“希望以上建议对您有所帮助”*。脚本内置了高频机械客服词库一键扫雷！
@@ -48,51 +52,49 @@ def evaluate_json_sample(pred_text: str, gold: dict[str, Any]) -> dict[str, Any]
 
 ## 三、三步跑出你的《微调前 vs 微调后客观评测对比表》
 
-### Step 1：先跑通评测器自身的单元测试（确保尺子本身是准的！）
+### Step 1 先跑离线单元测试
+
+在仓库根目录运行下面两条命令，检查原文解析、容错提取、字段计分和命令行汇总。
 
 ```bash
-cd ~/ai_workspace/hello-rocm
-PYTHONPATH=. python tests/test_course_v2.py TestChineseFineTuneEval -v
+python tests/test_course_v2.py TestChineseFineTuneEval -v
+python tests/test_json_eval.py -v
 ```
 
-看到 `test_json_extraction_and_persona_metrics ... ok`，说明正常代码块解析、残损括号降级为 0 分以及客服腔雷达全部校准无误！
+### Step 2 评测基座模型
 
-### Step 2：测出「微调前（原版基座模型）」的基准分（Baseline）
-
-确保你在第 1 章启动的原版基座模型服务（例如 `:8080` 上的 `qwen3.5-9b` 或 `gemma-4-e4b`）在线，传入我们在 `5.3` 节留出的独立测试集 `office_json_test.jsonl`（若暂未生成文件，不加 `--testset` 参数也会自动运行内置演示测试题！）：
+启动第 1 章的本地模型服务。下面使用仓库提供的 20 条通知。也可以把两次命令的 `--testset` 都换成第 5.3 节示例脚本生成的 `~/ai_workspace/fine_tune_lab/data/office_json_test.jsonl`（3 条）。省略该参数时只会用内置的 2 条样本，仍需连接模型服务。
 
 ```bash
 python src/main-assistant/eval/eval_before_after_zh.py \
   --base-url http://127.0.0.1:8080/v1 \
   --model qwen3.5-9b \
-  --testset ~/ai_workspace/fine_tune_lab/data/office_json_test.jsonl
+  --testset src/labs/ch05_chinese_finetune/data/office_json_test.jsonl
 ```
 
-记下终端打印的两行基准成绩（例如 `JSON 格式合法率: 86.7%`，`关键字段准确率: 73.3%`）。
+### Step 3 用相同的测试集评测微调模型
 
-### Step 3：换上「微调后合并模型」再跑同一套考卷，见证涨分时刻！
-
-将服务端切换为你刚刚在 `5.3` 节合并导出的微调模型（如 `qwen3.5-office`），**一行字不改**再次运行同一条评测命令：
+把服务切换到第 5.3 节合并导出的微调模型，按实际服务地址和模型名调整参数。记录两次输出的样本数和三项成绩。
 
 ```bash
 python src/main-assistant/eval/eval_before_after_zh.py \
-  --base-url http://127.0.0.1:8000/v1 \
+  --base-url http://127.0.0.1:8080/v1 \
   --model qwen3.5-office \
-  --testset ~/ai_workspace/fine_tune_lab/data/office_json_test.jsonl
+  --testset src/labs/ch05_chinese_finetune/data/office_json_test.jsonl
 ```
 
 ---
 
 ## 🏆 填写你的《作品集素材 #4：中文微调前后客观评测报告卡》
 
-将你亲手测出的两组数字填入下面这张对比表（连同 `5.2 / 5.3` 节的 `SwanLab` Loss 曲线截图一起保存，第 7 章直接嵌进你的个人作品集主页！）：
+按终端输出填写实际样本数 N。如果清洗后可提取率很高而原文合法率很低，先检查回复里是否多了说明或代码块。如果两项都高但字段准确率低，再查看模型漏掉或答错了哪些字段。
 
-| 评测维度（独立测试集 $N = 30$ 条） | 微调前基座（Base） | LoRA 微调后（SFT） | 核心收益变化 |
-|:---|:---:|:---:|:---|
-| **底座模型与训练耗时** | `Qwen3.5-9B` / `Gemma 4 E4B` | `+ 中文办公抽取 LoRA (r=16)` | 单卡训练仅耗时 **___ 分钟** |
-| **JSON 语法一次合法率** | `_____%`（如 `86.7%`） | **`_____%`（目标 `100.0%`）** | 彻底消灭多余寒暄与漏括号报错 |
-| **三要素字段精确匹配率** | `_____%`（如 `73.3%`） | **`_____%`（如 `96.7%`）** | 口语省略与 `待确认` 兜底显著跃升 |
-| **单次调用所需提示词长度** | ~320 Tokens（需带长示例） | **~65 Tokens（零示例直出）** | 每次调用节省 **~80%** 输入开销 |
+| 评测维度 | 微调前基座（Base） | LoRA 微调后（SFT） |
+|:---|:---:|:---:|
+| 评测样本数 N | 待填 | 待填 |
+| 原文 JSON 对象合法率 | 待填 | 待填 |
+| 清洗后可提取率 | 待填 | 待填 |
+| 关键字段准确率 | 待填 | 待填 |
 
 ---
 

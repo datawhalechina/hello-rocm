@@ -1,7 +1,7 @@
 """第 5 章实战源码：自建中文测试集微调前后效果客观评估脚本
 
 用途：
-1. 评估主线任务（中文群通知提取结构化 JSON）：统计 JSON 合法率与关键字段精确匹配率
+1. 评估主线任务（中文群通知提取结构化 JSON）：分别统计原文对象合法率、清洗后可提取率与字段准确率
 2. 评估选修任务（WeClone 微信分身 / 小红书种草体）：统计机械“AI 客服腔”破功词出现率
 支持无缝请求本地三大标准引擎：llama-server (8080) / lemonade-server (13305) / vLLM (8000)
 """
@@ -25,33 +25,63 @@ AI_CLICHE_KEYWORDS = (
 )
 
 
-def extract_json_object(raw_text: str) -> dict[str, Any] | None:
-    """从模型输出（纯文本或 ```json 代码块）中稳健解析 JSON 字典"""
-    fenced = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", raw_text, flags=re.S)
-    candidate = fenced.group(1) if fenced else raw_text.strip()
-    if not candidate.startswith("{"):
-        brace_match = re.search(r"\{.*\}", candidate, flags=re.S)
-        if not brace_match:
-            return None
-        candidate = brace_match.group(0)
-    try:
-        parsed = json.loads(candidate)
-        return parsed if isinstance(parsed, dict) else None
-    except json.JSONDecodeError:
+def _reject_constant(value: str) -> None:
+    # 标准库默认接受 NaN、Infinity 和 -Infinity，但它们不是 JSON 数值。
+    raise ValueError(f"非法 JSON 常量: {value}")
+
+
+def _object_candidate(text: str) -> str | None:
+    fenced = re.search(r"```(?:json)?\s*(\{.*?\})\s*```", text, flags=re.I | re.S)
+    if fenced:
+        return fenced.group(1)
+
+    start, end = text.find("{"), text.rfind("}") + 1
+    if start < 0 or end <= start:
         return None
+    # 允许说明中的 [结果]、[1]，但不从带说明的数组中截取内部对象。
+    prefix, suffix = text[:start], text[end:]
+    if prefix.count("[") > prefix.count("]") or suffix.count("]") > suffix.count("["):
+        return None
+    return text[start:end]
 
 
-def evaluate_json_sample(pred_text: str, gold: dict[str, Any]) -> dict[str, Any]:
-    """评估单条中文通知抽取样本的 JSON 合法性与字段准确率"""
-    parsed = extract_json_object(pred_text)
+def _parse_json_reply(raw_text: str | None) -> tuple[bool, dict[str, Any] | None]:
+    """返回原文是否为 JSON 对象，以及可供字段评分的对象。"""
+    if not isinstance(raw_text, str) or not raw_text:
+        return False, None
+    try:
+        parsed = json.loads(raw_text, parse_constant=_reject_constant)
+    except (ValueError, RecursionError):
+        pass
+    else:
+        # 完整的数组或字符串不是本任务要求的对象，不再从中截取子对象。
+        return (True, parsed) if isinstance(parsed, dict) else (False, None)
+
+    candidate = _object_candidate(raw_text)
+    if candidate is None or candidate == raw_text:
+        return False, None
+    try:
+        parsed = json.loads(candidate, parse_constant=_reject_constant)
+    except (ValueError, RecursionError):
+        return False, None
+    return False, parsed if isinstance(parsed, dict) else None
+
+
+def extract_json_object(raw_text: str | None) -> dict[str, Any] | None:
+    """兼容纯 JSON、Markdown 代码块和带说明文字的对象。"""
+    return _parse_json_reply(raw_text)[1]
+
+
+def evaluate_json_sample(pred_text: str | None, gold: dict[str, Any]) -> dict[str, Any]:
+    """raw_json_valid 只看原文，保留 json_valid 表示容错后能否提取对象。"""
+    raw_valid, parsed = _parse_json_reply(pred_text)
     if parsed is None:
-        return {"json_valid": False, "field_accuracy": 0.0}
-    if not gold:
-        return {"json_valid": True, "field_accuracy": 1.0}
-    matched = sum(1 for k, v in gold.items() if str(parsed.get(k, "")).strip() == str(v).strip())
+        return {"raw_json_valid": False, "json_valid": False, "field_accuracy": 0.0}
+    matched = sum(1 for k, v in gold.items() if k in parsed and str(parsed[k]).strip() == str(v).strip())
     return {
+        "raw_json_valid": raw_valid,
         "json_valid": True,
-        "field_accuracy": matched / len(gold),
+        "field_accuracy": matched / len(gold) if gold else 1.0,
     }
 
 
@@ -105,16 +135,21 @@ def main() -> None:
         with open(args.testset, encoding="utf-8") as f:
             samples = [json.loads(line) for line in f if line.strip()]
 
-    valid_cnt, acc_sum = 0, 0.0
+    total = len(samples)
+    if not total:
+        parser.error("测试集为空，请提供至少一条样本")
+
+    raw_cnt, extracted_cnt, acc_sum = 0, 0, 0.0
     for item in samples:
         reply = call_local_openai(args.base_url, args.model, item["prompt"])
         res = evaluate_json_sample(reply, item["gold"])
-        valid_cnt += int(res["json_valid"])
+        raw_cnt += int(res["raw_json_valid"])
+        extracted_cnt += int(res["json_valid"])
         acc_sum += res["field_accuracy"]
 
-    total = max(1, len(samples))
-    print(f"评测样本数: {len(samples)}")
-    print(f"JSON 格式合法率: {valid_cnt / total * 100:.1f}%")
+    print(f"评测样本数: {total}")
+    print(f"原文 JSON 对象合法率: {raw_cnt / total * 100:.1f}%")
+    print(f"清洗后可提取率: {extracted_cnt / total * 100:.1f}%")
     print(f"关键字段准确率: {acc_sum / total * 100:.1f}%")
 
 
