@@ -63,6 +63,28 @@ class TestKnowledgeMCPServer(unittest.TestCase):
         self.assertEqual(self.km.search_notes("   "), [])
         self.assertEqual(self.km.list_notes_by_tag("不存在的标签"), [])
 
+    def test_repeated_weekly_report_preserves_the_original_card(self) -> None:
+        self.km.create_note_card("本周AI工作周报", "第一周的记录", tags=["第一周"])
+        note = self.vault_path / "00-收件箱" / "本周AI工作周报.md"
+        with note.open("a", encoding="utf-8") as f:
+            f.write("手动补充的结论\n")
+        original = note.read_bytes()
+
+        with self.assertRaisesRegex(FileExistsError, "本周AI工作周报.md"):
+            self.km.create_note_card("本周AI工作周报", "第二周的记录", tags=["第二周"])
+
+        self.assertEqual(note.read_bytes(), original)
+        self.assertEqual(len(self.km.list_notes_by_tag("第一周")), 1)
+        self.assertEqual(self.km.list_notes_by_tag("第二周"), [])
+
+    def test_cleaned_title_collision_is_scoped_to_one_folder(self) -> None:
+        self.km.create_note_card("计划/周一", "旧任务", folder="项目甲")
+        with self.assertRaises(FileExistsError):
+            self.km.create_note_card("计划:周一", "新任务", folder="项目甲")
+        self.km.create_note_card("计划:周一", "新任务", folder="项目乙")
+        self.assertIn("旧任务", (self.vault_path / "项目甲" / "计划-周一.md").read_text(encoding="utf-8"))
+        self.assertIn("新任务", (self.vault_path / "项目乙" / "计划-周一.md").read_text(encoding="utf-8"))
+
     def test_path_traversal_and_invalid_input_rejected(self) -> None:
         with self.assertRaises(ValueError):
             self.km.create_note_card(

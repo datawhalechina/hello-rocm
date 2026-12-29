@@ -92,7 +92,7 @@ cp -r ~/ai_workspace/hello-rocm/src/main-assistant/skills/weekly-office-check ~/
 ```text
 请帮我汇总本周的学习与办公进展并生成结构化周报：
 1. 调用我的知识管理 MCP，检索我本周在 Obsidian 里记录的所有与 `rocm`、`workbuddy`、`复盘` 相关的笔记卡片，同时检查当前沙箱 output/ 下的报销汇总表是否有“待确认”跟进项；
-2. 严格按照周报核对技能规范生成本周周报，并调用 create_note_card 归档回我的 Obsidian `00-收件箱/本周AI工作周报`！
+2. 按周报核对技能规范生成周报，用 create_note_card 保存到 Obsidian 的 00-收件箱。标题采用“本周周一的日期-AI工作周报”，例如 2026-12-28-AI工作周报。若已存在同名笔记，保留原文并告诉我已有笔记的路径。
 ```
 
 *(🚀 进阶连招：生成完周报卡片后，你甚至可以顺手接上一句第 2.2.2 节学的口令：“再调用 `dashi-ppt-skill` 把这篇周报转成 5 页周五组会汇报 PPT！” —— **查私人笔记 MCP → 守自定义规矩写周报 Skill → 出原生可编辑 PPT Skill** 一气呵成！)*
