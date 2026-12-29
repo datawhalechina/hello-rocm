@@ -62,21 +62,25 @@ RAG_10_QUIZ: list[dict[str, str]] = [
 
 
 def init_obsidian_vault(vault_dir: str | Path) -> dict[str, Any]:
-    """初始化带双链种子笔记与 10 道防幻觉开卷自测题的 Obsidian 仓库"""
+    """保留已有笔记和自测题，返回仓库路径、本次新建的笔记和题库路径。"""
     root = Path(vault_dir).expanduser().resolve()
     for sub in ("00-收件箱", "01-课程讲义", "02-论文与读书", "03-排障错题本"):
         (root / sub).mkdir(parents=True, exist_ok=True)
 
-    written: list[str] = []
-    for rel_path, content in SEED_NOTES.items():
-        fp = root / rel_path
-        fp.write_text(content, encoding="utf-8")
-        written.append(str(fp))
-
     quiz_file = root / "rag_10_quiz.jsonl"
-    with quiz_file.open("w", encoding="utf-8") as f:
-        for item in RAG_10_QUIZ:
-            f.write(json.dumps(item, ensure_ascii=False) + "\n")
+    quiz = "".join(json.dumps(item, ensure_ascii=False) + "\n" for item in RAG_10_QUIZ)
+    written: list[str] = []
+    for rel_path, content in {**SEED_NOTES, quiz_file.name: quiz}.items():
+        fp = root / rel_path
+        try:
+            with fp.open("x", encoding="utf-8") as f:
+                f.write(content)
+        except FileExistsError:
+            if not fp.is_file():
+                raise
+            continue
+        if fp != quiz_file:
+            written.append(str(fp))
 
     return {"vault_root": str(root), "notes": written, "quiz_path": str(quiz_file)}
 
@@ -86,6 +90,6 @@ if __name__ == "__main__":
     parser.add_argument("--vault", default="./my-obsidian-vault", help="Obsidian 仓库路径")
     args = parser.parse_args()
     out = init_obsidian_vault(args.vault)
-    print(f"✅ Obsidian 种子知识库已就绪：{out['vault_root']}")
-    print(f"  - 已写入双链种子笔记：{len(out['notes'])} 篇")
-    print(f"  - 已生成 6+2+2 防幻觉开卷自测题：{out['quiz_path']}")
+    print(f"✅ Obsidian 种子知识库已就绪（保留已有文件）：{out['vault_root']}")
+    print(f"  - 本次新建双链种子笔记：{len(out['notes'])} 篇")
+    print(f"  - 防幻觉开卷自测题路径：{out['quiz_path']}")

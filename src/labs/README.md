@@ -9,6 +9,8 @@
 
 ## 一、全书实验箱速查总表（克隆仓库即动手！）
 
+> 第 2、3、7 章的 `init_office_sandbox.py`、`init_obsidian_vault.py` 和 `scaffold_portfolio.py` 可以在原目录重复运行。它们只补齐缺失的模板，保留已有文件（包括空文件）。想从头练习或对比新版模板，请指定一个空目录。作品集里已有的 `.gitignore` 也会保留，提交前请检查它是否涵盖本地密钥和模型文件。
+
 | 章节 | 实验箱子目录与核心资产 | 一键运行体验命令（在仓库根目录执行） |
 |:---:|:---|:---|
 | **第 1 章** | [`ch01_env_and_engines/`](./ch01_env_and_engines/)<br/>• `vram_calculator.py`（显存三本账计算器）<br/>• `verify_rocm_env.py`（ROCm 4 步安全体检）<br/>• `benchmark_openai_stream.py`（流式测速卡） | `python3 src/labs/ch01_env_and_engines/vram_calculator.py --all-table`<br/>`python3 src/labs/ch01_env_and_engines/verify_rocm_env.py`<br/>`python3 src/labs/ch01_env_and_engines/benchmark_openai_stream.py --demo` |

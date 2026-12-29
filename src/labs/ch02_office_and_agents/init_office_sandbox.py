@@ -46,26 +46,29 @@ if __name__ == "__main__":
 
 
 def init_office_sandbox(sandbox_root: str | Path) -> dict[str, list[str]]:
-    """在指定目录初始化第 2 章全套练习文件（绝不覆盖系统目录）"""
+    """补齐第 2 章练习文件，保留已有文件，只返回本次新建的路径。"""
     root = Path(sandbox_root).expanduser().resolve()
     inbox = root / "inbox_docs"
     output = root / "output"
     inbox.mkdir(parents=True, exist_ok=True)
     output.mkdir(parents=True, exist_ok=True)
 
-    (root / "ppt_brief.md").write_text(PPT_BRIEF_MD, encoding="utf-8")
-    (root / "buggy_grade.py").write_text(BUGGY_GRADE_PY, encoding="utf-8")
+    def create_missing(directory: Path, samples: dict[str, str]) -> list[str]:
+        created = []
+        for name, body in samples.items():
+            fp = directory / name
+            try:
+                with fp.open("x", encoding="utf-8") as f:
+                    f.write(body)
+            except FileExistsError:
+                if not fp.is_file():
+                    raise
+                continue
+            created.append(str(fp))
+        return created
 
-    created_inbox: list[str] = []
-    for name, body in INBOX_SAMPLES.items():
-        fp = inbox / name
-        fp.write_text(body, encoding="utf-8")
-        created_inbox.append(str(fp))
-
-    return {
-        "root_files": [str(root / "ppt_brief.md"), str(root / "buggy_grade.py")],
-        "inbox_files": created_inbox,
-    }
+    templates = {"ppt_brief.md": PPT_BRIEF_MD, "buggy_grade.py": BUGGY_GRADE_PY}
+    return {"root_files": create_missing(root, templates), "inbox_files": create_missing(inbox, INBOX_SAMPLES)}
 
 
 if __name__ == "__main__":
@@ -73,6 +76,6 @@ if __name__ == "__main__":
     parser.add_argument("--dir", default="./sandbox_ch02", help="目标沙箱文件夹路径")
     args = parser.parse_args()
     res = init_office_sandbox(args.dir)
-    print(f"✅ 已初始化第 2 章安全练习沙箱：{Path(args.dir).resolve()}")
-    print(f"  - 大师 PPT 提纲与待修脚本：{len(res['root_files'])} 个")
-    print(f"  - 模拟杂乱收件箱单据：{len(res['inbox_files'])} 份（含故意缺发票号/缺日期样本！）")
+    print(f"✅ 第 2 章练习沙箱已就绪（保留已有文件）：{Path(args.dir).expanduser().resolve()}")
+    print(f"  - 本次新建提纲与练习脚本：{len(res['root_files'])} 个")
+    print(f"  - 本次新建收件箱单据：{len(res['inbox_files'])} 份")

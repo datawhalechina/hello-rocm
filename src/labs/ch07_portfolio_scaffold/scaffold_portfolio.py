@@ -26,7 +26,7 @@ def create_portfolio_scaffold(
     target_dir: str | Path,
     author_gpu: str = "AMD Radeon RX 7800 XT 16G",
 ) -> list[str]:
-    """在 target_dir 下生成第 7.2 节定义的标准五件套作品集仓库骨架"""
+    """补齐第 7.2 节作品集骨架，保留已有文件，只返回本次新建的路径。"""
     root = Path(target_dir).expanduser().resolve()
     subdirs = [
         "01_configs_and_deploy",
@@ -93,10 +93,16 @@ def create_portfolio_scaffold(
 
     created: list[str] = []
     for rel, text in files_map.items():
-        fp = (root / rel).resolve()
-        if not fp.is_relative_to(root):
+        fp = root / rel
+        if not fp.resolve().is_relative_to(root):
             raise ValueError(f"非法相对路径: {rel}")
-        fp.write_text(text, encoding="utf-8")
+        try:
+            with fp.open("x", encoding="utf-8") as f:
+                f.write(text)
+        except FileExistsError:
+            if not fp.is_file():
+                raise
+            continue
         created.append(str(fp))
     return created
 
@@ -107,4 +113,4 @@ if __name__ == "__main__":
     parser.add_argument("--gpu", default="AMD Radeon RX 7800 XT 16G", help="你的显卡型号")
     args = parser.parse_args()
     created_files = create_portfolio_scaffold(args.target, author_gpu=args.gpu)
-    print(f"🏆 五件套作品集骨架已生成（共初始化 {len(created_files)} 个核心文件）：{Path(args.target).resolve()}")
+    print(f"🏆 五件套作品集已就绪（保留已有文件，本次新建 {len(created_files)} 个文件）：{Path(args.target).expanduser().resolve()}")
