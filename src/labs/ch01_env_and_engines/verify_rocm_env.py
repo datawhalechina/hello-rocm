@@ -35,8 +35,22 @@ def check_environment(run_matmul: bool = True) -> dict[str, Any]:
 
     report["torch_installed"] = True
     report["torch_version"] = getattr(torch, "__version__", "unknown")
-    report["hip_version"] = getattr(getattr(torch, "version", None), "hip", None)
+    version = getattr(torch, "version", None)
+    report["hip_version"] = getattr(version, "hip", None)
     report["gpu_available"] = bool(torch.cuda.is_available())
+
+    # HIP 和 CUDA 共用 torch.cuda 接口，设备可见性与 PyTorch 构建类型需分别判断。
+    if report["gpu_available"]:
+        report["device_name"] = torch.cuda.get_device_name(0)
+        vram_bytes = torch.cuda.get_device_properties(0).total_memory
+        report["total_vram_gb"] = round(vram_bytes / (1024**3), 2)
+
+    if not report["hip_version"]:
+        if getattr(version, "cuda", None):
+            report["advice"] = "当前使用 CUDA 版 PyTorch，尚未验证 ROCm。请检查是否激活了目标虚拟环境。"
+        else:
+            report["advice"] = "未检测到 HIP 或 CUDA 版本信息。请核对虚拟环境和 PyTorch 安装包。"
+        return report
 
     if not report["gpu_available"]:
         report["advice"] = (
@@ -46,10 +60,6 @@ def check_environment(run_matmul: bool = True) -> dict[str, Any]:
         )
         return report
 
-    report["device_name"] = torch.cuda.get_device_name(0)
-    vram_bytes = torch.cuda.get_device_properties(0).total_memory
-    report["total_vram_gb"] = round(vram_bytes / (1024**3), 2)
-
     if run_matmul:
         a = torch.randn(4096, 4096, device="cuda", dtype=torch.bfloat16)
         b = torch.randn(4096, 4096, device="cuda", dtype=torch.bfloat16)
@@ -58,15 +68,16 @@ def check_environment(run_matmul: bool = True) -> dict[str, Any]:
         _ = a @ b
         torch.cuda.synchronize()
         report["matmul_ms"] = round((time.perf_counter() - t0) * 1000.0, 2)
-
-    report["advice"] = "✅ ROCm PyTorch GPU 环境完全就绪！"
+        report["advice"] = "✅ ROCm PyTorch GPU 的 BF16 矩阵乘验证通过！"
+    else:
+        report["advice"] = "已检测到 ROCm PyTorch 可用的 GPU，已跳过矩阵乘验证。"
     return report
 
 
 if __name__ == "__main__":
     info = check_environment(run_matmul="--skip-matmul" not in sys.argv)
     print(f"1. Python 环境: {info['python_version']} ({info['platform']})")
-    print(f"2. PyTorch 版本: {info['torch_version']} | HIP 运行时: {info['hip_version']}")
+    print(f"2. PyTorch 版本: {info['torch_version']} | HIP 构建版本: {info['hip_version']}")
     print(f"3. GPU 可见状态: {info['gpu_available']} | 设备名: {info['device_name']} | 显存: {info['total_vram_gb']} GB")
     if info["matmul_ms"] is not None:
         print(f"4. BF16 4096x4096 矩阵乘冒烟耗时: {info['matmul_ms']} ms")

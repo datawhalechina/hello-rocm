@@ -163,13 +163,18 @@ uv pip install --index-url https://stable.repo.amd.com/rocm/whl-next/ \
 
 ## ✅ 终极验收：运行 4 步「GPU 矩阵乘体检脚本」
 
-在已激活 `.venv` 的终端（Windows PowerShell 或 Linux Bash 通用）中，直接复制运行下面这段体检命令。**注意：在 PyTorch 里，AMD ROCm 完美复用了 `torch.cuda` 接口命名，所以老代码一行不用改就能跑在 AMD 显卡上！**
+在已激活 `.venv` 的终端（Windows PowerShell 或 Linux Bash 通用）中，直接复制运行下面这段体检命令。ROCm 版和 CUDA 版 PyTorch 都使用 `torch.cuda` 接口。`torch.cuda.is_available()` 只能告诉你设备是否可用，还要检查 `torch.version.hip` 才能确认当前安装的是 ROCm 版。下方的 `device='cuda'` 在 ROCm 上也要保留。
 
 ```bash
 python -c "
 import time, torch
-print('1. PyTorch 版本:', torch.__version__, '| HIP 运行时:', torch.version.hip)
-assert torch.cuda.is_available(), '❌ 未检测到可用 GPU！请查看下方排错清单'
+print('1. PyTorch 版本:', torch.__version__, '| HIP 构建版本:', torch.version.hip)
+if not torch.version.hip:
+    if torch.version.cuda:
+        raise SystemExit('当前使用 CUDA 版 PyTorch，尚未验证 ROCm。请检查是否激活了目标虚拟环境。')
+    raise SystemExit('未检测到 HIP 或 CUDA 版本信息。请核对虚拟环境和 PyTorch 安装包。')
+if not torch.cuda.is_available():
+    raise SystemExit('❌ 未检测到可用 GPU！请查看下方排错清单')
 print('2. 成功识别显卡:', torch.cuda.get_device_name(0))
 vram_gb = torch.cuda.get_device_properties(0).total_memory / (1024**3)
 print(f'3. 可用显存容量: {vram_gb:.1f} GB')
@@ -183,7 +188,7 @@ print(f'4. ✅ BF16 4096x4096 矩阵乘冒烟计算成功！耗时 {(time.perf_c
 "
 ```
 
-🎉 **当你看到第 4 行输出 `✅ BF16 4096x4096 矩阵乘冒烟计算成功！` 时，恭喜你！你已经跨过了深度学习入门最难的一道门槛！**
+**验收标准**　第一步显示 HIP 版本，第四步显示 `✅ BF16 4096x4096 矩阵乘冒烟计算成功！`。如果使用配套脚本 `verify_rocm_env.py` 并传入 `--skip-matmul`，则只检查环境和设备，去掉该参数后再验证矩阵乘。
 
 ---
 
@@ -191,8 +196,8 @@ print(f'4. ✅ BF16 4096x4096 矩阵乘冒烟计算成功！耗时 {(time.perf_c
 
 | 报错现象 | 99% 的真实原因 | 一招解决命令 / 操作 |
 |:---|:---|:---|
-| `torch.cuda.is_available()` 返回 `False`（Linux） | 当前终端还没刷新 `render,video` 用户组权限，或系统同时有核显且未识别 | 运行 `groups` 检查是否有 `render`；若无，执行 `sudo usermod -a -G render,video "$LOGNAME"` 后**重启系统**。 |
-| `torch.cuda.is_available()` 返回 `False`（Windows） | 驱动版本过老，或 `device-gfxXXXX` 填错了显卡型号 | 升级 Adrenalin 驱动至 `26.8.1+`，核对 [0.3 节表格](../00-guide/03-hardware-and-cloud.md) 重装匹配的 `torch[device-gfxXXXX]`。 |
+| 已确认 HIP 版本，但 `torch.cuda.is_available()` 返回 `False`（Linux） | 当前终端还没刷新 `render,video` 用户组权限，或系统同时有核显且未识别 | 运行 `groups` 检查是否有 `render`；若无，执行 `sudo usermod -a -G render,video "$LOGNAME"` 后**重启系统**。 |
+| 已确认 HIP 版本，但 `torch.cuda.is_available()` 返回 `False`（Windows） | 驱动版本过老，或 `device-gfxXXXX` 填错了显卡型号 | 升级 Adrenalin 驱动至 `26.8.1+`，核对 [0.3 节表格](../00-guide/03-hardware-and-cloud.md) 重装匹配的 `torch[device-gfxXXXX]`。 |
 | 网上老帖子教我设 `HSA_OVERRIDE_GFX_VERSION=11.0.0`，能设吗？ | 那是 ROCm 5/6 时代没有原生包时的临时强行伪装方案，极易引起算子崩溃（Segmentation Fault） | **在 ROCm 10.0.0 下强烈不建议乱设！** 请优先使用官方原生匹配的 `device-gfxXXXX` wheel 包。 |
 | `uv pip install` 下载 wheel 断流超时 | 海外软件源偶发网络抖动 | 直接重跑同一条 `uv pip install` 命令（`uv` 支持断点缓存续传），普通包加 `-i https://pypi.tuna.tsinghua.edu.cn/simple`。 |
 
