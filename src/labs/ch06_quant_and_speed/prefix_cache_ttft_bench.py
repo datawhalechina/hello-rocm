@@ -8,6 +8,8 @@
 from __future__ import annotations
 
 import argparse
+import sys
+from pathlib import Path
 from typing import Any
 
 
@@ -43,9 +45,16 @@ if __name__ == "__main__":
     if args.demo:
         print(format_prefix_cache_table(summarize_prefix_cache_gain(6420.0, 355.0)))
     else:
+        if not __package__:  # 兼容按文件路径直接运行
+            sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
         from src.labs.ch01_env_and_engines.benchmark_openai_stream import run_live_stream_benchmark
 
         long_prefix = "【系统长前缀基准文档】\n" + ("AMD ROCm 本地推理支持 PagedAttention、FlashAttention 与前缀缓存复用。" * 220)
-        m1 = run_live_stream_benchmark(args.base_url, args.model, f"{long_prefix}\n问题1：请用一句话概括上文主题。")
-        m2 = run_live_stream_benchmark(args.base_url, args.model, f"{long_prefix}\n问题2：上文提到了哪三项核心特性？")
+        # 只比较首字延迟，无需服务端支持 stream_options。
+        m1 = run_live_stream_benchmark(
+            args.base_url, args.model, f"{long_prefix}\n问题1：请用一句话概括上文主题。", request_usage=False
+        )
+        m2 = run_live_stream_benchmark(
+            args.base_url, args.model, f"{long_prefix}\n问题2：上文提到了哪三项核心特性？", request_usage=False
+        )
         print("\n" + format_prefix_cache_table(summarize_prefix_cache_gain(m1["ttft_ms"], m2["ttft_ms"])))
