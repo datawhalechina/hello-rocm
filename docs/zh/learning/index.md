@@ -7,6 +7,8 @@ description: hello-rocm × Datawhale 组队学习营入口，提供免费 AMD GP
 
 > **和一群人一起，按节奏把你的 AMD 电脑变成学习和工作的 AI 助手。** Datawhale × AMD 官方联合组队学习营，提供免费 GPU 算力、结营证书与布道师直通通道。
 
+**还没配置 GPU？** 先做[40 分钟离线实验图解](./offline-labs.md)。在同一份 Notebook 里跟着 20 张运行截图练习第 0～9 章，最后得到一份报销表、一份检索记录和带时间戳的会议原文。
+
 ## 什么是 hello-rocm 组队学习
 
 hello-rocm 组队学习是 **Datawhale × AMD** 联合发起的线上共学营，围绕本仓库教程展开，把“自己看文档”升级为“和一群人按节奏动手做作品”。

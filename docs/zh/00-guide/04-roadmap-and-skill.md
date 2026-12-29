@@ -73,11 +73,13 @@ flowchart TB
 ```bash
 # 创建清爽的纯英文工作区目录并克隆本仓库
 mkdir -p ~/ai_workspace && cd ~/ai_workspace
-git clone https://github.com/datawhalechina/hello-rocm.git
+git clone --branch dev_1.0 https://github.com/datawhalechina/hello-rocm.git
 cd hello-rocm
 ```
 
-*(Windows PowerShell 同学若希望放在非系统盘如 D 盘，可执行：`mkdir D:\ai_workspace; cd D:\ai_workspace; git clone https://github.com/datawhalechina/hello-rocm.git`)*
+*(Windows PowerShell 同学若希望放在非系统盘如 D 盘，可执行：`mkdir D:\ai_workspace; cd D:\ai_workspace; git clone --branch dev_1.0 https://github.com/datawhalechina/hello-rocm.git`)*
+
+**克隆后先试一下**　仓库根目录里应当能找到 `src/labs/`。想先不装客户端和模型，可以打开[离线实验图解](../learning/offline-labs.md)，跟着 20 个代码格核对每一步输出。
 
 ### Step 2：一行命令安装 `hello-rocm-skill`
 
