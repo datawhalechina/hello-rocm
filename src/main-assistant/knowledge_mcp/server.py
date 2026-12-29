@@ -98,7 +98,9 @@ class KnowledgeVault:
 
         target_dir = self._safe_resolve(folder)
         target_dir.mkdir(parents=True, exist_ok=True)
-        note_path = self._safe_resolve(Path(folder) / f"{clean_title}.md")
+        note_path = target_dir / f"{clean_title}.md"
+        self._safe_resolve(note_path)
+        relative_path = note_path.relative_to(self.vault_root)
 
         tag_list = ", ".join(tags or ["AI沉淀"])
         frontmatter = (
@@ -108,8 +110,13 @@ class KnowledgeVault:
             f"tags: [{tag_list}]\n"
             f"---\n\n"
         )
-        note_path.write_text(f"{frontmatter}# {clean_title}\n\n{content.strip()}\n", encoding="utf-8")
-        return f"已保存笔记卡片：{note_path.relative_to(self.vault_root)}"
+        # 让文件系统一次完成判重和创建，避免并发调用覆盖同名笔记。
+        try:
+            with note_path.open("x", encoding="utf-8") as f:
+                f.write(f"{frontmatter}# {clean_title}\n\n{content.strip()}\n")
+        except FileExistsError as exc:
+            raise FileExistsError(f"笔记已存在，未覆盖 {relative_path}。请更换标题或文件夹。") from exc
+        return f"已保存笔记卡片：{relative_path}"
 
     def list_notes_by_tag(self, tag: str) -> list[dict[str, str]]:
         """按标签盘点知识库中所有匹配的笔记"""
@@ -150,7 +157,7 @@ def build_mcp_server(vault_dir: str | Path | None = None):
         tags: list[str] | None = None,
         folder: str = "00-收件箱",
     ) -> str:
-        """在个人知识库指定分类文件夹下新建一张支持 [[双向链接]] 的 Markdown 笔记卡片"""
+        """新建支持 [[双向链接]] 的 Markdown 笔记卡片。同名文件已存在时保留原文并报错。"""
         return vault.create_note_card(title=title, content=content, tags=tags, folder=folder)
 
     @mcp.tool()

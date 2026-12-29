@@ -62,7 +62,7 @@ def build_mcp_server(vault_dir: str | Path | None = None):
         tags: list[str] | None = None,
         folder: str = "00-收件箱",
     ) -> str:
-        """在个人知识库指定分类文件夹下新建一张支持 [[双向链接]] 的 Markdown 笔记卡片"""
+        """新建支持 [[双向链接]] 的 Markdown 笔记卡片。同名文件已存在时保留原文并报错。"""
         return vault.create_note_card(title=title, content=content, tags=tags, folder=folder)
 
     @mcp.tool()
@@ -73,7 +73,9 @@ def build_mcp_server(vault_dir: str | Path | None = None):
     return mcp
 ```
 
-### 🔍 先跑一次单元测试验证你的 MCP 核心逻辑 100% 绿灯！
+同一文件夹下，标题里的 `/`、`:` 等字符会替换成 `-`，所以 `计划/周一` 和 `计划:周一` 都对应 `计划-周一.md`。`create_note_card` 遇到重名会保留原文件并提示更换标题或文件夹。
+
+### 🔍 验证笔记工具
 
 遵循先测后连的工程习惯，在终端直接运行本仓库配套的 `TestKnowledgeMCPServer` 单元测试（覆盖正常建卡检索、空输入边界与 `../../etc` 恶意穿越拦截）：
 
@@ -81,7 +83,7 @@ def build_mcp_server(vault_dir: str | Path | None = None):
 PYTHONPATH=. python tests/test_course_v2.py TestKnowledgeMCPServer -v
 ```
 
-看到 `Ran 3 tests in 0.005s — OK`，说明你的服务端在逻辑与安全性上已经无懈可击！
+看到 `OK` 后继续下一步。挂载好客户端后，可以用测试标题连续创建两张同名卡片，确认第二次调用提示重名，并在 Obsidian 中核对第一张卡片的正文和标签。
 
 ---
 
